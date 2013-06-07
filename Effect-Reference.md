@@ -1,6 +1,6 @@
 # Cyclops Effects and Materials
 
-<p>**Last revision:** ver. 4.0 - 18 May 2013*</p>
+**Last revision:** ver. 4.0 - 18 May 2013
 
 <wiki:toc max_depth="4" />
 
