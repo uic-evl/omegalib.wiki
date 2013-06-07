@@ -423,12 +423,12 @@ Method(s)| Description
 `getParent()`| Gets the node parent
 **Visibility**| 
 `isVisible()`, `setVisible(value)`| Gets or sets the node visibility status
-**Bounding box**
+**Bounding box**| 
 `isBoundingBoxVisible()`, `setBoundingBoxVisible(value)`| 
 `getBoundMinimum()`, `getBoundMaximum()`| Gets the bounding box minimum or maximum points (as `Vector3`)
 `getBoundCenter()`| Gets the bounding box center (as `Vector3`)
 `getBoundRadius()`| Gets the bounding box radius
-**Selection control**
+**Selection control**| 
 `isBoundingBoxVisible()`, `setBoundingBoxVisible(value)`| 
 `isSelected()`, `setSelected(value)`| 
 `isSelectable()`, `setSelectable(value)`| 
