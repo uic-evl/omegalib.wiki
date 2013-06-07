@@ -1,8 +1,12 @@
+# Getting started
+
 # Getting started with omegalib Developement
+
 This page offers extended information on how to develop applications for omegalib.
 
 ## Basic Topics
-- [[Building Omegalib | Building]]
+
+- [Building omegalib](Building).
 - [Using the Command Line](CommandLine)
 - [Troubleshooting Builds and FAQ](HowTos)
  
