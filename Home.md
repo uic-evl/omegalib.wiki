@@ -5,10 +5,10 @@
 This page offers extended information on how to develop applications for omegalib.
 
 ## Basic Topics
-
 - [[Building omegalib | Building]].
 - [[Using the Command Line | CommandLine]]
 - [[Troubleshooting Builds and FAQ | HowTos]]
+- [[Release Notes | ReleaseNotes]]
  
 ## Python Programming
 
