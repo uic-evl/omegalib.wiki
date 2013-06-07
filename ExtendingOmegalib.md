@@ -5,7 +5,7 @@
 
 When needed you can build part of your program using C++ and turn that into a **python module** integrating the omegalib API. You can then import this module into python using `import moduleName` and use some of its exposed interfaces. This guide is divided into two parts: a guide on how to create a CMake configuation to build a CMake configuration to build the module, and how to expose your custom C++ code to python.
 
-To learn how to use the C++ omegalib API, check out the programming guides on the [Getting Started Page](GettingStarted).
+To learn how to use the C++ omegalib API, check out the programming guides on the [Getting Started Page](Home).
 
 ## Python Module CMake configuration
 
