@@ -525,7 +525,7 @@ Wraps the [omega::Camera](http://omegalib.googlecode.com/svn/refdocs/trunk/html/
 
 Method(s)| Description
 |---|---|
-`setPitchYawRoll(value)`| Sets the camera orientation as yaw, pitch roll in radians. `value` is a `Vector3`. For example, to rotate 45 degrees around the global Y axis: `camera.setPitchYawRoll(Vector3(0, radians(45), 0))`
+`setPitchYawRoll(value)`| Sets the camera orientation as yaw, pitch roll in radians. `value` is a `Vector3`. For example, to rotate 45 degrees around the global Y axis: {{{ camera.setPitchYawRoll(Vector3(0, radians(45), 0)) }}}
 `getHeadOffset()`, `setHeadOffset(value)`| 
 `setEyeSeparation(float value)`, `getEyeSeparation()`| Gets or sets the eye separation for stereo rendering
 `setHeadOrientation(Vector3 value)`, `getHeadOrientation()`| 
