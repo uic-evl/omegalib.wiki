@@ -1,6 +1,6 @@
 # Building omegalib
 
-<p>**Last revision:** ver. 3.6 - 26 March 2013</p>
+**Last revision:** ver. 4.0.2 - 7 June 2013
 
 On most platforms, omegalib is distributed as a source-only project. Users are responsible for creating binaries for their operating system and architecture. The build process is kept as simple as possible and should require very little configuration effort by the user. Omegalib can build out-of-the-box and has no external dependencies, unless the user wants to activate advanced functionalities like vtk support and Python scripting.
 
@@ -16,22 +16,14 @@ This is the current supported status of omegalib:
 This section explains how to build omegalib on Windows. The basic procedure and requirements are similar for all supported operating systems, so you can use this as a general guideline.
 ### Requirements
 
-- An SVN client [TortoiseSVN recommended](http://tortoisesvn.net/)
+- An Git client.
 - Visual Studio 2010 (Visual C++ 2010 Express edition works too, [Download it here](http://www.microsoft.com/visualstudio/en-us/products/2010-editions/visual-cpp-express))
 - CMake [Download it here](http://www.cmake.org/cmake/resources/software.html)
 - (Optional) Vtk [Download here](http://www.vtk.org/VTK/resources/software.html). You need this only if you want to build **omegaVtk** and add vtk support.
-- (Optional, Recommended) A python distribution (Tested with the standard one, [Download here](http://www.python.org/getit/)
-- **NOTE:** Altough python is not required for building omegalib, a few demo applications included with it won't work without python support. It is recommended to build omegalib with python support enabled.
-- **IMPORTANT:** omegalib works with **Python 2.7**. As of version 3.6, Trying to build it against Python 3 will fail.
+
   
-### Step 1: download the code
-
-- Follow the instruction of your svn client of choice and checkout:
-- https://omegalib.googlecode.com/svn/trunk/ if you are a **registered committer** for the project.
-- http://omegalib.googlecode.com/svn/trunk/ if you are an anonymous user.
-
-### Step 2: running CMake
-
+### Step 1: Download and configure the build
+- clone the repository, in recursive mode (to make sure the omicron submodule is initialized): `git clone https://github.com/febret/omegalib.git --recursive`
 - Run cmake-gui.
 - In the **where is the source code** field, specify the directory where you checked out the source code.
 - In the **where to build the binaries** field, specify a directory you will want your project files and binaries to be generated.
@@ -45,15 +37,13 @@ This section explains how to build omegalib on Windows. The basic procedure and 
 
 **SUGGESTION:** Keep both directories under a single 'root' folder. For example you can have something like this
 - `omegalib`: your root folder
-- `core`: the source code directory, checked out from http://omegalib.googlecode.com/svn/trunk/
+- `core`: the source code directory, cloned from https://github.com/febret/omegalib.git 
 - `build`: the build and binaries directory
   
-### Step 3: building
-
+### Step 2: building
 You should now be able to open the generated Visual Studio solution and build everything. If you encounter any problem take a look at [the How to guide](HowTos).
  
-### Step 4: running a demo
-
+### Step 3: running a demo
 You can run a demo by going on the output folder of your binary directory (`bin/debug` or `bin/release` depending on which configuration you built). A good basic demo to test is `ohello.exe`:
 <p align="middle"><img src="http://omegalib.googlecode.com/svn/wiki/Building/ohello.png" width="500"/></p><p align="middle">
 *^If you see this, you have succesfully built omegalib. You deserve ice cream!^*
@@ -68,11 +58,9 @@ The basic instructions are the same as for the Windows guide. Under linux, you w
 - `mkdir omegalib`
 - `cd omegalib`
 - Download the omegalib source code:
-- `svn co https://omegalib.googlecode.com/svn/trunk core --username<your-username>`
-- (if you are not a committer) `svn co http://omegalib.googlecode.com/svn/trunk omegalib`
-- **(optional)** Download the omegalib applications source code:
-- `svn co https://omegalib-apps.googlecode.com/svn/trunk apps --username<your-username>`
-- (if you are not a committer) `svn co http://omegalib-apps.googlecode.com/svn/trunk apps`
+- `git clone https://github.com/febret/omegalib.git --recursive`
+- **(optional)** Download the omegalib applications source code (**currently on svn**):
+- `git svn clone https://omegalib-apps.googlecode.com/svn/trunk apps --username<your-username>`
 - create a build directory
 - `mkdir build`
 - `cd build`
