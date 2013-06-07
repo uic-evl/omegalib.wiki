@@ -27,7 +27,7 @@ The most important function of `DataManager` is shown in the following short exa
 `DataManager::findFile` will try to locate `myApplication/myFile.txt`. If found, the method will return the full, OS-dependent file path in the `fullPath` variable. you can then open the file stream using standard library functions or pass it to other libraries. But how does DataManager find the file? omegalib provides data manager with a set of predefined search paths for the file:
 - the current working dir
 - the path of the `data` folder inside the omegalib source directory
-- the path to the omegalib apps root directory, if the omegalib-apps repository is installed (see [[Building|the building page]], CMake options section for more information)
+- the path to the omegalib apps root directory, if the omegalib-apps repository is installed (see [the building page](Building), CMake options section for more information)
  
 ### An example
 
@@ -47,4 +47,4 @@ omegalib file lookups always use DataManager. So, whenever you pass a file path 
 
 omegalib will always search for files in the current working dir and in the omegalib apps repository dir (if available). But you can change the path to the default **omegalib data directory** if needed. All omegalib applications support a `-D` command line options to redirect the data path to a different directory.
 
-For more information see the [[Command Line|command line]] page.
+For more information see the [command line](CommandLine) page.

@@ -4,7 +4,7 @@
 
 This page explains the basics of OpenSceneGrph programming inside omegalib. [OpenSceneGraph](http://www.openscenegraph.org/projects/osg) is an open source high performance 3D graphics toolkit, used by application developers in fields such as visual simulation, games, virtual reality, scientific visualization and modelling. Existing osg applications can be easily ported to omegalib, or users can develop their own omega/osg applications from scratch.
 
-Altough osg is very powerful, it requires quite a lot of technical knowledge to be used effectively. In order to simplify the developement of omega/osg applications, omegalib integrates a wrapper library, called **cyclops**. If you are not sure you need the low-lever complexity and control of osg, check the [[Basic Cyclops|Cyclops developement page]] first.
+Altough osg is very powerful, it requires quite a lot of technical knowledge to be used effectively. In order to simplify the developement of omega/osg applications, omegalib integrates a wrapper library, called **cyclops**. If you are not sure you need the low-lever complexity and control of osg, check the [Cyclops developement page](BasicCyclops) first.
 
 ## omega/osg application structure
 

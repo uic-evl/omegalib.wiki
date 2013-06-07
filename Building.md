@@ -50,7 +50,7 @@ This section explains how to build omegalib on Windows. The basic procedure and 
   
 ### Step 3: building
 
-You should now be able to open the generated Visual Studio solution and build everything. If you encounter any problem take a look at [[How Tos|the How to guide]].
+You should now be able to open the generated Visual Studio solution and build everything. If you encounter any problem take a look at [the How to guide](HowTos).
  
 ### Step 4: running a demo
 
