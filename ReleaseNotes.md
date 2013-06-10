@@ -1,9 +1,7 @@
 # This page contains release notes for omegalib starting from version 0.8
 
-<wiki:toc max_depth="1" />
-
 ------------------------------------------------------------------------
-# omegalib v4.0 (**current developer version**)
+# omegalib v4.0.x (current developer version)
 
 ## Major Changes
 
