@@ -1,4 +1,5 @@
-# This page contains release notes for omegalib starting from version 0.8
+This page contains release notes for omegalib starting from version 4.
+You can find release notes for older versions [here](https://code.google.com/p/omegalib/wiki/ReleaseNotes)
 
 ------------------------------------------------------------------------
 # omegalib v4.0.x (current developer version)
