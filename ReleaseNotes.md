@@ -5,7 +5,6 @@ Omegalib versions are identified by a major, minor and revision number:
 - Minor versions are released on iterative improvements of a major feature, or when a new minor feature is introduced (i.e. a set of new widgets for the ui toolkit, or a new stereo mode). 
 - Revisions are released to introduce bug fixes or small improvements that need to be introduced quickly without waiting for the next 'official' release. 
 
-------------------------------------------------------------------------
 ## omegalib v4.0.x (current developer version)
 ### Notes
 **Sound API changes** All sound paths in applications need to switch to use relative paths.
@@ -22,6 +21,7 @@ Omegalib versions are identified by a major, minor and revision number:
 **cyclops**
 - Major revision of the Material API. Materials have a lot more properties and flags. Multiple material layers can be added to an entity, without having to use the `setEffect` string. `setEffect` is not just a shorthand version of adding material layers to an Entity.
 - **4.0.1** **FIX** incorrect handling of `-t` transparent effect flag.
+
 **omicron**
 - Improved sound asset management: sound assets now get copied automatically to the sound server.
 - **NOTE FOR APPLICATION DEVELOPERS** All sound paths in applications need to switch to use relative paths.
