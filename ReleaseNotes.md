@@ -1,5 +1,9 @@
 This page contains release notes for omegalib starting from version 4.
 You can find release notes for older versions [here](https://code.google.com/p/omegalib/wiki/ReleaseNotes)
+Omegalib versions are identified by a major, minor and revision number:
+- Major revisions are released when a breaking change in the API is introduced, or when a **major** new feature is first introduced, like cluster support or multi-view support. 
+- Minor versions are released on iterative improvements of a major feature, or when a new minor feature is introduced (i.e. a set of new widgets for the ui toolkit, or a new stereo mode). 
+- Revisions are released to introduce bug fixes or small improvements that need to be introduced quickly without waiting for the next 'official' release. 
 
 ------------------------------------------------------------------------
 ## omegalib v4.0.x (current developer version)
@@ -14,7 +18,7 @@ You can find release notes for older versions [here](https://code.google.com/p/o
 - Automatic multi-instance port adjustment for NetService
 - on the `-I` multi-instance switch, the port pool can be left unspecified. It will be set to 100 by default.
 - **4.0.2**: omegalib can build using an external omicron installation
-- **4.0.2** (rev2964): python interpreter now does module lookups in the current script directory.
+- **4.0.2**: python interpreter now does module lookups in the current script directory.
 **cyclops**
 - Major revision of the Material API. Materials have a lot more properties and flags. Multiple material layers can be added to an entity, without having to use the `setEffect` string. `setEffect` is not just a shorthand version of adding material layers to an Entity.
 - **4.0.1** **FIX** incorrect handling of `-t` transparent effect flag.
