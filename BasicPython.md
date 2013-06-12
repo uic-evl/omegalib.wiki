@@ -47,9 +47,9 @@ For a full reference about quick commands check the [QuickCommands Quick Command
 ### omegalib Python Reference
 
 omegalib exposes 4 main python modules:
-- `[[module omega]](OmegaPythonReference) the core omegalib module
-- `[[module omegaToolkit]]`(OmegaToolkitPythonReference) a module with a few utility classes
-- `[[module cyclops]]`(CyclopsPythonReference) a simple osg-based graphic engine
+- `[[module omega]] the core omegalib module
+- `[[module omegaToolkit]]` a module with a few utility classes
+- `[[module cyclops]]` a simple osg-based graphic engine
 - [`euclid`](http://code.google.com/p/pyeuclid/source/browse/trunk/euclid.txt) a 3d math module
  
  
