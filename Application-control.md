@@ -1,6 +1,6 @@
 > `[[module omega]]`
 
-This functions control execution and can be used to start stop and clean scripts, and to execute deferred code.
+These functions control execution and can be used to start stop and clean scripts, and to execute deferred code.
 
 ### `oexit()`
 
@@ -51,7 +51,7 @@ Like orun, but performs a cleanup first. Useful for runtime switching to a diffe
 
 Gets the name of the host running the slave instance of omegalib
 
-### `isHostInTileSection(string host, int tilex, int tiley, int tilew, int tileh)`
+### `isHostInTileSection(string host, int x, int y, int w, int h)`
 
 Returns true if the specified host owns at least a tile in the specified tile rectangle.
 Example:
