@@ -1,9 +1,8 @@
-## `class SphereShape` (extends `SphereShape`)
-Wraps [cyclops::SphereShape](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_sphere_shape.html). 
-Represents a sphere shape, with a specific radius.
-
 > `[[module cyclops]]`
 > extends `[[Entity]]`
+> wraps [cyclops::SphereShape](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_sphere_shape.html)
+
+Represents a sphere shape, with a specific radius.
 
 ### Methods
 Method(s)| Description
@@ -20,4 +19,3 @@ Method(s)| Description
 	s.getMaterial().setAlpha(0.5)
 	s.setPosition(Vector3(0, 1.5, 0))
 ```
-
