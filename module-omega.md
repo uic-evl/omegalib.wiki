@@ -1,6 +1,6 @@
 **Last revision:** ver. 4.0.2 - 12 Jun 2013
 
-The `omega` module contains all the core functionality of omegalib like scene graph management and event handling. It also offers a few utility functions to manage verious aspects of an omegalib application.
+`[[module omega]]` contains all the core functionality of omegalib like scene graph management and event handling. It also offers a few utility functions to manage verious aspects of an omegalib application.
 
 | **Core**				| **Scene**		| **Other** 		|
 |---|---|---|
