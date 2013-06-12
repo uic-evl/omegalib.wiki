@@ -1,6 +1,7 @@
 This page offers extended information on how to develop applications for omegalib.
 
 ## Basic Topics
+- [[Downloads]]
 - [[Building omegalib | Building]].
 - [[Using the Command Line | CommandLine]]
 - [[Troubleshooting Builds and FAQ | HowTos]]
