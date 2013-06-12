@@ -26,6 +26,7 @@ omegalib version 4 will introduce and refine multi-view support and view streami
 **cyclops**
 - Major revision of the Material API. Materials have a lot more properties and flags. Multiple material layers can be added to an entity, without having to use the `setEffect` string. `setEffect` is not just a shorthand version of adding material layers to an Entity.
 - **4.0.1** **FIX** incorrect handling of `-t` transparent effect flag.
+- **4.0.1** **FIX** material state issues (issue #11)
 
 **omicron**
 - Improved sound asset management: sound assets now get copied automatically to the sound server.
