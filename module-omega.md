@@ -1,12 +1,14 @@
-# Python reference: module omega
+**Last revision:** ver. 4.0.2 - 12 Jun 2013
 
-<p>**Last revision:** ver. 4.0 - 31 May 2013</p>*
+The `omega` module contains all the core functionality of omegalib like scene graph management and event handling. It also offers a few utility functions to manage verious aspects of an omegalib application.
 
-<wiki:toc max_depth="2" />
-
-# Module omega
-
-The omega module contains all the core functionality of omegalib like scene graph management and event handling. It also offers a few utility functions to manage verious aspects of an omegalib application.
+| **Core**				| **Scene**		| **Other** 		|
+|---|---|---|
+|[[Callbacks]]				|[[Scene Management]]	|[[Sound Management]]	|
+|[[Application Control]]		|[[Camera Management]]	|[[Diagnostics and Configuration]]|
+|[[Data Access]]			|[[SceneNode]]		|[[DrawInterface]]	|
+|[[Event]]				|[[Camera]]		|[[Font]]		|
+|					|			|[[PixelData]]		|
 
 -------------------------------------------------------------------------------
 ## Scene Management
