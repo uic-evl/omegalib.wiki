@@ -28,6 +28,9 @@ omegalib version 4 will introduce and refine multi-view support and view streami
 - **4.0.1** **FIX** incorrect handling of `-t` transparent effect flag.
 - **4.0.1** **FIX** material state issues (issue #11)
 
+**omegaToolkit**
+- **4.0.2** Improved widget creation python API.
+
 **omicron**
 - Improved sound asset management: sound assets now get copied automatically to the sound server.
 - **NOTE FOR APPLICATION DEVELOPERS** All sound paths in applications need to switch to use relative paths.

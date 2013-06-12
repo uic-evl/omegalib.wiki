@@ -2,29 +2,27 @@
 
 <p>**Last revision:** ver. 4.0.2 - 11 Jun 2013</p>*
 
-<wiki:toc max_depth="2" />
-
 # Module cyclops
-
 Cyclops is a utility library that sits on top of omegalib and OpenSceneGraph, and it is designed to simplify developement of applications that need to draw complex and visually pleasant scenes, without having to deal with the low-level details of osg. SOme of cyclops features are:
 - Support for loading scenes defined in a simple xml format
 - Easy creation of primitive shapes, like planes, spheres, cubes and so on
 - Out-of-the-box support for soft shadows
 - An expandable shaders and effects library
+
+| **Entities** | **Materials and Shading** | **Misc Classes** | **Misc Functions** |
+
+
 -------------------------------------------------------------------------------
 ## Misc Functions
 
 ### `getSceneManager()`
-
 Returns a reference to the cyclops scene manager
 
 -------------------------------------------------------------------------------
 ## `class ProgramAsset`
-
 Wraps the [cyclops::ProgramAsset](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_program_asset.html) class. Represents a Gpu program source and its associated binary code.
+
 ### Methods
-
-
 Property| Description
 |---|---|
 `name`| 
@@ -71,19 +69,15 @@ Example:
 
 
 -------------------------------------------------------------------------------
-## `class SceneManager`
-
+## `class ModelLoader`
 Wraps the [cyclops::ModelLoader](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_model_loader.html) C++ class. 
 Classes derive from `ModelLoader` to implement custom file readers
 
 -------------------------------------------------------------------------------
 ## `class SceneManager`
-
 Wraps the [cyclops::SceneManager](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_scene_manager.html) C++ class. Manages a cyclops scene and its associated resources.
 
 ### Methods
-
-
 Method(s)| Description
 |---|---|
 **Backgrond**| 
@@ -117,7 +111,6 @@ Method(s)| Description
 ### Examples
 
 #### Global Uniforms
-
 ```python
 	scene = getSceneManager()
 	
@@ -132,15 +125,11 @@ Method(s)| Description
 ```
 
 
-
-
 -------------------------------------------------------------------------------
 ## `class Uniform`
-
 Represents a shader uniform value.
+
 ### Methods
-
-
 Method(s)| Description
 |---|---|
 `getType()`| Returns the uniform type.
@@ -151,22 +140,20 @@ Method(s)| Description
 `setColor(value)`, `getColor()`| 
 
 ### Uniform Types
-
 Currently supported uniform types are listed in the `UniformType` enumeration:
 - `Float`
 - `Int`
 - `Vector2f`
 - `Vector3f`
 - `Color`
-**NOTE:** The color uniform type maps to a `vec4` type in the GL shading language. The use of `Color` here is due to lack of a Vector4 type in the used python math library (euclid).
+> **NOTE:** The color uniform type maps to a `vec4` type in the GL shading language. The use of `Color` here is due to lack of a Vector4 type in the used python math library (euclid).
+
 
 -------------------------------------------------------------------------------
 ## `class Uniforms`
-
 Represents a collection of shader uniforms.
+
 ### Methods
-
-
 Method(s)| Description
 |---|---|
 `addUniform(name, type)`| 
@@ -176,11 +163,9 @@ Method(s)| Description
 
 -------------------------------------------------------------------------------
 ## `class Material` (extends `Uniforms`)
-
 Contains visual properties for an entity. Visual properties set through a material are applied after an effect definition, and override properties specified in the effect. See [the effect and material reference page](EffectReference) for more information.
+
 ### Methods
-
-
 Method(s)| Description
 |---|---|
 `Material create()` **static**| creates a new material object
@@ -203,13 +188,10 @@ Method(s)| Description
 
 -------------------------------------------------------------------------------
 ## `class Entity` (extends `SceneNode`)
-
 Wraps [cyclops::Entity](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_entity.html). 
 AN entity is a drawable thing that derives from a scene node. Entities offer additional functionality for 3d model visualization, like transparency, rendering effects and link to motion capture tracked objects. Upon creation, entities are attached to the scene root, but they can be attached to different nodes in the scene after creation.
 
 ### Methods
-
-
 Method(s)| Description
 |---|---|
 `followTrackable(int trackabeId)`| Starts following the motion-captured trackable `trackableId`
@@ -233,7 +215,6 @@ Method(s)| Description
 ### Examples
 
 #### Entity Pieces
-
 ```python
 	# Assume the house model represents a house with a door and window. The window has two panels (left and right)
 	house = StaticObject.create('house')
@@ -252,13 +233,10 @@ Method(s)| Description
 
 -------------------------------------------------------------------------------
 ## `class SphereShape` (extends `SphereShape`)
-
 Wraps [cyclops::SphereShape](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_sphere_shape.html). 
 Represents a sphere shape, with a specific radius.
 
 ### Methods
-
-
 Method(s)| Description
 |---|---|
 `create(radius, subdivisions)` **static**| Returns true if an effect is set for the entity
@@ -266,7 +244,6 @@ Method(s)| Description
 ### Examples
 
 #### Creation
-
 ```python
 	# Create a sphere with a radius on 1 meter, with a 4 subdivision level.
 	s = SphereShape.create(1, 4)
@@ -278,53 +255,41 @@ Method(s)| Description
 
 -------------------------------------------------------------------------------
 ## `class PlaneShape` (extends `Entity`)
-
 Wraps the [cyclops::PlaneShape](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_plane_shape.html).
 Represents a plane with width, height. Planes are constructed on the XY plane by default.
 
 ### Methods
-
-
 Method(s)| Description
 |---|---|
 `create(width, height)` **static**| Creates a plane with the specified width and height, on the X-Y plane
 
 -------------------------------------------------------------------------------
 ## `class BoxShape` (extends `Entity`)
-
 Wraps the [cyclops::BoxShape](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_box_shape.html). 
 Defines a box with width, height, depth.
 
 ### Methods
-
-
 Method(s)| Description
 |---|---|
 `create(width, height, depth)` **static**| Creates a box with the specified width, height and depth
 
 -------------------------------------------------------------------------------
 ## `class CylinderShape` (extends `Entity`)
-
 Wraps the [cyclops::CylinderShape](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_cylinder_shape.html). 
 Defines a cylinder that can be added to the scene. Cylinder shapes have custom subdivision levels and different radii for their ends, allowing the user to create a variety of shapes (cylinder, pyramid, truncated pyramid, tetrahedron, etc).
 
 ### Methods
-
-
 Method(s)| Description
 |---|---|
 `create(length, radius1, radius2, subdivisions, sides)` **static**| Creates a new cylinder shape
 
 -------------------------------------------------------------------------------
 ## `class LineSet` (extends `Entity`)
-
 Wraps the [cyclops::LineSet](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_line_set.html). Defines a container of 3D line primitives. Lines are drawn as cylinders. Using this class instead of the CylinderShape class is better if:
 - You have to draw lots of lines (or cylinders) that share the same material / effect
 - You want to place lines in the scene defining a start / end point and thickness (instead of position / orientation / scale)
 
 ### Methods
-
-
 Method(s)| Description
 |---|---|
 `create()` **static**| Creates a new LineSet object
@@ -341,13 +306,10 @@ Method(s)| Description
 
 -------------------------------------------------------------------------------
 ## `class StaticObject` (extends `Entity`)
-
 Wraps the [cyclops::StaticObject](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_static_object.html). 
 Represents an instance of a loaded 3D model.
 
 ### Methods
-
-
 Method(s)| Description
 |---|---|
 `create(modelName)` **static**| Creates an object using a loaded model with the specified name
@@ -355,7 +317,6 @@ Method(s)| Description
 ### Examples
 
 #### Sync model loading and creation
-
 ```python
 	# Load a torus model
 	mi = ModelInfo()
@@ -376,7 +337,6 @@ Method(s)| Description
 
 
 #### Async model loading and creation
-
 ```python
 	# Same as the previous example, but uses asynchronous loading
 	mi = ModelInfo()
@@ -402,16 +362,13 @@ Method(s)| Description
 
 -------------------------------------------------------------------------------
 ## `class AnimatedObject` (extends `Entity`)
-
 Wraps the [cyclops::AnimatedObject](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_animated_object.html). 
 Represents an instance of a loaded, animated 3D model. If the model contains animations, they can be played back through this class. Models using the Autodesk .fbx format are supported by default. `AnimatedObject` also supports loading a set of separate model files that can be played back in a flipbook-style animation.
 
 ### Methods
-
-
 Method(s)| Description
 |---|---|
-`create(modelName)` **static**| Creates an object using a loaded model with the specified name
+static `create(modelName)` | Creates an object using a loaded model with the specified name
 `hasAnimations()`| Returns true if the object contains animations
 `getNumAnimations()`| 
 `playAnimation(animId)`| 
@@ -424,15 +381,24 @@ Method(s)| Description
 `setAnimationStart(animId)`| 
 
 -------------------------------------------------------------------------------
-## `class Light` (extends `SceneNode`)
+## `class Text3D` (extends `Entity`)
+The Text3D entity is used to place text in a 3D scene.
 
+### Methods
+Method(s)| Description
+|---|---|
+static `create(string fontName, float size, string text)` | Creates a new Text3D object using the specified font, font size and text
+`setFont(string fontName)`| Sets the text font name. The font name must point to a font file (`.ttf` extension supported)
+`setFontSize(float size)`| The size of the font characters in object space
+`setText(string text)`| Sets the text displayed by this entity
+
+-------------------------------------------------------------------------------
+## `class Light` (extends `SceneNode`)
 Wraps the [cyclops::Light](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_light.html). 
 Defines a light for the scene. After creation, lights are automatically attached to the scene root node. Lights need to be explicitly turned on using the `setEnabled` method.
 Cyclops supports point, spot and directional lights by default, but custom light functions can be added by the user.
 
 ### Methods
-
-
 Method(s)| Description
 |---|---|
 `create()` **static**| Creates a new light object
@@ -449,7 +415,6 @@ Method(s)| Description
 `setSpotCutoff(value)`, `getSpotCutoff()`| Sets or gets the spot cutoff for Spot lights
 
 ### Light Types
-
 The `setLightType()` method accepts a value from the `LightType` enumeration. Supported values are:
 - `Point`: for point lights
 - `Directional`: for directional lights
@@ -478,13 +443,10 @@ Custom lights allow the user to specify a custom, per pixel light function:
 
 -------------------------------------------------------------------------------
 ## `class ModelInfo`
-
 Wraps the [cyclops::ModelInfo](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_model_info.html). 
 Contains the name of a model to load and load options.
 
 ### Properties
-
-
 Properties| Description
 |---|---|
 `name`| The unique name for this model
@@ -499,13 +461,10 @@ Properties| Description
 
 -------------------------------------------------------------------------------
 ## `class ShadowSettings`
-
 Wraps the [cyclops::ShadowSettings](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_shadow_settings.html). 
 Contains shadow setting for the scene
 
 ### Properties
-
-
 Properties| Description
 |---|---|
 `shadowsEnabled`| Set to `True` cyclops will render shadows using the main light as the shadow map reference light
@@ -513,13 +472,10 @@ Properties| Description
 
 -------------------------------------------------------------------------------
 ## `class Skybox`
-
 Wraps the [cyclops::Skybox](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_skybox.html). 
 Defines a sky box for the scene, using a cube map texture
 
 ### Methods
-
-
 Method(s)| Description
 |---|---|
 `loadCubeMap(path, extension)`| loads a cube map using a set of six textures contained in the specified path
@@ -527,7 +483,6 @@ Method(s)| Description
 ### Examples
 
 #### Basic example
-
 ```python
 	# Load a cube map and attach it to the scene
 	# the textures in common/cubemaps/grid4 must be named
