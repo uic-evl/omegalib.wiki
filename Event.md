@@ -4,11 +4,9 @@
 
 Encapsulates information about input events.
 Input events are explained in more detail [here](https://code.google.com/p/omicron-sdk/wiki/EventReference).
-This class is used within the context of an event handler function, registered through the `setEventFunction` call. The `EventType`, `EventFlags`, `EventExtraDataType`, `ServiceType` are together with the event class. They encapsulate the [omicron::EventBase::Type](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomicron_1_1_event_base.html#af95879546c1e3486d8b26c24e787dc53) [ http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomicron_1_1_event_base.html#a39f525558912d1fd57b9d0a58a5e4977 omicron::EventBase::Flags] [omicron::EventBase::ExtraDataType](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomicron_1_1_event_base.html#a91f2e2308ea1cec00fe036789a040bb9) [omicron::EventBase::ServiceType](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomicron_1_1_event_base.html#ab1f3e0a5d901729bf93e3b5ff37a54be) C++ Enumerations.
+This class is used within the context of an event handler function, registered through the `setEventFunction` call. The `EventType`, `EventFlags`, `EventExtraDataType`, `ServiceType` are together with the event class. 
 
 ### Methods
-
-
 Method(s)| Description
 |---|---|
 `isKeyDown(key)`, `isKeyUp(key)`| 
