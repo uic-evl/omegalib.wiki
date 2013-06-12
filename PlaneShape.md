@@ -7,4 +7,4 @@ Represents a plane with width, height. Planes are constructed on the XY plane by
 ### Methods
 Method(s)| Description
 |---|---|
-`create(width, height)` **static**| Creates a plane with the specified width and height, on the X-Y plane
+static `create(width, height)` | Creates a plane with the specified width and height, on the X-Y plane
