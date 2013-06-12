@@ -42,7 +42,7 @@ In addition to python, the orun console supports **quick commands** that perform
 - `:lo` Lists all live, reference counted objects
 - `:ln` Prints the scene node tree
 
-For a full reference about quick commands check the [QuickCommands Quick Commands Wiki Page](script]`)
+For a full reference about quick commands check the [[QuickCommands]] page
 
 ### omegalib Python Reference
 
