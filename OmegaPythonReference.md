@@ -340,6 +340,10 @@ Gets or sets the number of threads used for asynchronous image loading. Async im
 
 These functins are used to configure various aspects of the application, and to print debug information.
 
+### `[x, y] getDisplayPixelSize()`
+
+Returns the size in pixels of the main display. The size returned by this function depends on the display configuration. Tiled planar and cylindrical display systems return the cumulative resolution of the tiled display. Custom display configurations lacking a planar mapping return the pixel size of the first tile created.
+
 ### `getBoolSetting(section, name, default)`
 
 Reads a boolean-type setting `name` from setting section `section`. The section is searched inside the app configuration file first, then in system configuration.

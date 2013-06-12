@@ -14,17 +14,13 @@ omegaToolkit is a utility module for omegalib. It exposes some non-core function
 ## General Functions
 
 ### `getCameraById(id)`
-
 Retrieves a camera based on its id (**currently supported by Porthole service only**)
 
 -------------------------------------------------------------------------------
 ## `class ToolkitUtils`
-
 Wraps the [omegaTookit::ToolkitUtils](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1_toolkit_utils.html) C++ class. Offers some generic utility static functions.
 
 ### Methods
-
-
 Method(s)| Description
 |---|---|
 `createInteractor(setting)` **static**| Creates an interactor object from a setting object
@@ -34,7 +30,6 @@ Method(s)| Description
 ### Examples
 
 #### Interactor creation
-
 ```python
 	node = SceneNode.create('node')
 	
@@ -50,15 +45,11 @@ Method(s)| Description
 		interactor.setSceneNode(node)
 ```
 
-
 -------------------------------------------------------------------------------
 ## `class MenuManager`
-
 Wraps the [omegaTookit::ui::MenuManager](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1ui_1_1_menu_manager.html) C++ class. Offers a simple to use menu system to control applications.
 
 ### Methods
-
-
 Method(s)| Description
 |---|---|
 `createAndInitialize()` **static**| Creates a new instance of the MenManager and initializes it
@@ -79,12 +70,9 @@ Method(s)| Description
 
 -------------------------------------------------------------------------------
 ## `class Menu`
-
 Wraps the [omegaTookit::ui::Menu](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1ui_1_1_menu.html) C++ class. Represents a menu. Menus can contain buttons, sliders, checkboxes and sub menus
 
 ### Methods
-
-
 Method(s)| Description
 |---|---|
 `addItem(type)`| Adds an item to the menu. Type can be one of `MenuItem.Button`, `MenuItem.Checkbox`, `MenuItem.Slider`, `MenuItem.SubMenu`, `MenuItem.Label`, `MenuItem.Image`, `MenuItem.Container`
@@ -108,12 +96,9 @@ Method(s)| Description
 
 -------------------------------------------------------------------------------
 ## `class MenuItem`
-
 Wraps the [omegaTookit::ui::Menu](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1ui_1_1_menu_item.html) C++ class. Represents an item in a menu
 
 ### Methods
-
-
 Method(s)| Description
 |---|---|
 `getText()`, `setText(string)`| Gets or sets the label for the menu item
@@ -131,12 +116,9 @@ Method(s)| Description
 
 -------------------------------------------------------------------------------
 ## `class Container3dSettings`
-
 Wraps the [omegaTookit::ui::Container3dSettings](http://omegalib.googlecode.com/svn/refdocs/trunk/html/structomega_toolkit_1_1ui_1_1_container3d_settings.html) C++ class. Stored settings used by ui container when rendering in 3d mode.
 
 ### Properties
-
-
 Property| Description
 |---|---|
 `enable3d`| When set to `True` renders this container in 3d mode
@@ -149,12 +131,9 @@ Property| Description
 
 ---------------------------------------------------------------------------------------------------
 ## `class UiModule`
-
 Wraps the [omegaTookit::ui::UiModule](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1_ui_module.html) C++ class. Base class for graphical user interface support.
 
 ### Methods
-
-
 Method(s)| Description
 |---|---|
 `instance()` **static**| Returns in instance of the `UiModule` class
@@ -164,11 +143,11 @@ Method(s)| Description
 
 ---------------------------------------------------------------------------------------------------
 ## `class WidgetFactory`
-
 Wraps the [omegaTookit::ui::WidgetFactory](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1ui_1_1_widget_factory.html) C++ class. Use this class to create ui widgets.
+
+> A quicker way to create default widgets is to use the `create` methods on them. For example, `Button.create` is the same as `WidgetFactory.createButton` but does not force you to choose a widget name.
+
 ### Methods
-
-
 Method(s)| Description
 |---|---|
 `createButton(name, container)`| Creates a button widget
@@ -179,17 +158,14 @@ Method(s)| Description
 `createContainer(name, container, layout)`| Creates an container widget with the specified layout
 
 ### Container layouts
-
 The method `createContainer()` can specify a layout for containers. The layout is a value from the `ContainerLayout` enumeration. The `ContainerLayout` enumeration contains the following values: `LayoutFree`, `LayoutHorizontal`, `LayoutVertical`, `LayoutGrid`
 
 ---------------------------------------------------------------------------------------------------
 ## `class Widget`
-
 Wraps the [omegaTookit::ui::Widget](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1ui_1_1_widget.html) C++ class. 
 Base class for GUI elements
+
 ### Methods
-
-
 Method(s)| Description
 |---|---|
 `setVisible(visible)`, `isVisible()`| Gets or sets the visibility for the widget
@@ -212,18 +188,15 @@ Method(s)| Description
 `isStereo()` `setStereo(value)`| Gets or sets stereo mode for the Widget. Some widgets (like `Image`) perform rendering differently when stereo mode is enabled. For instance, `Image` supports rendering of side-by-side stereo images.
 
 ### Widget layers
-
 The method `getLayer()` returns a value from the `WidgetLayer` enumeration. The `WidgetLayer` enumeration contains the following values: `Front`, `Middle`, `Back`
 
 ### Widget Blend Mode
-
 The method `getLayer()` returns a value from the `WidgetBlendMode` enumeration. The `WidgetLayer` enumeration:
 - `BlendInherit` sets the blend mode to inherited from parent
 - `BlendNormal` sets the blend mode to standard blending
 - `BlendAdditive` sets the blend mode to additive blending
 
 ### Styles
-
 The methods `setStyle` and `setStyleValue` accept the following style keys:
 - `fill`: sets the widget fill color. Example: <code> widget.setStyleValue('fill', '#ff0000') </code>
 - `border`: sets the border style for all borders. widget fill color. Border style is a border width followed by a borer color. Example: <code> widget.setStyleValue('border', '2 #ffff00') </code>
@@ -231,13 +204,12 @@ The methods `setStyle` and `setStyleValue` accept the following style keys:
 
 ---------------------------------------------------------------------------------------------------
 ## `class Container` (extends `Widget`)
-
 Wraps the [omegaTookit::ui::Container](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1ui_1_1_container.html) C++ class. Base class for GUI container elements
+
 ### Methods
-
-
 Method(s)| Description
 |---|---|
+static `Container create(Container parent, Layout layout)` | Creates a new container widget with the specified layout
 `get3dSettings()`| Returns the container 3d settings for the container
 `setPixelOutputEnabled(bool)` `isPixelOutputEnabled()`| Sets pixel output for the container. When enabled, the container will render to a pixel buffer instead of the screen
 `getPixels()`| Returns the pixel data from the container when pixel output is enabled. Returned object is of `PixelData` type
@@ -254,13 +226,12 @@ Method(s)| Description
 
 ---------------------------------------------------------------------------------------------------
 ## `class Button` (extends `Widget`)
-
 Wraps the [omegaTookit::ui::Button](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1ui_1_1_button.html) C++ class. Repreenta a generic button
+
 ### Methods
-
-
 Method(s)| Description
 |---|---|
+static `Button create(Container parent)` | Creates a new button widget
 `getText()`, `setText(name)`| Gets or sets the label for the button
 `isCheckable()`| `True` if this button is a check box
 `setCheckable(value)`| Sets the button as a check box
@@ -271,30 +242,27 @@ Method(s)| Description
 
 ---------------------------------------------------------------------------------------------------
 ## `class Image` (extends `Widget`)
-
 Wraps the [omegaTookit::ui::Image](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1ui_1_1_image.html) C++ class. 
+
 ### Methods
-
-
 Method(s)| Description
 |---|---|
+static `Image create(Container parent)` | Creates a new Image widget
 `getData()`, `setData(value)`| Gets or sets the image data visualized by this widget as a `PixelData` object
 
 ---------------------------------------------------------------------------------------------------
 ## `class Label` (extends `Widget`)
-
 Wraps the [omegaTookit::ui::Label](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1ui_1_1_label.html) C++ class. 
+
 ### Methods
-
-
 Method(s)| Description
 |---|---|
+static `Label create(Container parent)` | Creates a new Label widget 
 `getText()`, `setText(name)`| Gets or sets the label for the label
 `setColor(color)`| Sets the label color. Exaample: `label.setColor(Color('white'))`
 `setFont(fontName)`| Sets the label font using a `<font> <size>` string. Example: `label.setFont('fonts/arial.ttf 20')`
 
 ### Styles
-
 In addition to widget style, `Label` supports the following additional styles:
 - `font`: sets the font used by the label. The style is a font name followed by a font size. Example: <code> label.setStyleValue('font', 'fonts/arial.ttf 20') </code>
 - `color`: sets the font color used by the label. Example: <code> label.setStyleValue('color', 'red') </code>
@@ -302,24 +270,20 @@ In addition to widget style, `Label` supports the following additional styles:
 
 ---------------------------------------------------------------------------------------------------
 ## `class Slider` (extends `Widget`)
-
 Wraps the [omegaTookit::ui::Slider](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1ui_1_1_slider.html) C++ class. 
+
 ### Methods
-
-
 Method(s)| Description
 |---|---|
+static `Slider create(int ticks, Container parent)` | Creates a new Slider widget with the specified number of ticks
 `setColor(color)`| Sets the label color. Exaample: `label.setColor(Color('white'))`
 `setFont(fontName)`| Sets the label font using a `<font> <size>` string. Example: `label.setFont('fonts/arial.ttf 20'')`
 
 -------------------------------------------------------------------------------
 ## `class PortholeService`
-
 Wraps the [omega::PortholeService](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_1_1_camera.html) class. Manages the Porthole, a web-based interaction and display service for omegalib applications.
 
 ### Methods
-
-
 Method(s)| Description
 |---|---|
 `createAndInitialize(port, xmlPath, cssPath)` **static**| Creates a new instance of the porthole service
@@ -327,7 +291,6 @@ Method(s)| Description
 ### Examples
 
 #### Initialization
-
 ```python
 	# Starts up the porthole service. 
 	# The service will accept web requests on port 4480
