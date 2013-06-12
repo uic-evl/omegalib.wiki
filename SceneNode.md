@@ -1,4 +1,5 @@
-> **wraps** [omega::SceneNode](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_1_1_scene_node.html) 
+> `[[module omega]]`
+> wraps [omega::SceneNode](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_1_1_scene_node.html) 
 
 Base class for nodes in the scene graph
 
