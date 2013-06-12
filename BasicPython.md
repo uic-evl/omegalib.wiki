@@ -36,20 +36,20 @@ To stop an orun program, press esc, type `oexit()` or `:q` or press control-C (o
 If the interactive console as been enabled in the loaded configuration file (using `pythonShellEnabled = true;`) it will be possible to type in commands while the script runs. orun offers a full python interpreter, and preloads all the default omegalib modules (euclid, omega, omegaToolkit, cyclops).
 
 In addition to python, the orun console supports **quick commands** that perform some utility functions at runtime. All quick commands start with a colon symbol, like `:q` or `:r`. The default commands supported by orun are:
-- `:? [[prefix](topic])`: prints help reference for objects and classes. Use this to quickly look up the methods offered by a specific class or object. The command also accepts a `prefix` argument, to limit results that start with a specified string. The command `:? . [returns the name of all global variables currently used by the script. A fex examples of the command are `:? .`, `:? SceneNode`, `:? Entity get`.
-- `:r [script](prefix]`)` Runs a script (shortcut to `orun(script)`)
-- `:r! [Runs a script, after unloading the current one (shortcut to `ocleanrun(script)`)
+- `:? [prefix] [topic]`: prints help reference for objects and classes. Use this to quickly look up the methods offered by a specific class or object. The command also accepts a `prefix` argument, to limit results that start with a specified string. The command `:? .` returns the name of all global variables currently used by the script. A few examples of the command are `:? .`, `:? SceneNode`, `:? Entity get`.
+- `:r [script]` Runs a script (shortcut to `orun(script)`)
+- `:r! [script]` Runs a script, after unloading the current one (shortcut to `ocleanrun(script)`)
 - `:lo` Lists all live, reference counted objects
 - `:ln` Prints the scene node tree
 
-For a full reference about quick commands check the [QuickCommands Quick Commands Wiki Page](script]`)
+For a full reference about quick commands check the [[QuickCommands]] page
 
 ### omegalib Python Reference
 
 omegalib exposes 4 main python modules:
-- [`omega`](OmegaPythonReference) the core omegalib module
-- [`omegaToolkit`](OmegaToolkitPythonReference) a module with a few utility classes
-- [`cyclops`](CyclopsPythonReference) a simple osg-based graphic engine
+- `[[module omega]]` the core omegalib module
+- `[[module omegaToolkit]]` a module with a few utility classes
+- `[[module cyclops]]` a simple osg-based graphic engine
 - [`euclid`](http://code.google.com/p/pyeuclid/source/browse/trunk/euclid.txt) a 3d math module
  
  
