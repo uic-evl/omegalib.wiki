@@ -14,7 +14,7 @@ This page offers extended information on how to develop applications for omegali
 - [[Python Examples | PythonExamples]]
 - [[Mixing Python and C++ with custom modules | ExtendingOmegalib]]
 - **Python Reference**
-- [[ omega |OmegaPythonReference]] the core omegalib module
+- `[[module omega]]` the core omegalib module
 - [[ omegaToolkit |OmegaToolkitPythonReference]] a module with a few utility classes
 - [[ cyclops |CyclopsPythonReference]] a simple osg-based graphic engine
 - [[ euclid |http://code.google.com/p/pyeuclid/source/browse/trunk/euclid.txt]] a 3d math module
