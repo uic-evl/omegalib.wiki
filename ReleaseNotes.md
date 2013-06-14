@@ -19,9 +19,10 @@ omegalib version 4 will introduce and refine multi-view support and view streami
 - `pointerSize` config option
 - Automatic multi-instance port adjustment for NetService
 - on the `-I` multi-instance switch, the port pool can be left unspecified. It will be set to 100 by default.
-- **4.0.2**: omegalib can build using an external omicron installation
+- **4.0.2**: omegalib can built using an external omicron installation
 - **4.0.2**: python interpreter now does module lookups in the current script directory.
 - **4.0.2**: fixed performance issue with SceneNode bounding box on-demand update.
+- **4.0.2**: The Actors class has been extended and can now be inherited by python objects, simplifying the creation of modular animated and interactive applications
 
 **cyclops**
 - Major revision of the Material API. Materials have a lot more properties and flags. Multiple material layers can be added to an entity, without having to use the `setEffect` string. `setEffect` is not just a shorthand version of adding material layers to an Entity.
