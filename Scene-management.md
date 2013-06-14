@@ -91,7 +91,7 @@ Computes a ray / scene node interesction. Returns a tuple with two elements:
 - Elements 0 is a boolean set to true if the ray interescts the node
 - Element 1 is a Vector3 storing the intersection position
 
-'''python
+```python
 cube = BoxShape(1,1,1)
 # This event handler changes a cube color when it's clicked.
 def onEvent():
@@ -102,4 +102,4 @@ def onEvent():
 		if(hitData[0]):
 			cube.setEffect('colored -e red')
 setEventFunction(onEvent)
-'''
+```
