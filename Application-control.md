@@ -1,5 +1,7 @@
 > `[[module omega]]`
 
+<p>**Last revision:** ver. 4.0.3 - 18 June 2013</p>
+
 These functions control execution and can be used to start stop and clean scripts, and to execute deferred code.
 
 ### `oexit()`
@@ -35,9 +37,12 @@ Example:
 ```
 
 
-### `orun(script)`
+### `orun(string scriptPath)`
 
 Runs an external script. The script is executed immediately.
+The script path accepts two macros:
+- `OMEGA_DATA_ROOT` will be substituted with the default data directory for the omegalib installation
+- `OMEGA_APP_ROOT` will be substituted with the application directory for the installation (set throguh CMake at build configuration time)
 
 ### `oclean()`
 
