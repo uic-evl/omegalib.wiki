@@ -55,7 +55,7 @@ These options go directly into the `config` section of the configuration file
 The display configuration section describes the display system geometry, resources and rendering modes used by omegalib. The `display` section contains the following entries:
 - `type` (String, required): The type of the display system manager running the display system. Can be one of the following values
 - `"Equalizer"`: Uses Equalizer to manage the display system.
-- `verbose` (Boolean, default `false`) - when set to true, the Display system will output additional diagnostic messages during startup and shutdown.
+- `verbose` (bool, default `false`) - when set to true, the Display system will output additional diagnostic messages during startup and shutdown.
 - `geometry` (String, required) - sets the geometry class of this display system (Supported values in omegalib 3.0 and higher are `Planar`, `Cylindrical`, and `Custom`)
 - `numTiles`
 - `referenceTile`
@@ -67,8 +67,9 @@ The display configuration section describes the display system geometry, resourc
 - `windowOffset`
 - `latency`
 - `stereoMode`
-- `fullscreen` (Boolean) - enable fullscreen for all tiles. When set to true also disables window borders.
-- `borderless` (Boolean) - Disable window borders for all tiles (unless specified in tile configuration)
+- `invertStereo` (bool, default `false`) - when set to true and stereo is enabled, invert left and right eyes. This setting overrides the equivalent per-tile setting.
+- `fullscreen` (bool) - enable fullscreen for all tiles. When set to true also disables window borders.
+- `borderless` (bool) - Disable window borders for all tiles (unless specified in tile configuration)
 - `disableConfigGenerator`
 - `nodeLauncher`
 - `nodeKiller`
@@ -99,6 +100,7 @@ Example:
 #### Tile Configuration
 
 - `stereoMode`
+- `invertStereo` (bool, default `false`) - when set to true and stereo is enabled, invert left and right eyes. 
 - `device`
 - `center`
 - `yaw`

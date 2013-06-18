@@ -11,6 +11,7 @@ omegalib version 4 will introduce and refine multi-view support and view streami
 ## omegalib v4.0.x (current developer version)
 ### Notes
 **Sound API changes** All sound paths in applications need to switch to use relative paths.
+This version adds auto-update support for windows. The omegalib windows binaries are pulled from https://github.com/febret/omegalib-windows
 
 ### Major Changes
 **omega**
@@ -22,7 +23,10 @@ omegalib version 4 will introduce and refine multi-view support and view streami
 - **4.0.2**: omegalib can built using an external omicron installation
 - **4.0.2**: python interpreter now does module lookups in the current script directory.
 - **4.0.2**: fixed performance issue with SceneNode bounding box on-demand update.
-- **4.0.2**: The Actors class has been extended and can now be inherited by python objects, simplifying the creation of modular animated and interactive applications
+- **4.0.2**: Extended `Actor` class is now derivable from python to create custom scriptable actors.
+- **4.0.2**: Added global `hitNode` function for simpler node/ray intersection testing.
+- **4.0.2**: Added windows auto-updater
+- **4.0.3**: Added config support for inverted stereo (see `invertStereo` in [[ConfigReference]])
 
 **cyclops**
 - Major revision of the Material API. Materials have a lot more properties and flags. Multiple material layers can be added to an entity, without having to use the `setEffect` string. `setEffect` is not just a shorthand version of adding material layers to an Entity.
