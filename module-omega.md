@@ -8,5 +8,5 @@
 |[[Application Control]]		|[[Camera Management]]	|[[Diagnostics and Configuration]]|
 |[[Data Access]]			|[[SceneNode]]		|[[DrawInterface]]	|
 |[[Event]]				|[[Camera]]		|[[Font]]		|
-|					|			|[[PixelData]]		|
+|					|[[Actor]]		|[[PixelData]]		|
 

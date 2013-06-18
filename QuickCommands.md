@@ -48,6 +48,7 @@ Here is alist of the quick commands supported by various omegalib modules and ap
 | `:w` | Turn the wand drawable object on / off. Works only when a motion-captured wand object is available |
 | `:f` | Draw current frames-per-second onscreen |
 | `:porthole [xmlFile] [cssFile]` | Turn on the Porthole web server. Accepts an optional xml interface description and css style. When left unspecified, `porthole/porthello.xml` and `porthole/porthello.css` will be used. For more information about porthole see the [PortholeReference Porthole Reference Page] |
+| `:check_update` | *windows only* looks for an updates version of omegalib and if one is found shows a download link. Updates are automatically checked each day when orun starts. |
 | *cyclops* | |
 | `:shaderInfo` | Print a list of currently loaded shaders. |
 | **omegaOsg** | |

@@ -1,9 +1,9 @@
 This page contains release notes for omegalib starting from version 4.
 You can find release notes for older versions [here](https://code.google.com/p/omegalib/wiki/ReleaseNotes)
-Omegalib versions are identified by a major, minor and revision number:
+Omegalib versions are identified by a major, minor and release number:
 - Major revisions are released when a breaking change in the API is introduced, or when a **major** new feature is first introduced, like cluster support or multi-view support. 
 - Minor versions are released on iterative improvements of a major feature, or when a new minor feature is introduced (i.e. a set of new widgets for the ui toolkit, or a new stereo mode). 
-- Revisions are released to introduce bug fixes or small improvements that need to be introduced quickly without waiting for the next 'official' release. 
+- Releases are incremental updates to a specific version. All the features of an omegalib version are typically released in a few steps, to previewi features, testing, or fixing bugs and regressions.
 
 # omegalib 4
 omegalib version 4 will introduce and refine multi-view support and view streaming. No API breaks are planned for this version.
