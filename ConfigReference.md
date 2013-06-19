@@ -222,9 +222,7 @@ Example:
 ```
 
 
----------------------------------------------------------------------------------------------------
 ### `console` section
-
 The `console` section configures the on-screen console.
 - `font` (Subsection): configures the console font, following the same syntax used for the `defaultFont` section.
 - `lines` (int): sets the number of lines displayed by the console.
@@ -241,10 +239,7 @@ Example:
 	};
 ```
 
-
----------------------------------------------------------------------------------------------------
 ### `missionControl` section
-
 Example:
 ```python
 	missionControl:
@@ -253,11 +248,9 @@ Example:
 	};
 ```
 
----------------------------------------------------------------------------------------------------
 ## Application configuration syntax
 The application configuration file contains configuration sections associated to each application. Altough applications can read and use custom configuration parameters, we list here a few common ones
 
----------------------------------------------------------------------------------------------------
 ### `orun` section
 This section contains options used by the standard `orun` application used to launch omegalib python scripts.
 - `initScript` (String): name or path to a script that will be launched at startup. Default is `orun_init.py`
