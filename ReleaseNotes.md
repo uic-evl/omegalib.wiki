@@ -27,6 +27,7 @@ This version adds auto-update support for windows. The omegalib windows binaries
 - **4.0.2**: Added global `hitNode` function for simpler node/ray intersection testing.
 - **4.0.2**: Added windows auto-updater
 - **4.0.3**: Added config support for inverted stereo (see `invertStereo` in [[ConfigReference]])
+- **4.0.4**: Fixed inverted stereo
 
 **cyclops**
 - Major revision of the Material API. Materials have a lot more properties and flags. Multiple material layers can be added to an entity, without having to use the `setEffect` string. `setEffect` is not just a shorthand version of adding material layers to an Entity.
