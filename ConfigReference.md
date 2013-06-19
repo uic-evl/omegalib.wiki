@@ -67,7 +67,7 @@ The display configuration section describes the display system geometry, resourc
 - `tiles` (section) - This configuration section contains one or more node configuration entries
 
 #### Node Configuration
-The `display` `tiles` section contains the configuration of all the tiles in the display system. tiles are grouped by node. Each node represents a machine that is physisically connected to a set of tiles in the display system.
+The `display` `tiles` section contains the configuration of all the tiles in the display system. tiles are grouped by node. Each node represents a machine that is physically connected to a set of tiles in the display system.
 
 A node configuration has the following entries:
 - `hostname`
