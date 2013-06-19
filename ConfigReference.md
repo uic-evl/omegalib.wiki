@@ -3,7 +3,6 @@
 Omegalib applications use configuration files to learn about the the hardware they run on. Configuration files describe the capabilities and geometry of the display system, supported input devices, and network configurations for clustered systems. The omegalib distribution contains several configration files to test applications out of the box (i.e. to run them windowed on a standard PC). Programmers and system administrators can learn about configuration files to customize omegalib applications for other display and input systems.
 
 ## Configuration file types
-
 Omegalib applications are usually based on two distints configuation files: the **system configuration file** and the **application configuration file**.
 
 The system configuration file determines the properties of the system the application will run on such as:
@@ -254,14 +253,12 @@ Example:
 	};
 ```
 
-
 ---------------------------------------------------------------------------------------------------
 ## Application configuration syntax
-
 The application configuration file contains configuration sections associated to each application. Altough applications can read and use custom configuration parameters, we list here a few common ones
+
 ---------------------------------------------------------------------------------------------------
 ### `orun` section
-
 This section contains options used by the standard `orun` application used to launch omegalib python scripts.
 - `initScript` (String): name or path to a script that will be launched at startup. Default is `orun_init.py`
 - `appStartFunction` (String): name of a function that will be launched every time orun resets the current application or loads a new one. This function is typically defined in the init script. Default is `_onAppStart()`
