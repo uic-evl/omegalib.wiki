@@ -25,12 +25,8 @@ This application configuration specifies no option other than which system confi
 By default, applications try to open an application configuration file with the application name and a `cfg` extension. If not found, the library will search for `default.cfg`. The default configuration file can be changed by passing a different file as the first argument to an omegalib application.
 
 ## System configuration syntax
-Configuration files follow the syntax of libconfig. Each section has a name and is delimited by curly braces. Section contain name-value pairs. Values can be of different types:
-- Boolean
-- String
-- Integer
-- Floating point
-- Vector of integers or floating points.
+Configuration files follow the syntax of libconfig. Each section has a name and is delimited by curly braces. Section contain name-value pairs. Values can be of different types (Boolean, String, Integer, Floating point, Vector of integers or floating points).
+
 A system configuration file contains several sections. A few of them (like the `display` section) are mandatory, while other are optional. The following paragraphs describe the structure of each supported section.
 
 ---------------------------------------------------------------------------------------------------
