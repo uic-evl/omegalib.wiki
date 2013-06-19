@@ -1,8 +1,6 @@
 # Omegalib configuration file reference
 
-<p>**Last revision:** ver. 4.0 - 22 May 2013<font color=#ff0000> (This is a preliminary / work in progress document and may be incomplete)</font></p>*
-
-<wiki:toc max_depth="4" />
+**Last revision:** ver. 4.0.3 - 19 June 2013
 
 # Omegalib configuration file reference
 
@@ -28,11 +26,9 @@ The application configuration file contains application-specific options, as det
 This application configuration specifies no option other than which system configuration file to use (in this case, `system/desktop.cfg`)
 
 ## Loading configuration files
-
 By default, applications try to open an application configuration file with the application name and a `cfg` extension. If not found, the library will search for `default.cfg`. The default configuration file can be changed by passing a different file as the first argument to an omegalib application.
 
 ## System configuration syntax
-
 Configuration files follow the syntax of libconfig. Each section has a name and is delimited by curly braces. Section contain name-value pairs. Values can be of different types:
 - Boolean
 - String
@@ -51,7 +47,6 @@ These options go directly into the `config` section of the configuration file
 
 ---------------------------------------------------------------------------------------------------
 ### `display` section
-
 The display configuration section describes the display system geometry, resources and rendering modes used by omegalib. The `display` section contains the following entries:
 - `type` (String, required): The type of the display system manager running the display system. Can be one of the following values
 - `"Equalizer"`: Uses Equalizer to manage the display system.
@@ -66,7 +61,7 @@ The display configuration section describes the display system geometry, resourc
 - `tileResolution`
 - `windowOffset`
 - `latency`
-- `stereoMode`
+- `stereoMode` (string, default `Mono`) - Sets the default stereo mode for the display system. Supported values are `Mono`, `SideBySide`, `Interleaved`. This value can be overridden by each tile, if tiles need to use different stereo modes.
 - `invertStereo` (bool, default `false`) - when set to true and stereo is enabled, invert left and right eyes. This setting overrides the equivalent per-tile setting.
 - `fullscreen` (bool) - enable fullscreen for all tiles. When set to true also disables window borders.
 - `borderless` (bool) - Disable window borders for all tiles (unless specified in tile configuration)
@@ -81,7 +76,6 @@ The display configuration section describes the display system geometry, resourc
 - `tiles`
 
 #### Node Section
-
 - `hostname`
 - `port`
 
@@ -98,8 +92,7 @@ Example:
 
 
 #### Tile Configuration
-
-- `stereoMode`
+- `stereoMode` (string, default `Mono`) - Sets the default stereo mode for the display system. Supported values are `Mono`, `SideBySide`, `Interleaved`. If left unspecified, the stereo mode specified in the `display` section mode will be used.
 - `invertStereo` (bool, default `false`) - when set to true and stereo is enabled, invert left and right eyes. 
 - `device`
 - `center`
