@@ -16,4 +16,4 @@ The current release is **version 4.0.3**
 
 #### osgEarth
 Download this binary package to open .earth files in omegalib. The binary package is offered for Windows only. On other platforms, manually download and build GDAL and osgEarth.
-- osgEarth + GDAL (Windows 32bit) [[Download Zip]](https://dl.dropbox.com/shz/tkp9j5rmb7f0pvu/ntz_6dW2C4/osgEarth-win32?token_hash=AAGQ6Ez1UOs5FrImDm7E7XtgZN0r2tP1JyMSvBqxnQwgbQ&top_level_offset=9)
+- osgEarth + GDAL (Windows 32bit) [Download Zip](https://dl.dropbox.com/shz/tkp9j5rmb7f0pvu/ntz_6dW2C4/osgEarth-win32?token_hash=AAGQ6Ez1UOs5FrImDm7E7XtgZN0r2tP1JyMSvBqxnQwgbQ&top_level_offset=9)
