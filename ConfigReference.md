@@ -64,19 +64,23 @@ The display configuration section describes the display system geometry, resourc
 - `displayStatsOnMaster`
 - `enableVSync`
 - `enableSwapSync`
-- `tiles`
+- `tiles` (section) - This configuration section contains one or more node configuration entries
 
-#### Node Section
+#### Node Configuration
+The `display` `tiles` section contains the configuration of all the tiles in the display system. tiles are grouped by node. Each node represents a machine that is physisically connected to a set of tiles in the display system.
+
+A node configuration has the following entries:
 - `hostname`
 - `port`
 
+A node configuration also contains a set of sub-blocks: each one holds the configuration for a single physical tile.
 Example:
 ```python
 	lyra-01:
 	{
 		hostname="lyra-01";
 		
-		// This is a tile section
+		// This is a tile configuration block
 		t0x1: { device = 0; }; 
 	};
 ```
@@ -221,7 +225,7 @@ Example:
 	};
 ```
 
-
+---------------------------------------------------------------------------------------------------
 ### `console` section
 The `console` section configures the on-screen console.
 - `font` (Subsection): configures the console font, following the same syntax used for the `defaultFont` section.
@@ -239,6 +243,7 @@ Example:
 	};
 ```
 
+---------------------------------------------------------------------------------------------------
 ### `missionControl` section
 Example:
 ```python
