@@ -45,3 +45,4 @@ This page offers extended information on how to develop applications for omegali
 
 ## Special Topics
 - [[How to run python scripts in CAVE2|CAVE2HowTo]]
+- [[How to compile and run osgearth inside omegalib on Mac|osgearthHowTo]]
