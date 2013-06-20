@@ -31,6 +31,7 @@ Note that you need to attach the light to the camera **AND** to the head trackab
 ## FAQ
 
 ### "git cloning the repository fails with an SSL3_GET_SERVER_CERTIFICATE error"
+**Added:** ver. 4.0 - 20 June 2013
 doing `git clone https://github.com/febret/omegalib.git omegalib --recursive`
 gives this in reply:
 ```
@@ -43,14 +44,11 @@ A complete asnwer to this problem can be found here:
 http://stackoverflow.com/questions/3777075/ssl-certificate-rejected-trying-to-access-github-over-https-behind-firewall
 
 A quick solution is to ignore ssl certificate verification just for this repository clone:
+
 '''
 env GIT_SSL_NO_VERIFY=true git clone https://github/febret/omegalib.git omegalib --recursive
 '''
 
-
-
-
-**Added:** ver. 4.0 - 20 June 2013
 
 ### "I set the camera position to (x, y, z) but the output is not what I expected"
 **Added:** ver. 3.2 - 20 December 2012
