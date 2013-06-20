@@ -19,11 +19,13 @@ If you don't have them install the following:
 I keep my code under ~/projects. Create a directory where you will put OpenSceneGraph, omegalib and osgearth and go into that directory.
 
 ## Prerequisites libraries installation
-`brew install ffmpeg gdal coin jasper
-tar xzvf OpenSceneGraph-3.0.1
-cd OpenSceneGraph-3.0.1
-mkdir build
-cd ../`
+```python
+> brew install ffmpeg gdal coin jasper
+> tar xzvf OpenSceneGraph-3.0.1
+> cd OpenSceneGraph-3.0.1
+> mkdir build
+> cd ../
+```
 
 ## Download omegalib and preconfigure
 `git clone https://github.com/febret/omegalib.git omegalib --recursive
@@ -80,7 +82,6 @@ You probably want to add this lines in your ~/.profile
 
 # Loading an .earth file in omegalib!
 orun -s chicago_flat.py
-
 
 
 
