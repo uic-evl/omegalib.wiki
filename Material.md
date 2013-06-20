@@ -10,6 +10,7 @@ Method(s)| Description
 `setColor(Color diffuse, Color emissive)`| Sets the diffuse and emissive colors for this material. After calling `setColor`, the passed colors will **override** any color definition specified in the entity effect.
 `reset()`| Resets all material properties to their default values. Colors and transparency will switch back to their default values (that is, whatever is specified in the entity effect. Uniforms attached to the material will not be deleted by this call. To delete uniforms, call `removeAllUniforms`.
 `parse(string definiton)`| 
+`setProgram(string program)`| Sets the shading program to be used by this material. An empty string switches to the fixed-function pipeline for this material.
 `setAlpha(bool value)`, `getAlpha()`| Sets or gets the material alpha value. `setAlpha` only sets the value of the unif_Alpha uniform. By default, cyclops shaders use this uniform to modulate fragment alpha values after lighting (see `postLightingSection/default.frag`). This behavior can be modified by the user, redefining the @postLightingSection shader macro.
 `setPolygonOffset(float factor, float units)`| 
 `setShininess(float value)`, `float getShininess()`| 
@@ -20,6 +21,9 @@ Method(s)| Description
 `setDoubleFace(bool value)`, `isDoubleFace()`| 
 `setAdditive(bool value)`, `isAdditive()`| 
 `setDepthTestEnabled(bool value)`, `isDepthTestEnabled()`| 
+|`setLit(bool value)`, `bool getLit()` | Enables or disables lighting for the material. Only supported by fixed-function materials |
 **Textures**| 
 `setDiffuseTexture(String texture)`, `String getDiffuseTexture()`| 
 `setNormalTexture(String texture)`, `String getNormalTexture()`| 
+
+
