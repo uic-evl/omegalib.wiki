@@ -2,7 +2,7 @@
 
 These functions are used to access the scene, query nodes and read input events.
 
-### `getScene()`
+### [[SceneNode]] getScene()
 
 Returns the root node of the scene.
 
@@ -14,11 +14,11 @@ root.setPosition(Vector3(0, 2, 0))
 ```
 
 
-### `getEvent()`
+### [[Event]] getEvent()
 
 Returns the event currenty being processed. Should be used only inside an event handler function.
 
-### `getRayFromEvent(evt)`
+### getRayFromEvent([[Event]] evt)
 
 Returns a 3D ray from events that support ray generation.
 `Pointer`, `Wand` and `Mocap` events all support the generation of 3D rays into the scene. A typical use of rays is object picking. (see `querySceneRay`)
