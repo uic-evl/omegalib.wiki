@@ -1,6 +1,6 @@
 > `[[module omega]]`
 
-<p>**Last revision:** ver. 4.0.3 - 18 June 2013</p>
+**Last revision:** ver. 4.0.3 - 18 June 2013
 
 These functions control execution and can be used to start stop and clean scripts, and to execute deferred code.
 

@@ -29,11 +29,14 @@ This version adds auto-update support for windows. The omegalib windows binaries
 - **4.0.3**: Added config support for inverted stereo (see `invertStereo` in [[ConfigReference]])
 - **4.0.3**: Added run flags to control `PythonInterpreter.runFile`
 - **4.0.3**: **FIX** script running with relative paths was broken.
+- **4.0.4**: Fixed inverted stereo
 
 **cyclops**
 - Major revision of the Material API. Materials have a lot more properties and flags. Multiple material layers can be added to an entity, without having to use the `setEffect` string. `setEffect` is not just a shorthand version of adding material layers to an Entity.
 - **4.0.1** **FIX** incorrect handling of `-t` transparent effect flag.
 - **4.0.1** **FIX** material state issues (issue #11)
+- **4.0.5** `Material` `setlit`, `getLit` (only working for fixed-function pipeline materials)
+- **4.0.5** **FIX** Text3D color issues
 
 **omegaToolkit**
 - **4.0.2** Improved widget creation python API.

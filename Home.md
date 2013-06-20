@@ -26,6 +26,7 @@ This page offers extended information on how to develop applications for omegali
 - [[OpenGL Programming in Omegalib|BasicOpenGL]]
 - [[OpenSceneGraph programming in Omegalib|BasicOSG]]
 - [[Vtk Programming in Omegalib|BasicVtk]]
+- [Omegalib C++ API Reference](http://omegalib.googlecode.com/svn/refdocs/trunk/html/index.html)
 
 ## Feature Guides
 
@@ -44,3 +45,4 @@ This page offers extended information on how to develop applications for omegali
 
 ## Special Topics
 - [[How to run python scripts in CAVE2|CAVE2HowTo]]
+- [[How to compile and run osgearth inside omegalib on Mac|How-to-compile-and-run-osgearth-in-omegalib-on-Mac]]
