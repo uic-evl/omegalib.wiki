@@ -19,7 +19,7 @@ If you don't have them install the following:
 I keep my code under ~/projects. Create a directory where you will put OpenSceneGraph, omegalib and osgearth and go into that directory.
 
 ## Prerequisites libraries installation
-```python
+```shell
 > brew install ffmpeg gdal coin jasper
 > tar xzvf OpenSceneGraph-3.0.1
 > cd OpenSceneGraph-3.0.1
