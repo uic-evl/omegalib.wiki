@@ -23,6 +23,7 @@ This solution assumes you have minimal knowledge of the CMake build system. This
 
 - Create a new directory (say, `myapp-source`).
 - copy `omegaSource`/CMakeModules/FindOmegalib.cmake to myapp-source
+
 > `omegaSource` is the path to the omegalib source directory (i.e. the directory where you cloned the omegalib git repository)
 
 ### Step 2: Create the source and cmake file
