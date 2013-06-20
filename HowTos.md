@@ -44,10 +44,9 @@ A complete asnwer to this problem can be found here:
 http://stackoverflow.com/questions/3777075/ssl-certificate-rejected-trying-to-access-github-over-https-behind-firewall
 
 A quick solution is to ignore ssl certificate verification just for this repository clone:
-
-'''
+```
 env GIT_SSL_NO_VERIFY=true git clone https://github/febret/omegalib.git omegalib --recursive
-'''
+```
 
 
 ### "I set the camera position to (x, y, z) but the output is not what I expected"
