@@ -10,7 +10,6 @@ This page contains suggestions, code snippets and tips that are not elaborate en
 ## Python Snippets
 
 ### Creating a headlight
-
 **Added:** ver. 3.3 - 29 January 2013
 In some applications you want to have a light attached to the main camera: when the camera moves and rotates the light should follow. This is very easy to implement, given that the `Camera` class derives from `SceneNode`, and it can have children attached to it:
 ```python
@@ -31,8 +30,29 @@ Note that you need to attach the light to the camera **AND** to the head trackab
 
 ## FAQ
 
-### "I set the camera position to (x, y, z) but the output is not what I expected"
+### "git cloning the repository fails with an SSL3_GET_SERVER_CERTIFICATE error"
+doing `git clone https://github.com/febret/omegalib.git omegalib --recursive`
+gives this in reply:
+```
+Cloning into omegalib...
+error: SSL certificate problem, verify that the CA cert is OK. Details:
+error:14090086:SSL routines:SSL3_GET_SERVER_CERTIFICATE:certificate verify failed while accessing https://github.com/febret/omegalib.git/info/refs
+```
 
+A complete asnwer to this problem can be found here:
+http://stackoverflow.com/questions/3777075/ssl-certificate-rejected-trying-to-access-github-over-https-behind-firewall
+
+A quick solution is to ignore ssl certificate verification just for this repository clone:
+'''
+env GIT_SSL_NO_VERIFY=true git clone https://github/febret/omegalib.git omegalib --recursive
+'''
+
+
+
+
+**Added:** ver. 4.0 - 20 June 2013
+
+### "I set the camera position to (x, y, z) but the output is not what I expected"
 **Added:** ver. 3.2 - 20 December 2012
 Cameras in omegalib (and in other VR toolkits) work a little differently than what yo could expect in classic graphic engines. There are two things that influence the final camera view:
 - The camera position and orientation, which infuence the view transform. They determine the conversion between the physical space in your system , and the space used your virtual world.
