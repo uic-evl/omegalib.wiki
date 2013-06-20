@@ -21,6 +21,7 @@ I keep my code under ~/projects. Create a directory where you will put OpenScene
 ## Prerequisites libraries installation
 ```shell
 > brew install ffmpeg gdal coin jasper
+> wget http://www.vmateevitsi.com/omega/OpenSceneGraph-3.0.1.tar.gz
 > tar xzvf OpenSceneGraph-3.0.1
 > cd OpenSceneGraph-3.0.1
 > mkdir build
@@ -98,8 +99,11 @@ Set the environmental variables with the right paths:
 
 You probably want to add this lines in your ~/.profile
 
-# Loading an .earth file in omegalib!
-orun -s chicago_flat.py
+# Loading an example .earth file in omegalib! (Chicago flat map)
+Download the following
+* [omegalib python script](http://www.vmateevitsi.com/omega/chicago_flat.py)
+* [osgearth configuration file](http://www.vmateevitsi.com/omega/chicago_flat.earth)
 
-
+## Run it!
+~/projects/omegalib/build/bin/orun -s chicago_flat.py
 
