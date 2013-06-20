@@ -12,8 +12,8 @@ The following guide has been written for Mac OSX 10.7. It should work on Mac OSX
 
 # Prerequisites
 If you don't have them install the following:
-[HomeBrew](http://mxcl.github.io/homebrew/)
-[XQuartz](http://xquartz.macosforge.org/landing/)
+* [HomeBrew](http://mxcl.github.io/homebrew/)
+* [XQuartz](http://xquartz.macosforge.org/landing/)
 
 # Step by step guide
 I keep my code under ~/projects. Create a directory where you will put OpenSceneGraph, omegalib and osgearth and go into that directory.
