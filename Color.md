@@ -10,7 +10,7 @@ c3 = Color(1, 0, 0, 1)
 The exadecimal representation of a color may or may not specify the alpha component. `Color('#ff0000')` and `Color('#ff0000ff')` are both valid. When no alpha component is specified, it is set to `ff` by default.
 
 When using a named color, valid color names (and corresponding RGB values) are as follows (color names are case insensitive):
-| **Color Name* | **Color Value** |
+| **Color Name** | **Color Value** |
 |---|---|
 | White | Color(1.0f, 1.0f, 1.0f) |
 |Black | Color(0.0f, 0.0f, 0.0f)
