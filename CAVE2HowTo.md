@@ -80,7 +80,6 @@ CAVE2 uses a supercollider sound serve that can be controlled with the sound API
 
 
 ### Fixing configuration
-
 If when you start your program in CAVE2 it just displays on the head node, or on a subset of the CAVE2, that's likely because the wrong configuration has been set as default. Fixing this is easy, you just need to modify the `default.cfg` file under `/data/evl/omegalib-user/core/data`. The file will look similar to this:
 ```python
 	config:
@@ -97,3 +96,6 @@ If when you start your program in CAVE2 it just displays on the head node, or on
 ```
 
 Make sure that the `systemConfig = "evl/lyra-xinerama.cfg";` is the only uncommented line: in the example above, omegalib is configured to run in desktop mode.
+
+### Directory permissions
+When launching `orun` you need to make sure you are running it from a directory on which you have write permissions. `orun` will need to create log files and Equalizer configuration files there. If your program segfaults immediately after running (i.e. before you see the ssh connection messages to the cluster nodes), the problem is probably due to incorrect directory permissions.
