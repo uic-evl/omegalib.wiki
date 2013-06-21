@@ -5,7 +5,7 @@ This page explains how to set up the build environment for an empty omegalib app
 When creating a new omegalib application, you have three options:
 - **Solution 1: Create an external application using CMake**: This the preferred solution. You would create a cmake file for your own application (this assumes you have basic knowledge of cmake) and use the `find_package` CMake command to link your application to your local omegalib build.
 
-- **Solution 2: Add it to the omegalib build**: This is a good solution if you want to add an application to the actual omegalib distribution. Your application would be under omegaSource/src/apps. Building omegalib would automatically build your application as well. 
+- **Solution 2: Add it to the omegalib build**: This is a good solution if you want to add an application to the actual omegalib distribution. Your application would be under omegaSource/src/apps. Building omegalib will automatically build your application and place it in the output binary directory with the rest of the omegalib libraries and executables.
  
 - **Solution Don't Do This Please: Create an external application using a native build system directly (make, Visual Studio, etc.)**: Altough doable, this solution is not officially supported. You should really use CMake, and save yourself a few headaches. If you must choose this path the basic steps would be:
 - add omegaSource/include, omegaSource/ext/include and omegaBuild/include, omegaBuild/omicron/omicron/include to your compiler include paths
