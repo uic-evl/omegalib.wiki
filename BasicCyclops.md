@@ -1,6 +1,6 @@
 # Cyclops programming in omegalib
 
-<p>**Last revision:** ver. 3.7 - 3 May 2013</p>
+**Last revision:** ver. 3.7 - 3 May 2013
 
 In this page we will introduce Cyclops programming. Cyclops is a utility library that sits on top of omegalib and OpenSceneGraph. It is designed to speed-up development of simple graphical applications, without having to deal with the low-level details of osg. In a sense, cyclops is the `GLUT` library of omegalib. Some of cyclops features are:
 - Support for loading scenes defined in a simple xml format
@@ -77,7 +77,6 @@ After creating the scene manager, the `initialize` method creates a few simple o
 - `colored -d #ffffff`: forces the object diffuse color to white (hex ffffff)
 - `textured`: renders the object with its default diffuse texture if present
 - `textured -d textures/dalbeton.jpg`: forces the diffuse texture of the object to the specified file
-- `blueprint`: does a double-pass rendering of the object, wireframe on top of a flat color shading.
 
 ## Cyclops Hello World, Take 2
 
