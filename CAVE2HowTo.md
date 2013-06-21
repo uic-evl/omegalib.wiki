@@ -1,13 +1,13 @@
 **Last revision:** ver. 4.0 - 28 May 2013
 
-This step by step guide explains how to run omegalib scripts on the EVL CAVE2 system. It is targeted at users that already have an account set up in the system. For more information on python programming check the [BasicPython] page, or the python reference section in the sidebar
+This step by step guide explains how to run omegalib scripts on the EVL CAVE2 system. It is targeted at users that already have an account set up in the system. For more information on python programming check the [[BasicPython]] page, or the python reference section in the sidebar.
+
+This guide can also serve as a basis for other cluster system setups.
 
 ## Prerequisites
-
 The user should have a personal account on the CAVE2 cluster, and should be able to `ssh` into the cluster head node. Furthermore, password-less ssh into other nodes in the cluster from the head node should be set up.
 
 ## Step 1: setting the path
-
 The omegalib user version is installed in `/data/evl/omegalib-user`. To simplify launching scripts from your account, you should add the binary folder from this install to your path. For instance, you can add the following lines to the `.bashrc` file in your home directory:
 **NOTE** To use OpenSceneGraph plugins (for instance to load obj files, .earth files etc), you will have to add the respective paths to the `LD_LIBRARY_PATH` variable.
 ```python
