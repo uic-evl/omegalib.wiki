@@ -3,7 +3,7 @@
 This page explains how to set up the build environment for an empty omegalib application. When using **omegaSource** on this page, we refer to the root directory of your source copy of omegalib. **omegaBuild** will be the root directory of your build.
 
 When creating a new omegalib application, you have three options:
-- **SOlution 1: Create an external application using CMake**: This the preferred solution. You would create a cmake file for your own application (this assumes you have basic knowledge of cmake) and use the `find_package` CMake command to link your application to your local omegalib build.
+- **Solution 1: Create an external application using CMake**: This the preferred solution. You would create a cmake file for your own application (this assumes you have basic knowledge of cmake) and use the `find_package` CMake command to link your application to your local omegalib build.
 
 - **Solution 2: Add it to the omegalib build**: This is a good solution if you want to add an application to the actual omegalib distribution. Your application would be under omegaSource/src/apps. Building omegalib would automatically build your application as well. 
  
