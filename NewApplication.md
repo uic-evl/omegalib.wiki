@@ -1,5 +1,3 @@
-# Creating an omegalib application
-
 **Last revision:** ver. 4.0.5 - 20 April 2012
 
 This page explains how to set up the build environment for an empty omegalib application. When using **omegaSource** on this page, we refer to the root directory of your source copy of omegalib. **omegaBuild** will be the root directory of your build.
