@@ -1,8 +1,5 @@
-# Running omegalib scripts in CAVE2
+**Last revision:** ver. 4.0 - 28 May 2013
 
-# Running omegalib scripts in CAVE2
-
-<p>**Last revision:** ver. 4.0 - 28 May 2013</p>
 This step by step guide explains how to run omegalib scripts on the EVL CAVE2 system. It is targeted at users that already have an account set up in the system. For more information on python programming check the [BasicPython] page, or the python reference section in the sidebar
 
 ## Prerequisites
