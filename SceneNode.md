@@ -10,10 +10,10 @@ Method(s)| Description
 `create(string name)` **static**| Creates a scene node with the specified name
 `getName()`| Gets the node name
 **Transformation**| 
-`getPosition()`| Gets the node position
+`Vector3 getPosition()`| Gets the node position
 `setPosition(Vector3 pos)`, `getPosition()`| Gets and sets the node position
-`getScale()`, `setScale(Vector3 pos)`| Gets and sets the node scale
-`getOrientation()`, `setOrientation(Quaternion orientation)`| Gets and sets the node orientation
+`Vector3 getScale()`, `setScale(Vector3 pos)`| Gets and sets the node scale
+`Quaternion getOrientation()`, `setOrientation(Quaternion orientation)`| Gets and sets the node orientation
 `yaw(float rads)`, `pitch(float rads)`, `roll(float rads)`| Applies a yaw, pitch or roll to the node (in radians)
 `lookAt(Vector3 position, Vector3 upvector)`| Makes the node face the specified position and orients the node Y axis to correspond to the passed up vector.
 `setFacingCamera([[Camera]] camera)` `[[Camera]] getFacingCamera()`| Makes the node face the specified camera (billboard) pass `None` to disable billboard mode.
