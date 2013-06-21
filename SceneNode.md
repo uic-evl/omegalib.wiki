@@ -10,8 +10,7 @@ Method(s)| Description
 `create(string name)` **static**| Creates a scene node with the specified name
 `string getName()`| Gets the node name
 **Transformation**| 
-`Vector3 getPosition()`| Gets the node position
-`setPosition(Vector3 pos)`, `getPosition()`| Gets and sets the node position
+`setPosition(Vector3 pos)`, `Vector3 getPosition()`| Gets and sets the node position
 `Vector3 getScale()`, `setScale(Vector3 pos)`| Gets and sets the node scale
 `Quaternion getOrientation()`, `setOrientation(Quaternion orientation)`| Gets and sets the node orientation
 `yaw(float rads)`, `pitch(float rads)`, `roll(float rads)`| Applies a yaw, pitch or roll to the node (in radians)
