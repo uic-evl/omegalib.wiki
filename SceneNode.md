@@ -8,7 +8,7 @@ Method(s)| Description
 |---|---|
 **Basic**| 
 `create(string name)` **static**| Creates a scene node with the specified name
-`getName()`| Gets the node name
+`string getName()`| Gets the node name
 **Transformation**| 
 `Vector3 getPosition()`| Gets the node position
 `setPosition(Vector3 pos)`, `getPosition()`| Gets and sets the node position
