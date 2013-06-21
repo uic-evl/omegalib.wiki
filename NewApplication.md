@@ -48,6 +48,9 @@ The last line, `target_link_libraries(myapp ${OMEGA_LIB})`, links your applicati
 Now run cmake using `myapp` as your source directory. During configuration, CMake will ask you to set the `Omegalib_DIR` variable. Set this to the path of your omegalib build directory (i.e, on Windows the directory containing OmegaLib.sln). Configure, generate, exit. You should now have a build environment ready for your application.
 **Note:** In windows when you run your application, you should have the binary folder from the omegalib install containing the omegalib dlls in your `PATH`, otherwise the application will fail to launch due to missing dlls. 
 
+You can download a prepackaged external application example here:
+http://febret.github.io/omegalib/omegalib-external-app.tar.gz
+
 ---------------------------------------------------------------------
 ## Solution 2: Adding an application to the omegalib build
 
@@ -103,5 +106,4 @@ if your application just uses openGL functionality, you can simply add this line
 ### Step 4: Done!
 
 You should be all set now. Just reopen the omegalib solution and build (or run `make` on linux). Your application binary should be created in the default omegalib bin directory.
-
 
