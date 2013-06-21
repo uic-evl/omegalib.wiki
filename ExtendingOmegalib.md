@@ -1,7 +1,4 @@
-# Mixing Python and C++
-
-<p>**Last revision:** ver. 3.7 - 20 April 2012<font color=#ff0000> (This is a preliminary / work in progress document and may be incomplete)</font>
-</p>
+**Last revision:** ver. 3.7 - 20 April 2012
 
 When needed you can build part of your program using C++ and turn that into a **python module** integrating the omegalib API. You can then import this module into python using `import moduleName` and use some of its exposed interfaces. This guide is divided into two parts: a guide on how to create a CMake configuation to build a CMake configuration to build the module, and how to expose your custom C++ code to python.
 
