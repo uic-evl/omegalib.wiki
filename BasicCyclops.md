@@ -1,5 +1,3 @@
-# Cyclops programming in omegalib
-
 **Last revision:** ver. 3.7 - 3 May 2013
 
 In this page we will introduce Cyclops programming. Cyclops is a utility library that sits on top of omegalib and OpenSceneGraph. It is designed to speed-up development of simple graphical applications, without having to deal with the low-level details of osg. In a sense, cyclops is the `GLUT` library of omegalib. Some of cyclops features are:
