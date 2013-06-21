@@ -7,38 +7,37 @@ Base class for nodes in the scene graph
 Method(s)| Description
 |---|---|
 **Basic**| 
-`create(name)` **static**| Creates a scene node with the specified name
-`getName()`| Gets the node name
+`create(string name)` **static**| Creates a scene node with the specified name
+`string getName()`| Gets the node name
 **Transformation**| 
-`getPosition()`| Gets the node position
-`setPosition(pos)`, `getPosition()`| Gets and sets the node position
-`getScale()`, `setScale(pos)`| Gets and sets the node scale
-`getOrientation()`, `setOrientation(orientation)`| Gets and sets the node orientation
-`yaw(rads)`, `pitch(rads)`, `roll(rads)`| Applies a yaw, pitch or roll to the node (in radians)
-`lookAt(position, upvector)`| Makes the node face the specified position and orients the node Y axis to correspond to the passed up vector.
-`setFacingCamera(camera)` `getFacingCamera()`| Makes the node face the specified camera (billboard) pass `None` to disable billboard mode.
+`setPosition(Vector3 pos)`, `Vector3 getPosition()`| Gets and sets the node position
+`Vector3 getScale()`, `setScale(Vector3 pos)`| Gets and sets the node scale
+`Quaternion getOrientation()`, `setOrientation(Quaternion orientation)`| Gets and sets the node orientation
+`yaw(float rads)`, `pitch(float rads)`, `roll(float rads)`| Applies a yaw, pitch or roll to the node (in radians)
+`lookAt(Vector3 position, Vector3 upvector)`| Makes the node face the specified position and orients the node Y axis to correspond to the passed up vector.
+`setFacingCamera([[Camera]] camera)` `[[Camera]] getFacingCamera()`| Makes the node face the specified camera (billboard) pass `None` to disable billboard mode.
 **Hierarchy**| 
-`numChildren()`| Gets the number of children of this node
-`getChildByName(name)`| Finds a child by name
-`getChildByIndex(index)`| Gets a child by index
-`addChild(node)`| Adds a child to this node
-`removeChildByRef(node)`| Removes a child by reference
-`removeChildByName(name)`| Removes a child by its name
-`removeChildByIndex(index)`| Removes a child by its index
-`getParent()`| Gets the node parent
+`int numChildren()`| Gets the number of children of this node
+`[[SceneNode]] getChildByName(string name)`| Finds a child by name
+`[[SceneNode]] getChildByIndex(int index)`| Gets a child by index
+`addChild([[SceneNode]] node)`| Adds a child to this node
+`removeChildByRef([[SceneNode]] node)`| Removes a child by reference
+`removeChildByName(string name)`| Removes a child by its name
+`removeChildByIndex(int index)`| Removes a child by its index
+`[[SceneNode]] getParent()`| Gets the node parent
 **Visibility**| 
-`isVisible()`, `setVisible(value)`| Gets or sets the node visibility status
+`bool isVisible()`, `setVisible(bool value)`| Gets or sets the node visibility status
 **Bounding box**| 
-`isBoundingBoxVisible()`, `setBoundingBoxVisible(value)`| 
-`getBoundMinimum()`, `getBoundMaximum()`| Gets the bounding box minimum or maximum points (as `Vector3`)
-`getBoundCenter()`| Gets the bounding box center (as `Vector3`)
-`getBoundRadius()`| Gets the bounding box radius
+`bool isBoundingBoxVisible()`, `setBoundingBoxVisible(bool value)`| 
+`Vector3 getBoundMinimum()`, `Vector3 getBoundMaximum()`| Gets the bounding box minimum or maximum points
+`Vector3 getBoundCenter()`| Gets the bounding box center
+`float getBoundRadius()`| Gets the bounding box radius
 **Selection control**| 
-`isBoundingBoxVisible()`, `setBoundingBoxVisible(value)`| 
-`isSelected()`, `setSelected(value)`| 
-`isSelectable()`, `setSelectable(value)`| 
-`getTag()`, `setTag(tag)`| Gets or sets the string tag for the node
-`getFacingCamera()`, `setFacingCamera(camera)`| Gets or sets the camera this node should be always facing (billboard mode)
+`bool isBoundingBoxVisible()`, `setBoundingBoxVisible(bool value)`| 
+`bool isSelected()`, `setSelected(bool value)`| 
+`isSelectable()`, `setSelectable(bool value)`| 
+`string getTag()`, `setTag(string tag)`| Gets or sets the string tag for the node
+`[[Camera]] getFacingCamera()`, `setFacingCamera([[Camera]] camera)`| Gets or sets the camera this node should be always facing (billboard mode)
 
 ### Examples
 
