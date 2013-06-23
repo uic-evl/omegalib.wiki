@@ -1,7 +1,8 @@
 > `[[module omega]]`
 > extends `[[SceneNode]]`
+> wraps [omega::Camera](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_1_1_camera.html)
 
-Wraps the [omega::Camera](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_1_1_camera.html) class. Controls the applications camera (accessed through `getDefaultCamera()` or additional cameras in the application.
+Controls the applications camera (accessed through `getDefaultCamera()` or additional cameras in the application.
 
 ### Methods
 Method(s)| Description
