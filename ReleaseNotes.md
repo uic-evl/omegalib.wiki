@@ -30,6 +30,7 @@ This version adds auto-update support for windows. The omegalib windows binaries
 - **4.0.3**: Added run flags to control `PythonInterpreter.runFile`
 - **4.0.3**: **FIX** script running with relative paths was broken.
 - **4.0.4**: Fixed inverted stereo
+- **4.0.6**: Fixed keyboard/mouse camera orientation issue
 
 **cyclops**
 - Major revision of the Material API. Materials have a lot more properties and flags. Multiple material layers can be added to an entity, without having to use the `setEffect` string. `setEffect` is not just a shorthand version of adding material layers to an Entity.
