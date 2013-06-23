@@ -9,4 +9,5 @@
 |[[Data Access]]			|[[SceneNode]]		|[[DrawInterface]]	|
 |[[Event]]				|[[Camera]]		|[[Font]]		|
 |[[Color]]				|[[Actor]]		|[[PixelData]]		|
+|					|[[CameraController]]	|			|
 
