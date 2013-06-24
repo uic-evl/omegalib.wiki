@@ -35,7 +35,7 @@ The function returns a tuple containing three values:
 - A `Vector3` containing the ray origin
 - A `Vector3`containing the ray direction
 
-### `querySceneRay(Vector3 origin, Vector3 dir, callback)`
+### `querySceneRay([[Vector]]3 origin, [[Vector]]3 dir, callback)`
 
 Performs a query on the scene using a ray defined by the `origin` and `dir` parameters. For each hit node, it invokes a callback function taking the node reference and distance to the origin as parameters.
 
@@ -86,7 +86,7 @@ def onEvent():
 setEventFunction(onEvent)
 ```
 
-### `hitNode([[SceneNode]] node, Vector3 origin, Vector3 direction)`
+### `hitNode([[SceneNode]] node, [[Vector]]3 origin, [[Vector]]3 direction)`
 Computes a ray / scene node interesction. Returns a tuple with two elements:
 - Elements 0 is a boolean set to true if the ray interescts the node
 - Element 1 is a Vector3 storing the intersection position
