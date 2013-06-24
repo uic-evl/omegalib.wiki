@@ -19,8 +19,13 @@ earlier rather than later, with a message indicating the expected type.
 When Python is run with the ``-O`` or ``-OO`` flags, assertions are
 removed and the code executes faster.
 
+-----------
+Core Classes
+-----------
 [[Vector]]
+
 [[Quaternion]]
+
 [[Matrix]]
 
 -----------
