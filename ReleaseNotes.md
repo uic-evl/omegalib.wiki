@@ -8,7 +8,7 @@ Omegalib versions are identified by a major, minor and release number:
 # omegalib 4
 omegalib version 4 will introduce and refine multi-view support and view streaming. No API breaks are planned for this version.
 
-## omegalib v4.1 (**work in progress**)
+## omegalib v4.1 (**current developer version**)
 ### Notes
 ### Major Changes
 
