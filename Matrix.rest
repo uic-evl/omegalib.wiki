@@ -1,5 +1,6 @@
 > `[[module euclid]]`
 
+
 Two matrix classes are supplied, **Matrix3**, a 3x3 matrix for working with 2D
 affine transformations, and **Matrix4**, a 4x4 matrix for working with 3D
 affine transformations.
