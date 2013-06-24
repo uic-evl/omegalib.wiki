@@ -11,7 +11,8 @@ omegalib version 4 will introduce and refine multi-view support and view streami
 ## omegalib v4.1 (**current developer version**)
 ### Notes
 ### Major Changes
-
+**omegaOsg**
+- **FIX** fixed depth test issue on some linux installs
 
 ## omegalib v4.0.6
 ### Notes
