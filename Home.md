@@ -17,7 +17,7 @@ This page offers extended information on how to develop applications for omegali
 - `[[module omega]]` the core omegalib module
 - `[[module omegaToolkit]]` a module with a few utility classes
 - `[[module cyclops]]` a simple osg-based graphic engine
-- [[ euclid |http://code.google.com/p/pyeuclid/source/browse/trunk/euclid.txt]] a 3d math module
+- `[[module euclid]]` a 3d math module
 	
  
 ## C++ Programming
