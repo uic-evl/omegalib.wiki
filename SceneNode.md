@@ -12,7 +12,7 @@ Method(s)| Description
 **Transformation**| 
 `setPosition(Vector3 pos)`, `[[Vector]]3 getPosition()`| Gets and sets the node position
 `[[Vector]]3 getScale()`, `setScale([[Vector]]3 pos)`| Gets and sets the node scale
-`Quaternion getOrientation()`, `setOrientation(Quaternion orientation)`| Gets and sets the node orientation
+`[[Quaternion]] getOrientation()`, `setOrientation([[Quaternion]] orientation)`| Gets and sets the node orientation
 `yaw(float rads)`, `pitch(float rads)`, `roll(float rads)`| Applies a yaw, pitch or roll to the node (in radians)
 `lookAt([[Vector]]3 position, [[Vector]]3 upvector)`| Makes the node face the specified position and orients the node Y axis to correspond to the passed up vector.
 `setFacingCamera([[Camera]] camera)` `[[Camera]] getFacingCamera()`| Makes the node face the specified camera (billboard) pass `None` to disable billboard mode.
