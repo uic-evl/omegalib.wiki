@@ -1,10 +1,4 @@
-# Quick Commands Reference
-
-<p>**Last revision:** ver. 3.7 - 3 May 2013
-</p>
-
-
-# Quick Commands Reference
+**Last revision:** v4.1.0 - 23 June 2013
 
 In addition to running python code, the omegalib interactive console supports **quick commands** that perform some utility functions at runtime. All quick commands start with a colon symbol, like `:q` or `:r`. 
 All omegalib modules (classes derived from `EngineModule`) can expose quick commands.
