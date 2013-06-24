@@ -8,7 +8,12 @@ Omegalib versions are identified by a major, minor and release number:
 # omegalib 4
 omegalib version 4 will introduce and refine multi-view support and view streaming. No API breaks are planned for this version.
 
-## omegalib v4.0.x (current developer version)
+## omegalib v4.1 (**work in progress**)
+### Notes
+### Major Changes
+
+
+## omegalib v4.0.6
 ### Notes
 **Sound API changes** All sound paths in applications need to switch to use relative paths.
 This version adds auto-update support for windows. The omegalib windows binaries are pulled from https://github.com/febret/omegalib-windows
