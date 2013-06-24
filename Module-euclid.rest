@@ -19,6 +19,10 @@ earlier rather than later, with a message indicating the expected type.
 When Python is run with the ``-O`` or ``-OO`` flags, assertions are
 removed and the code executes faster.
 
+[[Vector]]
+[[Quaternion]]
+[[Matrix]]
+
 -----------
 2D Geometry
 -----------
@@ -38,7 +42,6 @@ To find the corresponding closest point on the circle to the line::
 
     >>> line.connect(circ).p2
     Point2(1.59, 0.59)
-
 
 Point2
 ------
