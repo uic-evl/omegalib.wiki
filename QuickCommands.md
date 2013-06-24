@@ -49,6 +49,10 @@ Here is alist of the quick commands supported by various omegalib modules and ap
 | `:f` | Draw current frames-per-second onscreen |
 | `:porthole [xmlFile] [cssFile]` | Turn on the Porthole web server. Accepts an optional xml interface description and css style. When left unspecified, `porthole/porthello.xml` and `porthole/porthello.css` will be used. For more information about porthole see the [PortholeReference Porthole Reference Page] |
 | `:check_update` | *windows only* looks for an updates version of omegalib and if one is found shows a download link. Updates are automatically checked each day when orun starts. |
+| *omegaToolkit* | |
+| `:interactor-move [on/off]` | Enables or disables object moving with interactors (supported by wand interactor only) |
+| `:interactor-rotate [on/off]` | Enables or disables object rotating with interactors (supported by wand interactor only) |
+| `:interactor-scale [on/off]` | Enables or disables object scaling with interactors (supported by wand interactor only) |
 | *cyclops* | |
 | `:shaderInfo` | Print a list of currently loaded shaders. |
 | **omegaOsg** | |
