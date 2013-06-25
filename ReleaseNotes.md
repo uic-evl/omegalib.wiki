@@ -11,6 +11,8 @@ omegalib version 4 will introduce and refine multi-view support and view streami
 ## omegalib v4.1 (**current developer version**)
 ### Notes
 ### Major Changes
+**omega**
+- death switch timeout automatically kills stuck slave instances
 **omegaToolkit**
 - Wand manipulator quick commands for enabling move/rotate/scale
 **omegaOsg**
