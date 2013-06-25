@@ -37,6 +37,8 @@ These options go directly into the `config` section of the configuration file
 - `pointerSize` (bool, default 32): the size in pixels of 2D pointers.
 - `deathSwitchTimeout` (int, default 60): the timeout in seconds before slave instances automatically shutdown if no update is received.
 
+> **NOTE** the `pythonShellEnabled` settng can be specified in the application config file as well. Setting in the application configuration **overrides** the setting in system configuration
+
 ---------------------------------------------------------------------------------------------------
 ### `display` section
 The display configuration section describes the display system geometry, resources and rendering modes used by omegalib. The `display` section contains the following entries:
