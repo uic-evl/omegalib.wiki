@@ -7,10 +7,10 @@ Controls the applications camera (accessed through `getDefaultCamera()` or addit
 ### Methods
 Method(s)| Description
 |---|---|
-`setPitchYawRoll(Vector3 value)`| Sets the camera orientation as yaw, pitch roll in radians. `value` is a `Vector3`. For example, to rotate 45 degrees around the global Y axis: {{{ camera.setPitchYawRoll(Vector3(0, radians(45), 0)) }}}
-`Vector3 getHeadOffset()`, `setHeadOffset(Vector3 value)`| 
+`setPitchYawRoll([[Vector]]3 value)`| Sets the camera orientation as yaw, pitch roll in radians. `value` is a `Vector3`. For example, to rotate 45 degrees around the global Y axis: {{{ camera.setPitchYawRoll(Vector3(0, radians(45), 0)) }}}
+`[[Vector]]3 getHeadOffset()`, `setHeadOffset([[Vector]]3 value)`| 
 `setEyeSeparation(float value)`, `float getEyeSeparation()`| Gets or sets the eye separation for stereo rendering
-`setHeadOrientation(Quaternion value)`, `Quaternion getHeadOrientation()`| 
+`setHeadOrientation([[Quaternion]] value)`, `[[Quaternion]] getHeadOrientation()`| 
 `bool isTrackingEnabled()`, `setTrackingEnabled(bool value)`| 
 `int getTrackerSourceId()`, `setTrackerSourceId(int value)`| 
 `setControllerEnabled(bool value)`, `bool isControllerEnabled()`| 
