@@ -14,7 +14,7 @@ Method(s)| Description
 `bool isTrackingEnabled()`, `setTrackingEnabled(bool value)`| 
 `int getTrackerSourceId()`, `setTrackerSourceId(int value)`| 
 `setControllerEnabled(bool value)`, `bool isControllerEnabled()`| 
-`localToWorldPosition(Vector3 position)`| 
-`localToWorldOrientation(Quaternion orientation)`| 
+`[[Vector]]3 localToWorldPosition([[Vector]]3 position)`| Converts a position from the local camera reference frame to world reference frame.
+`[[Quaternion]] localToWorldOrientation([[Quaternion]] orientation)`| Converts an orientation from the local camera reference frame to world reference frame.
 `focusOn([[SceneNode]] node)`| Moves and orients the camera to center the node in the field of view.
 `[[CameraController]] getController()` | Gets the controller used to handle this camera navigation.
