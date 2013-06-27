@@ -1,6 +1,6 @@
 > `[[module omega]]`
 
-**Last revision:** ver. 4.0.4 - 18 Jun 2013
+**Last revision:** ver. 4.1-alpha2 - 18 Jun 2013
 
 These functins are used to configure various aspects of the application, and to print debug information.
 
@@ -8,15 +8,17 @@ These functins are used to configure various aspects of the application, and to 
 
 Returns the size in pixels of the main display. The size returned by this function depends on the display configuration. Tiled planar and cylindrical display systems return the cumulative resolution of the tiled display. Custom display configurations lacking a planar mapping return the pixel size of the first tile created.
 
-### `getBoolSetting(string section, string name, bool default)`
-
+### `bool getBoolSetting(string section, string name, bool default)`
 Reads a boolean setting `name` from setting section `section`. The section is searched inside the app configuration file first, then in system configuration.
 If the setting is not found, the function return the specified default value.
 
-### `getStringSetting(string section, string name, string default)`
-
+### `string getStringSetting(string section, string name, string default)`
 Reads a string setting `name` from setting section `section`. The section is searched inside the app configuration file first, then in system configuration.
 If the setting is not found, the function return the specified default value.
+
+### `EventFlags getButtonSetting(string section, string name, EventFlags default)`
+Reads a button setting `name` from setting section `section`. The section is searched inside the app configuration file first, then in system configuration.
+If the setting is not found, the function return the specified default value. This function is useful to configure system-dependent button names in an application.
 
 ### `printChildren(node, depth)`
 
