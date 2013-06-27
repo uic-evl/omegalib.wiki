@@ -10,13 +10,13 @@ Defines a container of 3D line primitives. Lines are drawn as cylinders. Using t
 Method(s)| Description
 |---|---|
 static `create()` | Creates a new LineSet object
-`addLine()`| Creates a new line
-`removeLine(line)`| Removes the specified line
+`Line addLine()`| Creates a new line
+`removeLine(Line line)`| Removes the specified line
 
 `addLine()` returns an object of type `Line` that supports the following methods:
 
 Method(s)| Description
 |---|---|
-`setStart(position)`| Sets the start position of the line (as a `Vector3`)
-`setEnd(position)`| Sets the end position of the line (as a `Vector3`)
-`getThickness()` `setThickness(value)`| Gets or sets the line thickness
+`setStart([[Vector]]3 position)`| Sets the start position of the line
+`setEnd([[Vector]]3 position)`| Sets the end position of the line
+`float getThickness()` `setThickness(float value)`| Gets or sets the line thickness
