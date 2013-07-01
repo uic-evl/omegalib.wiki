@@ -107,7 +107,7 @@ For DirectInput to work, you have to make sure the Visual Studio compiler search
 *^Make sure the WinDDK include directory is the first one in the include directories section under Project Options >> Projects and Solutions >> VC++ Directories^*
 </p>
 
-### "The build fails because the equalizer header 'api.h' is noy found"
+### "The build fails because the equalizer header 'api.h' is not found"
 Similar to the 'lexer.cpp' error. Sometimes building again all that is needed to solve the problem. Otherwise, to make sure it goes away, build equalizer separately (see the picture) the do the same for the omega project
 <p align="middle"><img src="http://omegalib.googlecode.com/svn/wiki/HOWTO2.png" width="500"/></p><p align="middle">
 *^How to build equalizer separately to solve this error.^*
