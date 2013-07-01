@@ -1,10 +1,7 @@
-# omegalib How-tos, tips and tricks
+**Last revision:** ver. 4.0.2 - 12 Jun 2013
 
 This page contains suggestions, code snippets and tips that are not elaborate enough to require their own page
 
-<wiki:toc max_depth="3" />
-
----------------------------------------------------------------------------------------------------
 # General
 
 ## Python Snippets
