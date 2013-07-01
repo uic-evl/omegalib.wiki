@@ -1,7 +1,4 @@
-# Running Python Applications
-
-<p>**Last revision:** ver. 3.6 - 9 April 2012
-</p>
+> **Last revision:** ver. 3.6 - 9 April 2012
 
 omegalib exposes most of its API to Python, so the vast majority of omegalib applications are developed as python scripts. Using python instead of C++ to develop your omegalib application offers several advantages:
 - You can port your application to different systems without recompiling. For instance you can develop a script on your laptop, then copy it to CAVE2 and just launch it. Configuration files will do the rest.
