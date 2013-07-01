@@ -49,7 +49,7 @@ env GIT_SSL_NO_VERIFY=true git clone https://github/febret/omegalib.git omegalib
 ### "I set the camera position to (x, y, z) but the output is not what I expected"
 > **Added:** ver. 3.2 - 20 December 2012
 
-Cameras in omegalib (and in other VR toolkits) work a little differently than what yo could expect in classic graphic engines. There are two things that influence the final camera view:
+Cameras in omegalib (and in other VR toolkits) work a little differently compared to classic graphic engines. There are two things that influence the final camera view:
 - The camera position and orientation, which infuence the view transform. They determine the conversion between the physical space in your system , and the space used your virtual world.
 - The **head position and orientation**, which influence both the view and the projection transforms. They represent the position of the observer in the phisical space. head transform, camera transform and display geometry all contribute in determining what will appear on the screens.
 
