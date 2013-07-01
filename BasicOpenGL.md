@@ -1,6 +1,4 @@
-# OpenGL programming in omegalib
-
-<p>**Last revision:** ver. 3.0 - 21 August 2012</p>
+> **Last revision:** ver. 3.0 - 21 August 2012
 
 This page explains how to create a basic openGL omegalib application. It is based on the `ohello` example. You can find the example source code under omegaSource/src/apps/ohello.
 
