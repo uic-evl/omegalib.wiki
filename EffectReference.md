@@ -106,8 +106,8 @@ The common options are available on all effects, both builtin (`colored`, `textu
 **Macro**| **Description**
 |---|---|
 `@vertexShader`| Added at the beginning of a shader, add the default cyclops vertex shader code. (default is `/data/cyclops/common/forward/default.vert`). You need to add this at the beginning of a vertex shader to use all the other macros and functions listed here.
-`@surfaceShader`| Added at the beginning of a shader, add the default cyclops fragment shader code. (default is `/data/cyclops/common/forward/default.fragment`). You need to add this at the beginning of a vertex shader to use all the other macros and functions listed here.
-`@unlit`| Added to a surface shader after the `@surfaceShader` macro, it disables lighting for this surface shader. Lights will have no effect. The albdo and emissive components of the surface will be added to the final luminance with no light modulation.
+`@surfaceShader`| Added at the beginning of a shader, add the default cyclops fragment shader code. (default is `/data/cyclops/common/forward/default.fragment`). You need to add this at the beginning of a fragment shader to use all the other macros and functions listed here.
+`@unlit`| Added to a surface shader after the `@surfaceShader` macro, it disables lighting for this surface shader. Lights will have no effect. The albedo and emissive components of the surface will be added to the final luminance with no light modulation.
 `@postLightingSection`| 
 `$@fragmentLightSection { }@`| Defines the block of code that will be included in the shader for each active light Inisde the block, `@lightIndex` is the index of the current light in the gl_LightSource array. See `/data/cyclops/common/forward/default.frag` for an example of use. Re-defining this in your shader as an empty block can be used to disable lighting.
 
