@@ -1,4 +1,5 @@
 Euclid Author: Alex Holkner (alex@partiallydisassembled.net)
+Documentation adapted from: http://partiallydisassembled.net/euclid/index.html
 
 This document describes the ``euclid`` module, which provides vector,
 matrix and quaternion classes for 2D and 3D graphics applications.
