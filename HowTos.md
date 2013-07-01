@@ -6,6 +6,7 @@ This page contains suggestions, code snippets and tips that are not elaborate en
 
 ### Creating a headlight
 > **Added:** ver. 3.3 - 29 January 2013
+
 In some applications you want to have a light attached to the main camera: when the camera moves and rotates the light should follow. This is very easy to implement, given that the `Camera` class derives from `SceneNode`, and it can have children attached to it:
 ```python
 	# Create a full white headlight
@@ -27,6 +28,7 @@ Note that you need to attach the light to the camera **AND** to the head trackab
 
 ### "git cloning the repository fails with an SSL3_GET_SERVER_CERTIFICATE error"
 > **Added:** ver. 4.0 - 20 June 2013
+
 doing `git clone https://github.com/febret/omegalib.git omegalib --recursive`
 gives this in reply:
 ```
@@ -46,12 +48,14 @@ env GIT_SSL_NO_VERIFY=true git clone https://github/febret/omegalib.git omegalib
 
 ### "I set the camera position to (x, y, z) but the output is not what I expected"
 > **Added:** ver. 3.2 - 20 December 2012
+
 Cameras in omegalib (and in other VR toolkits) work a little differently than what yo could expect in classic graphic engines. There are two things that influence the final camera view:
 - The camera position and orientation, which infuence the view transform. They determine the conversion between the physical space in your system , and the space used your virtual world.
 - The **head position and orientation**, which influence both the view and the projection transforms. They represent the position of the observer in the phisical space. head transform, camera transform and display geometry all contribute in determining what will appear on the screens.
 
 ### "In a VR system, how do I convert my trackable object position / orientation into world coordinates?"
 > **Added:** ver. 3.2 - 20 December 2012
+
 Tracked objects like stereo glasses, wands etc. generate events with positions and orientations in **sensor space**. This space usually corresponds to the physical space used to describe the VR system structure. For instance in CAVE2 bot sensor space and VR system space cosider the origin as the center of the sphere (on the ground), with Z pointing forward.
 
 When navigating within the scene, you move the camera to a different position and orientation. Consequently, tracked object positions do not make sense anymore, until you convert them to this new, "virtual world" space defined by the camera transformations. Luckily, the `Camera` class comes with method that do exactly this.
@@ -66,11 +70,13 @@ Given a `Vector3f trackerPosition`, you can convert it to the world reference fr
 
 ### "I'm trying to load an .obj file. The model does not show up, and the console gets spammed with a lot of CullVisitor Errors'
 > **Added:** ver. 3.7 - 29 April 2013
+
 This is likely due to your obj model using **per-vertex colors**. The OpenSceneGraph obj loader does not like per-vertex colors. The typical solution is to use per-face colors instead. An easy way to do this is to open your mesh in a tool like MeshLab and use Filters > Color Creation and Processing > Vertex Colors to Face Colors
 When saving the new obj **make sure you disable colors** in the vertex attributes section.
 
 ### "My model disappears when I get close / far from it, or it just shows up on a few tiles of my tiled display"
 > **Updated:** ver. 3.7 - 3 May 2013
+
 This is likely a near/far clipping plane issue. It usually shows up when you are drawing big models (i.e. when using osgEarth).
 Omegalib tries to set up good clipping planes for you but does not handle every situation well. You can manually specify the near and far clipping planes using the `setNearFarZ` function in python (or the equivalent `DisplaySystem` method in C++). A good test call is something like `setNearFarZ(0.1, 1000000)`. Note that if you have a big near-to-far z ratio, you may get z fighting issues for objects close in depth. Omegalib uses a 24-bit z buffer by default. 
 If your application is based on OpenSceneGraph (using cyclops for instance) you can also turn on **depth partitioning** to handle scenes with large Z intervals (i.e drawing planetary-scale data at a distance, plus small objects close to the camera).
