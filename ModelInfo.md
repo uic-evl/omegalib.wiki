@@ -1,5 +1,6 @@
 > `[[module cyclops]]`
 > wraps [cyclops::ModelInfo](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_model_info.html)
+
 > **Last revision:** ver. 4.1-alpha2 - 1 Jul 2013
 
 Contains the name of a model to load and load options.
