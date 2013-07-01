@@ -1,8 +1,4 @@
-# Cyclops Effects and Materials
-
-**Last revision:** ver. 4.0.5 - 20 June 2013
-
-# Cyclops Effects and Materials
+> **Last revision:** ver. 4.0.5 - 20 June 2013
 
 The cyclops library offers some helper functionality to add vertex and fragment shaders to cyclops objects (that is, everything derived from the `Entity` class).
 Shaders are attached to entities using **effects**. Effects simplify support of several shading features like per-pixel lighting with multiple lights, shadow maps and multipass shading support.
