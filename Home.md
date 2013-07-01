@@ -11,7 +11,6 @@ This page offers extended information on how to develop applications for omegali
 ## Python Programming
 
 - [[Python Omegalib Developement | BasicPython]]
-- [[Python Examples | PythonExamples]]
 - [[Mixing Python and C++ with custom modules | ExtendingOmegalib]]
 - **Python Reference**
 - `[[module omega]]` the core omegalib module
