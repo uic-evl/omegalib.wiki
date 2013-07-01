@@ -1,6 +1,7 @@
 ------------
 Introduction
 ------------
+By Alex Holkner
 
 This document describes the ``euclid`` module, which provides vector,
 matrix and quaternion classes for 2D and 3D graphics applications.
