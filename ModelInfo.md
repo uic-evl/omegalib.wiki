@@ -13,7 +13,7 @@ Properties| Description
 `bool generateNormals`| when set to `True`, cyclops will generate normals for the loaded model
 `bool generateTangents`| when set to `True`, cyclops will generate tangents for the loaded model. Tangents are used for tangent space computations in bump shaders and effects
 `int numFiles`| If set to a value other than 1, cyclops will attempt to load multiple models the string `%1` in the model path will be substituded by a model index
-`string path`| The relative path to the model. File lookup follows the rules defined in [the filesystem page](https://code.google.com/p/omegalib/wiki/Filesystem)
+`string path`| The relative path to the model. File lookup follows the rules defined in [[Filesystem]]
 `size`| The size of the loaded model in meters. If left to 0, the original model size will be preserved
 `bool optimize`| When set to `True` cyclops will perform some optimizations on the loaded model to increase rendering performance. This is a recommended setting.
 `bool usePowerOfTwoTextures`| When set to `True` non-power-of-two textures will e converted to power of two. Can be usually left set to false.
