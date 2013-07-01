@@ -1,4 +1,4 @@
-**Last revision:** ver. 4.0.2 - 12 Jun 2013
+> **Last revision:** ver. 4.0.2 - 12 Jun 2013
 
 This page contains suggestions, code snippets and tips that are not elaborate enough to require their own page
 
