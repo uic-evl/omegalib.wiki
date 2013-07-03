@@ -14,10 +14,17 @@ omegalib version 4 will introduce and refine multi-view support and view streami
 **omega**
 - death switch timeout automatically kills stuck slave instances
 - `getButtonSetting` python function
+- event dispatching enable / disable functions
+
 **omegaToolkit**
 - Wand manipulator quick commands for enabling move/rotate/scale
+
 **omegaOsg**
 - **FIX** fixed depth test issue on some linux installs
+
+**cyclops**
+- **FIX** scene tree removal / addition of subtrees
+
 
 ## omegalib v4.0.6
 ### Notes
