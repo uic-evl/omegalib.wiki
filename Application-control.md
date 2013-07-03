@@ -1,6 +1,6 @@
 > `[[module omega]]`
 
-**Last revision:** ver. 4.0.3 - 18 June 2013
+**Last revision:** ver. 4.1-alpha2 - 3 July 2013
 
 These functions control execution and can be used to start stop and clean scripts, and to execute deferred code.
 
@@ -64,3 +64,5 @@ Example:
 	# Prints TRUE on hosts that are within the tile rectangle [1,1 -> 2,1]
 	if(isHostInTileSection(getHostname(), 1, 1, 2, 1) print('TRUE')
 ```
+
+### `bool isEventDispatchEnabled()`, `setEventDispatchEnabled(bool value)`
