@@ -65,4 +65,9 @@ Example:
 	if(isHostInTileSection(getHostname(), 1, 1, 2, 1) print('TRUE')
 ```
 
+### `hideLocalTiles()`, `showLocalTiles()`
+**TODO**
+
+
 ### `bool isEventDispatchEnabled()`, `setEventDispatchEnabled(bool value)`
+**TODO**
