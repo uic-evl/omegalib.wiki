@@ -15,6 +15,7 @@ omegalib version 4 will introduce and refine multi-view support and view streami
 - death switch timeout automatically kills stuck slave instances
 - `getButtonSetting` python function
 - event dispatching enable / disable functions
+- tile show/hide commands
 
 **omegaToolkit**
 - Wand manipulator quick commands for enabling move/rotate/scale
