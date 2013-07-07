@@ -1,11 +1,10 @@
 # Building omegalib
 
-**Last revision:** ver. 4.0.2 - 7 June 2013
+**Last revision:** ver. 4.1-alpha3 - 7 July 2013
 
 On most platforms, omegalib is distributed as a source-only project. Users are responsible for creating binaries for their operating system and architecture. The build process is kept as simple as possible and should require very little configuration effort by the user. Omegalib can build out-of-the-box and has no external dependencies, unless the user wants to activate advanced functionalities like vtk support and Python scripting.
 
 ## Operating system support
-
 This is the current supported status of omegalib:
 - **Windows XP/Vista/7:** VS2010 32bit builds and is regularly tested. VS2008 32bit deprecated and may not work. 64bit builds should work but are not tested regularly.
 - **Linux:** 64bit builds and is regularly tested (SUSE). 32bit tested and running on Ubuntu.
@@ -91,8 +90,17 @@ setenv DYLD_LIBRARY_PATH <OMEGA_BUILD_DIR>/bin:<OMEGA_BUILD_DIR>/osgPlugins-3.0.
 ```
 
 ---------------------------------------------------------------------------------------------------
-## CMake options
+## General troubleshooting
 
+### Configuration errors
+At startup, omegalib looks for a file named `default.cfg` to configure the system and application. This file can be in your current working directory or, if one is not found there, omegalib will look in up in the omegalib source directory under `data`. You can see the content of this file here: https://github.com/febret/omegalib/blob/master/data/default.cfg
+
+By default, this file just redirects omegalib to the right system configuration file. If you are running on your laptop, you want to make sure `systemConfig="system/desktop.cfg' is the only uncommented line in the file.
+
+For a full reference on configuration files check the [ConfigReference] page.
+
+---------------------------------------------------------------------------------------------------
+## CMake options
 This section is a quick guide to some build options ofered in cmake.
 - `OMEGA_BUILD_OSG_LIB`: Enable to build the omegaOsg library and enable OpenSceneGraph support. You need an internet connection when generating a project with this option selected. Cmake will download a binary version of osg from the omegalib repository.
 - `OMEGA_BUILD_VTK_LIB`: Enable to build the omegaVtk library and enable vtk support. You will need a source+binary version of vtk installed. Refer to the vtk website to learn how to build vtk. Enabling this option and generating will in turn enable:
