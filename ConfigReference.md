@@ -65,8 +65,8 @@ The display configuration section describes the display system geometry, resourc
 - `basePort`
 - `launcherInterval`
 - `displayStatsOnMaster`
-- `enableVSync`
-- `enableSwapSync`
+- `enableVSync` **not used**
+- `enableSwapSync` **not used**
 - `tiles` (section) - This configuration section contains one or more node configuration entries
 
 #### Node Configuration
