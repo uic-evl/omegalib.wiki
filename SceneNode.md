@@ -26,7 +26,8 @@ Method(s)| Description
 `removeChildByIndex(int index)`| Removes a child by its index
 `[[SceneNode]] getParent()`| Gets the node parent
 **Visibility**| 
-`bool isVisible()`, `setVisible(bool value)`| Gets or sets the node visibility status
+`bool isVisible()`, `setVisible(bool value)`| Gets or sets the node visibility status. A node visibility does not influence children of the node, but only scene objects attached to the node itself. To change children visibility use `setChildrenVisible` instead.
+|`setChildrenVisible(bool value)` | Recursively sets the visibility of descendants of this node.
 **Bounding box**| 
 `bool isBoundingBoxVisible()`, `setBoundingBoxVisible(bool value)`| 
 `[[Vector]]3 getBoundMinimum()`, `[[Vector]]3 getBoundMaximum()`| Gets the bounding box minimum or maximum points
