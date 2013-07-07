@@ -52,7 +52,6 @@ Another way to run an application is to right click on it inside visual studio (
 
 ---------------------------------------------------------------------------------------------------
 ## Building on Mac / Linux
-
 The basic instructions are the same as for the Windows guide. Under linux, you will use make as your build system. To summarize, the process will be:
 - create a new directory for omegalib:
 - `mkdir omegalib`
@@ -74,14 +73,23 @@ The basic instructions are the same as for the Windows guide. Under linux, you w
 - if the build succeeds, get in the `build/bin` directory and you should find your libraries and compiled demo applications.
  
 ### IMPORTANT: Solving missing `eq/eq.h` include
-
 On some linux distributions, the build may fail due to a missing `eq/eq.h` include. For some reason cmake won't compute project dependencies correctly and it will forget to build the Equalizer project before building omega. A quick solution to this problem is building equalizer manually: 
 
 run `make equalizer` and wait for equalizer to build, then run `make`.
 
 ### Running on Mac
-
 To run any omegalib app, you initially need to have X11 running. Go to /Applications/Utilities/ and run X11. If X11 is not running, you will get an error that the display cannot be initialized and see nothing!
+
+#### Environment variables on mac
+If you want to run omegalib applications from any directory, you will need to set some environment variables. What follows is an example of environment variables you should set on your system, where `<OMEGA_BUILD_DIR>` should be substituted to the path of your omegalib build directory.
+
+```
+setenv PATH <OMEGA_BUILD_DIR>/bin:/usr/bin/qmake:/usr/local/bin:.
+setenv OSG_LIBRARY_PATH <OMEGA_BUILD_DIR>/bin/osgPlugins-3.0.1:<OMEGA_BUILD_DIR>/bin
+setenv PYTHONPATH <OMEGA_BUILD_DIR>
+setenv DYLD_LIBRARY_PATH <OMEGA_BUILD_DIR>/bin:<OMEGA_BUILD_DIR>/osgPlugins-3.0.1
+```
+
 ---------------------------------------------------------------------------------------------------
 ## CMake options
 
