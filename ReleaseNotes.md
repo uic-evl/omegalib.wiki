@@ -18,6 +18,7 @@ omegalib version 4 will introduce and refine multi-view support and view streami
 - tile show/hide commands
 - improved bounding box calculation
 - `SceneNode.setChildrenVisible`
+- Python event callbacks process events as modules with NORMAL priority level, instead of processind them after all modules (i.e. below Lowest priority). This allows python event callbacks to mark events as processed before they are passed to lower-priority modules.
 
 **omegaToolkit**
 - Wand manipulator quick commands for enabling move/rotate/scale
