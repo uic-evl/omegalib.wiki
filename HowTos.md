@@ -28,6 +28,7 @@ Note that you need to attach the light to the camera **AND** to the head trackab
 
 ### "my osgEarth demo does not run in a cluster system"
 > **Added:** ver. 4.1-alpha4 - 8 Jul 2013
+
 There can be lots of reasons for this: osgEarth plugins not being in the library path, misconfigured proxies, etc. One particularly tricky reason is that osgEarth does not like to open .earth files when no graphics context is available. So, if you are running on a cluster with a headless master, your script will stall during model loading. A simple way to solve this is to modify your program or script to run only on cluster slave nodes, for instance using `isMaster` in python:
 ```python
 	if(not isMaster()):
