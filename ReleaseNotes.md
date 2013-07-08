@@ -16,9 +16,12 @@ omegalib version 4 will introduce and refine multi-view support and view streami
 - `getButtonSetting` python function
 - event dispatching enable / disable functions
 - tile show/hide commands
+- improved bounding box calculation
+- `SceneNode.setChildrenVisible`
 
 **omegaToolkit**
 - Wand manipulator quick commands for enabling move/rotate/scale
+- improved Button widget customization
 
 **omegaOsg**
 - **FIX** fixed depth test issue on some linux installs
