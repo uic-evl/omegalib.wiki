@@ -6,25 +6,25 @@ Base class for GUI elements
 ### Methods
 Method(s)| Description
 |---|---|
-`setVisible(visible)`, `isVisible()`| Gets or sets the visibility for the widget
-`setPosition(position)`, `getPosition()`| Gets or sets the widget position in pixels as a `Vector2` value
-`getSize()`, `'getSize(size)`| Gets or sets the size of the widget in pixels as a `Vector2` value
-`getWidth()`, `'setWidth(value)`| Gets or sets the widget width
-`getHeight()`, `'setHeight(value)`| Gets or sets the widget height
+`setVisible(bool visible)`, `bool isVisible()`| Gets or sets the visibility for the widget
+`setPosition([[Vector]]2 position)`, `[[Vector]]2 getPosition()`| Gets or sets the widget position in pixels
+`[[Vector]]2 getSize()`, `'setSize([[Vector]]2 size)`| Gets or sets the size of the widget in pixels
+`int getWidth()`, `'setWidth(int value)`| Gets or sets the widget width
+`int getHeight()`, `'setHeight(int value)`| Gets or sets the widget height
 |`setAutosize(bool value)`, `bool getAutosize()` | Enables / disables autosize mode.
-`setName(name)`, `getName()`| Gets or sets the widget name
+`setName(stirng name)`, `string getName()`| Gets or sets the widget name
 `setStyle(style)`| Sets one or more widget styles as `key: value` pairs
 `setStyleValue(style, value)`| Sets the value for a single style key
 `refresh()`| Forces a widget refresh
-`hitTest(position)`| Checks if the specified pixel position (as a `Vector2` value) lies within the widget area
-`setUIEventCommand(command)`| Sets the command to be invoked when events happen in the widget area (like clicks or value changes)
-`getLayer()`, `setLayer(value)`| Gets or sets the layer for the widget. Layers influence the drawing order of widgets within the same container
-`transformPoint(point)`| Transforms a point from global pixel coordinates to local pixel coordinates in the widget space. Returns a `Vector2` value
-`setCenter(point)`, `getCenter()`| Gets or Sets the widget position by it center
-`setAlpha(value)` `getAlpha()`| Gets or sets the transparency of the widget. Blendng must be enabled through `setBlendMode`
-`setBlendMode(value)` `setBlendMode()`| Gets or sets the blend mode for the widget
-`setUpdateCommand(cmdstring)` `getUpdateCommand()`| Gets or specified an update command to be executed for each update cycle on the widget. Example: <code> widget.setUpdateCommand("print('widget updated')") </code>
-`isStereo()` `setStereo(value)`| Gets or sets stereo mode for the Widget. Some widgets (like `Image`) perform rendering differently when stereo mode is enabled. For instance, `Image` supports rendering of side-by-side stereo images.
+`hitTest([[Vector]]2 position)`| Checks if the specified pixel position lies within the widget area
+`setUIEventCommand(string command)`| Sets the command to be invoked when events happen in the widget area (like clicks or value changes)
+`WidgetLayer getLayer()`, `setLayer(WidgetLayer value)`| Gets or sets the layer for the widget. Layers influence the drawing order of widgets within the same container
+`[[Vector]]2 transformPoint([[Vector]]2 point)`| Transforms a point from global pixel coordinates to local pixel coordinates in the widget space. 
+`setCenter([[Vector]]2 point)`, `[[Vector]]2 getCenter()`| Gets or Sets the widget position by it center
+`setAlpha(float value)` `float getAlpha()`| Gets or sets the transparency of the widget. Blendng must be enabled through `setBlendMode`
+`setBlendMode(WidgetBlendMode value)` `WidgetBlendMode setBlendMode()`| Gets or sets the blend mode for the widget
+`setUpdateCommand(string cmdstring)` `string getUpdateCommand()`| Gets or specified an update command to be executed for each update cycle on the widget. Example: <code> widget.setUpdateCommand("print('widget updated')") </code>
+`bool isStereo()` `setStereo(bool value)`| Gets or sets stereo mode for the Widget. Some widgets (like `Image`) perform rendering differently when stereo mode is enabled. For instance, `Image` supports rendering of side-by-side stereo images.
 
 ### Widget layers
 The method `getLayer()` returns a value from the `WidgetLayer` enumeration. The `WidgetLayer` enumeration contains the following values: `Front`, `Middle`, `Back`
