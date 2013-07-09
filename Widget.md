@@ -11,6 +11,7 @@ Method(s)| Description
 `getSize()`, `'getSize(size)`| Gets or sets the size of the widget in pixels as a `Vector2` value
 `getWidth()`, `'setWidth(value)`| Gets or sets the widget width
 `getHeight()`, `'setHeight(value)`| Gets or sets the widget height
+|`setAutosize(bool value)`, `bool getAutosize()` | Enables / disables autosize mode.
 `setName(name)`, `getName()`| Gets or sets the widget name
 `setStyle(style)`| Sets one or more widget styles as `key: value` pairs
 `setStyleValue(style, value)`| Sets the value for a single style key
