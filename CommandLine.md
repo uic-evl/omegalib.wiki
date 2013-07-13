@@ -1,4 +1,4 @@
-**Last revision:** ver. 3.7 - 3 May 2013
+> **Last revision:** ver. 3.7 - 3 May 2013
 
 
 All omegalib applications (yes, even the ones you create) support a few predefined command line arguments. If you application neds more, you can also add custom ones.
