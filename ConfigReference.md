@@ -1,4 +1,4 @@
-**Last revision:** ver. 4.1.0 - 23 June 2013
+**Last revision:** ver. 4.1-alpha6 - 15 July 2013
 
 Omegalib applications use configuration files to learn about the the hardware they run on. Configuration files describe the capabilities and geometry of the display system, supported input devices, and network configurations for clustered systems. The omegalib distribution contains several configration files to test applications out of the box (i.e. to run them windowed on a standard PC). Programmers and system administrators can learn about configuration files to customize omegalib applications for other display and input systems.
 
@@ -33,6 +33,7 @@ A system configuration file contains several sections. A few of them (like the `
 
 These options go directly into the `config` section of the configuration file
 - `pythonShellEnabled` (bool): enables the interactive python console.
+- `initCommand` (string): specifies a python command that will be executed at initialization time by all applications. Only works if omegalib is built with python support enabled. The init command is helpful to load or setup optional modules
 - `drawPointers` (bool, default `false`): draw 2D pointers on screen.
 - `pointerSize` (bool, default 32): the size in pixels of 2D pointers.
 - `deathSwitchTimeout` (int, default 60): the timeout in seconds before slave instances automatically shutdown if no update is received.
