@@ -1,4 +1,4 @@
-> **Last revision:** ver. 3.7 - 19 April 2013<font color=#ff0000> (This is a preliminary / work in progress document and may be incomplete)</font>
+> **Last revision:** ver. 4.1 - 18 Jul 2013<font color=#ff0000> (This is a preliminary / work in progress document and may be incomplete)</font>
 
 ## Using external applications to connect to omegalib
 The quick-and-dirty way is to use the `mcsend` executable that you can find in your copy of omegalib (in bin)
