@@ -38,7 +38,7 @@ Assuming you have an omegalib installation on our machine, you can find it using
 
 After building, the project will output a .so or .pyd file (depending on the platform). You will be able to import this module into a python omegalib script launcher through orun.
 
-## Python Module CMake configuration
+## Python Interface Declaration
 
 C++ classes and methods are exposed using a **module declaration** section in your source file. The module declaration lists all the classes and methods you want to expose, together with some minimal information about how they work. Here is an example of a module declaration:
 ```python
