@@ -52,8 +52,8 @@ Stops the current script, cleans the engine and get everything back to its initi
 
 Like orun, but performs a cleanup first. Useful for runtime switching to a different application.
 
-### `[MissionControlClient] getMissionControlClient()`
-Returns a [MissionControlClient] instance if this application is running a mission control client. Returns None otherwise. Applications can start a mission control client when launched with the `--mc client` or `--mc @host:port` options specified. See the [MissionControl] and [CommandLine] pages for more information.
+### `[[MissionControlClient]] getMissionControlClient()`
+Returns a [[MissionControlClient]] instance if this application is running a mission control client. Returns None otherwise. Applications can start a mission control client when launched with the `--mc client` or `--mc @host:port` options specified. See the [[MissionControl]] and [[CommandLine]] pages for more information.
 
 ### `string getHostname()`
 
