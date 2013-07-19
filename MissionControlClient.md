@@ -11,8 +11,13 @@ Method(s)| Description
 | `connect(string host, int port)` | Connects to a mission control server on the specified host and port. The default port used by mission control servers is 22500.
 | `dispose()` | Shuts down the client
 | `setName(string name)`, `string getName()` | Sets or gets this connection's name. The connection name may be used in log information to identify the client.
-| `postCommand(string command)` | Sends a script command to be executed on the server.
+| `postCommand(string command)` | Sends a script command to all the other connected clients. If the strng starts with `@clientId`, the command will be sent only to the client called `clientId`
 | `bool isConnected()` | Returns true if the client is connected to a server.
 | `closeConnection()` | Closes the connection. If no connection is open, does nothing.
+| `string-list listConnectedClients()` | Returns a list containing the names of all the clients connected to this session |
+| `setClientConnectedCommand(string cmd)` | Sets a command to be executed when a new client connects to this sessions. The command string can contain a `%clientId%` token that will be substituted with the client name.
+| `setClientDisonnectedCommand(string cmd)` | Sets a command to be executed when a client disconnects to this sessions. The command string can contain a `%clientId%` token that will be substituted with the client name.
+| `setClientListUpdatedCommand(string cmd)` | Sets a command to be executed when the list of client names changes. This will be executed when a client connects, disconnects or changes its name. |
+
 
 ### Example
