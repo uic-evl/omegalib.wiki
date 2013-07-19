@@ -2,7 +2,7 @@
 
 > **Last revision:** ver. 4.1-alpha6 - 19 Jul 2013
 
-Implements a mission control client. Mission control is a protocol used to communicate to running omegalib * instances, or let different instances to connect with each other and exchange data or python commands.
+Implements a mission control client. Mission control is a protocol used to communicate to running omegalib * instances, or let different instances to connect with each other and exchange data or python commands. The default mission control client (if available) can be obtained with the global `getMissionControlClient()` function call.
 
 ### Methods
 Method(s)| Description
@@ -18,6 +18,3 @@ Method(s)| Description
 | `setClientConnectedCommand(string cmd)` | Sets a command to be executed when a new client connects to this sessions. The command string can contain a `%clientId%` token that will be substituted with the client name.
 | `setClientDisonnectedCommand(string cmd)` | Sets a command to be executed when a client disconnects to this sessions. The command string can contain a `%clientId%` token that will be substituted with the client name.
 | `setClientListUpdatedCommand(string cmd)` | Sets a command to be executed when the list of client names changes. This will be executed when a client connects, disconnects or changes its name. |
-
-
-### Example
