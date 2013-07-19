@@ -33,8 +33,8 @@ This page offers extended information on how to develop applications for omegali
 - [[Cyclops Effects, Materials and Shaders|EffectReference]]
 - [[Porthole: Adding Web Control and Image Streaming to your Application (3.0)|PortholeReference]]
 - [[Quick Commands Reference (3.0)|QuickCommands]]
-- [[Running Multiple Omegalib Instances (3.6.3)|MultiInstance]]
 - [[Mission Control: Connecting and Controlling Multiple Applications (3.7)|MissionControl]]
+- [[Running Multiple Omegalib Instances (3.6.3)|MultiInstance]]
 - [[Camera Controllers: customizing navigation and camera movement (2.0)|CameraController]]
 
 ## Reference
