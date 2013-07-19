@@ -1,6 +1,6 @@
 > `[[module omega]]`
 
-**Last revision:** ver. 4.1-alpha2 - 3 July 2013
+> **Last revision:** ver. 4.1-alpha6 - 18 July 2013
 
 These functions control execution and can be used to start stop and clean scripts, and to execute deferred code.
 
@@ -52,11 +52,14 @@ Stops the current script, cleans the engine and get everything back to its initi
 
 Like orun, but performs a cleanup first. Useful for runtime switching to a different application.
 
-### `getHostname()`
+### `[MissionControlClient] getMissionControlClient()`
+Returns a [MissionControlClient] instance if this application is running a mission control client. Returns None otherwise. Applications can start a mission control client when launched with the `--mc client` or `--mc @host:port` options specified. See the [MissionControl] and [CommandLine] pages for more information.
+
+### `string getHostname()`
 
 Gets the name of the host running the slave instance of omegalib
 
-### `isHostInTileSection(string host, int x, int y, int w, int h)`
+### `bool isHostInTileSection(string host, int x, int y, int w, int h)`
 
 Returns true if the specified host owns at least a tile in the specified tile rectangle.
 Example:
