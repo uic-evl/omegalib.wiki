@@ -15,6 +15,7 @@ omegaApp [-c configFile] [-?] [-K] [-D path] [-L path] [-I <...>] [--mc <...>]
 - `-L path`: changes the path of the application log file (default: same as the application name with a .log extention)
 - `-I <tx>,<ty>,<tw>,<th>,<portPool>`: (version 3.7+) sets up multi-instance mode. See [the Multi-Instance Guide](MultiInstance) for more information.
 - `--m <default|client|@host[:port]|server|disable>`: (version 3.7+) sets the mission control mode. Read more in the section below.
+- `-d`: (version 4.1+) disables the Control+C handler (useful when debugging with gdb)
 
 ### Mission Control Mode
 The `--mc` switch speciies the mission control mode for the application. Mission control allows applications to receive remote commands and create connections to each other to support collaborative applications. See the [Mission Control Wiki Page](MissionControl) for more information about Mission Control.
