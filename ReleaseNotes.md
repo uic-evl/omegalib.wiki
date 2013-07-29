@@ -10,6 +10,9 @@ omegalib version 4 will introduce and refine multi-view support and view streami
 
 ## omegalib v4.1 (**current developer version**)
 ### Notes
+
+This version adds support for the Oculus Rift head mounted display through a custom omegalib module, and introduces major improvements to mission control client-to-client communication support.
+
 ### Major Changes
 **omega**
 - death switch timeout automatically kills stuck slave instances
@@ -19,8 +22,11 @@ omegalib version 4 will introduce and refine multi-view support and view streami
 - improved bounding box calculation
 - `SceneNode.setChildrenVisible`
 - Python event callbacks process events as modules with NORMAL priority level, instead of processing them after all modules (i.e. below Lowest priority). This allows python event callbacks to mark events as processed before they are passed to lower-priority modules.
-- python `MissionControlClient` class
+- python `MissionControlClient` class. Other improvements to mission control support
 - removed `-mc client` command line option. Mission control clients can be controlled directly through scripting now.
+- Fixed `Node.lookAt` 
+- Cleaned up GPU resource allocation
+- Extended the `SceneNode` python API with rlative transform methods and other utility methods.
 
 **omegaToolkit**
 - Wand manipulator quick commands for enabling move/rotate/scale
@@ -31,6 +37,9 @@ omegalib version 4 will introduce and refine multi-view support and view streami
 
 **cyclops**
 - **FIX** scene tree removal / addition of subtrees
+
+**omegaVtk**
+- **FIX** actor bounding box and draw settings.
 
 
 ## omegalib v4.0.6

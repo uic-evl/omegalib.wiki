@@ -11,14 +11,23 @@ Method(s)| Description
 |---|---|
 **Basic**| 
 `create(string name)` **static**| Creates a scene node with the specified name
-`string getName()`| Gets the node name
+`string getName()`, `setName(string name)`| Gets or sets the node name
 **Transformation**| 
-`setPosition(Vector3 pos)`, `[[Vector]]3 getPosition()`| Gets and sets the node position
-`[[Vector]]3 getScale()`, `setScale([[Vector]]3 pos)`| Gets and sets the node scale
+`setPosition(Vector3 pos)`, `setPosition(float x, float y, float z)`, `[[Vector]]3 getPosition()`| Gets and sets the node position
+`translate([[Vector]]3 position)`, `translate(float x, float y, float z)` | Moves the node by the specified amount, relative to its current position and orientation.
+`setScale([[Vector]]3 pos)`, `setScale(float x, float y, float z)`, `[[Vector]]3 getScale()`| Gets and sets the node scale
 `[[Quaternion]] getOrientation()`, `setOrientation([[Quaternion]] orientation)`| Gets and sets the node orientation
+`rotate([[Vector]]3 axis, float angle)` | Rotates the node around the specified axis by `angle` radians. The rotation is applied relative to the current node orientation.
 `yaw(float rads)`, `pitch(float rads)`, `roll(float rads)`| Applies a yaw, pitch or roll to the node (in radians)
+`resetOrientation()` | Resets the node orientation to identity (i.e. zero) orientation |
 `lookAt([[Vector]]3 position, [[Vector]]3 upvector)`| Makes the node face the specified position and orients the node Y axis to correspond to the passed up vector.
 `setFacingCamera([[Camera]] camera)` `[[Camera]] getFacingCamera()`| Makes the node face the specified camera (billboard) pass `None` to disable billboard mode.
+
+**Reference Frame**| 
+`[[Vector]]3 convertLocalToWorldPosition([[Vector]]3 position)` | Converts a position from the local node reference frame to the global reference frame
+`[[Vector]]3 convertWorldToLocalPosition([[Vector]]3 position)` | Converts a position from the global reference frame to the local node reference frame
+`[[Quaternion]] convertLocalToWorldOrientation([[Quaternion]] orientation)` | Converts an orientation from the local node reference frame to the global reference frame
+`[[Quaternion]] convertWorldToLocalOrientation([[Quaternion]] orientation)` | Converts an orientation from the global reference frame to the local node reference frame
 **Hierarchy**| 
 `int numChildren()`| Gets the number of children of this node
 `[[SceneNode]] getChildByName(string name)`| Finds a child by name
