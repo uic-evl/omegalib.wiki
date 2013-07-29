@@ -8,9 +8,12 @@ Omegalib versions are identified by a major, minor and release number:
 # omegalib 4
 omegalib version 4 will introduce and refine multi-view support and view streaming. No API breaks are planned for this version.
 
-## omegalib v4.1 (**current developer version**)
+## omegalib v4.2 (**current developer version**)
 ### Notes
+### Major Changes
 
+## omegalib v4.1
+### Notes
 This version adds support for the Oculus Rift head mounted display through a custom omegalib module, and introduces major improvements to mission control client-to-client communication support.
 
 ### Major Changes
