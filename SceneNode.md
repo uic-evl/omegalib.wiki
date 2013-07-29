@@ -22,7 +22,6 @@ Method(s)| Description
 `resetOrientation()` | Resets the node orientation to identity (i.e. zero) orientation |
 `lookAt([[Vector]]3 position, [[Vector]]3 upvector)`| Makes the node face the specified position and orients the node Y axis to correspond to the passed up vector.
 `setFacingCamera([[Camera]] camera)` `[[Camera]] getFacingCamera()`| Makes the node face the specified camera (billboard) pass `None` to disable billboard mode.
-
 **Reference Frame**| 
 `[[Vector]]3 convertLocalToWorldPosition([[Vector]]3 position)` | Converts a position from the local node reference frame to the global reference frame
 `[[Vector]]3 convertWorldToLocalPosition([[Vector]]3 position)` | Converts a position from the global reference frame to the local node reference frame
