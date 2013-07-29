@@ -14,10 +14,10 @@ Method(s)| Description
 `string getName()`, `setName(string name)`| Gets or sets the node name
 **Transformation**| 
 `setPosition(Vector3 pos)`, `setPosition(float x, float y, float z)`, `[[Vector]]3 getPosition()`| Gets and sets the node position
-`translate([[Vector]]3 position)`, `translate(float x, float y, float z)` | Moves the node by the specified amount, relative to its current position and orientation.
+`translate([[Vector]]3 position, Space space)`, `translate(float x, float y, float z, Space space)` | Moves the node by the specified amount, using the reference frame specified in `Space` (see the `Space` subsection for details)
 `setScale([[Vector]]3 pos)`, `setScale(float x, float y, float z)`, `[[Vector]]3 getScale()`| Gets and sets the node scale
 `[[Quaternion]] getOrientation()`, `setOrientation([[Quaternion]] orientation)`| Gets and sets the node orientation
-`rotate([[Vector]]3 axis, float angle)` | Rotates the node around the specified axis by `angle` radians. The rotation is applied relative to the current node orientation.
+`rotate([[Vector]]3 axis, float angle, Space space)` | Rotates the node around the specified axis by `angle` radians, using the reference frame specified in `Space` (see the `Space` subsection for details)
 `yaw(float rads)`, `pitch(float rads)`, `roll(float rads)`| Applies a yaw, pitch or roll to the node (in radians)
 `resetOrientation()` | Resets the node orientation to identity (i.e. zero) orientation |
 `lookAt([[Vector]]3 position, [[Vector]]3 upvector)`| Makes the node face the specified position and orients the node Y axis to correspond to the passed up vector.
@@ -51,6 +51,13 @@ Method(s)| Description
 `isSelectable()`, `setSelectable(bool value)`| 
 `string getTag()`, `setTag(string tag)`| Gets or sets the string tag for the node
 `[[Camera]] getFacingCamera()`, `setFacingCamera([[Camera]] camera)`| Gets or sets the camera this node should be always facing (billboard mode)
+
+### The `Space` Enumeration
+The `Space` enumeration is used by some of the node methods to indicate what is the reference of the applied transformation. `Space` specifies three values: 
+- `Local`: the transformation is applied relative to the node current reference frame
+- `Parent`: the transformation is applied relative to the node parent reference frame
+- `World`: the transformation is applied relative to the world reference frame
+
 
 ### Examples
 
