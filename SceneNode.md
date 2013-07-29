@@ -1,7 +1,7 @@
 > `[[module omega]]`
 > wraps [omega::SceneNode](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_1_1_scene_node.html) 
 
-> **Last revision:** ver. 4.1-alpha3 - 7 Jul 2013
+> **Last revision:** ver. 4.1 - 28 Jul 2013
 
 
 Base class for nodes in the scene graph
