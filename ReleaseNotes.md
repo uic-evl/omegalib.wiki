@@ -30,6 +30,7 @@ This version adds support for the Oculus Rift head mounted display through a cus
 - Fixed `Node.lookAt` 
 - Cleaned up GPU resource allocation
 - Extended the `SceneNode` python API with rlative transform methods and other utility methods.
+- (*4.1.1*) Fix: incorrect C++ to python data layout for Quaternion
 
 **omegaToolkit**
 - Wand manipulator quick commands for enabling move/rotate/scale
