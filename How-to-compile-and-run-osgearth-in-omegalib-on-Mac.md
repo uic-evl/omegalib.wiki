@@ -21,7 +21,8 @@ I keep my code under ~/projects. Create a directory where you will put OpenScene
 ## Prerequisites libraries installation
 ```shell
 > brew install ffmpeg gdal coin jasper
-> wget http://www.vmateevitsi.com/omega/OpenSceneGraph-3.0.1.tar.gz
+> wget -U 'Mozilla/5.0 (X11; U; Linux i686; en-US; rv:1.8.1.6) Gecko/20070802 SeaMonkey/1.1.4' http://www.vmateevitsi.com/omega/OpenSceneGraph-3.0.1.tar.gz
+
 > tar xzvf OpenSceneGraph-3.0.1
 > cd OpenSceneGraph-3.0.1
 > mkdir build
