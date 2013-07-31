@@ -8,7 +8,7 @@ Omegalib versions are identified by a major, minor and release number:
 # omegalib 4
 omegalib version 4 will introduce and refine multi-view support and view streaming. No API breaks are planned for this version.
 
-## omegalib v4.2 (**current developer version**)
+## omegalib v4.2 (current developer version)
 ### Notes
 ### Major Changes
 
@@ -30,7 +30,7 @@ This version adds support for the Oculus Rift head mounted display through a cus
 - Fixed `Node.lookAt` 
 - Cleaned up GPU resource allocation
 - Extended the `SceneNode` python API with rlative transform methods and other utility methods.
-- (**4.1.1**) Fix: incorrect C++ to python data layout for Quaternion
+- **4.1.1** Fix: incorrect C++ to python data layout for Quaternion
 
 **omegaToolkit**
 - Wand manipulator quick commands for enabling move/rotate/scale
