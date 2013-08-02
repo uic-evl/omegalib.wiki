@@ -28,7 +28,7 @@ Here is alist of the quick commands supported by various omegalib modules and ap
 **command**| **description**
 |---|---|
 **omegalib**| 
-| `:c [l|s]` | Turn on-screen console on/off (same as TAB key). Optionally specify `l` or `s`, to toggle the console log and statistics window respectively. |
+| `:c [ls]` | Turn on-screen console on/off (same as TAB key). Optionally specify `l` or `s`, to toggle the console log and statistics window respectively. |
 | `:s` | Print a summary of performance statistics |
 | `:debug <on/off>` | Turn debug mode on and off. When debug mode is enabled, omegalib modules may output more information to the console. or change some visual properties (i.e. display bounding boxes for objects). The behavior depends on each module handling this command. |
 | `:freefly` | *Wand camera controller* Enable/ Disable freefly mode. |
