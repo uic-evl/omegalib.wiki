@@ -1,4 +1,4 @@
-**Last revision:** v4.1.0 - 23 June 2013
+**Last revision:** v4.2 - 2 August 2013
 
 In addition to running python code, the omegalib interactive console supports **quick commands** that perform some utility functions at runtime. All quick commands start with a colon symbol, like `:q` or `:r`. 
 All omegalib modules (classes derived from `EngineModule`) can expose quick commands.
@@ -28,18 +28,17 @@ Here is alist of the quick commands supported by various omegalib modules and ap
 **command**| **description**
 |---|---|
 **omegalib**| 
-| `debug <on/off>` | Turn debug mode on and off. When debug mode is enabled, omegalib modules may output more information to the console. or change some visual properties (i.e. display bounding boxes for objects). The behavior depends on each module handling this command. |
-| `freefly` | *Wand camera controller* Enable/ Disable freefly mode. |
+| `:c [l|s]` | Turn on-screen console on/off (same as TAB key). Optionally specify `l` or `s`, to toggle the console log and statistics window respectively. |
+| `:s` | Print a summary of performance statistics |
+| `:debug <on/off>` | Turn debug mode on and off. When debug mode is enabled, omegalib modules may output more information to the console. or change some visual properties (i.e. display bounding boxes for objects). The behavior depends on each module handling this command. |
+| `:freefly` | *Wand camera controller* Enable/ Disable freefly mode. |
 | **orun** | |
 | `:u` || Unload the current running script and reset the environment. ||
 | `:r <script>` | Run the specified script |
 | `:r! <script>` || Run the specified script after resetting the environment |
 | `:ln` | Print the scene node tree |
 | `:lo` | List all allocated objects |
-| `:c` | Turn on-screen console on/off (same as TAB key) |
-| `:s` | Print a summary of performance statistics |
 | `:w` | Turn the wand drawable object on / off. Works only when a motion-captured wand object is available |
-| `:f` | Draw current frames-per-second onscreen |
 | `:porthole [xmlFile] [cssFile]` | Turn on the Porthole web server. Accepts an optional xml interface description and css style. When left unspecified, `porthole/porthello.xml` and `porthole/porthello.css` will be used. For more information about porthole see the [PortholeReference Porthole Reference Page] |
 | `:check_update` | *windows only* looks for an updates version of omegalib and if one is found shows a download link. Updates are automatically checked each day when orun starts. |
 | *omegaToolkit* | |
