@@ -1,5 +1,8 @@
 > `[[module omega]]`
 
+> **Last revision:** ver. 4.2-alpha1 - 8 Aug 2013
+
+
 These global functions that control the camera.
 
 ### `[[Camera]] getDefaultCamera()`
