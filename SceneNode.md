@@ -50,6 +50,11 @@ Method(s)| Description
 `isSelectable()`, `setSelectable(bool value)`| 
 `string getTag()`, `setTag(string tag)`| Gets or sets the string tag for the node
 `[[Camera]] getFacingCamera()`, `setFacingCamera([[Camera]] camera)`| Gets or sets the camera this node should be always facing (billboard mode)
+**Motion Capture**|
+`followTrackable(int trackabeId)`| Starts following the motion-captured trackable `trackableId`
+`setFollowOffset([[Vector]]3 offset, [[Quaternion]] orientationOffset)`| Sets the tracking position and orientation offset applied to this object, with respect to the motion captured trackable
+`unfollow()`| Stops following a motion-captured trackable
+
 
 ### The `Space` Enumeration
 The `Space` enumeration is used by some of the node methods to indicate what is the reference of the applied transformation. `Space` specifies three values: 
