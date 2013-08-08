@@ -49,6 +49,7 @@ Method(s)| Description
 `bool isSelected()`, `setSelected(bool value)`| 
 `isSelectable()`, `setSelectable(bool value)`| 
 `string getTag()`, `setTag(string tag)`| Gets or sets the string tag for the node
+**Camera**|
 `[[Camera]] getFacingCamera()`, `setFacingCamera([[Camera]] camera)`| Gets or sets the camera this node should be always facing (billboard mode)
 **Motion Capture**|
 `followTrackable(int trackabeId)`| Starts following the motion-captured trackable `trackableId`
