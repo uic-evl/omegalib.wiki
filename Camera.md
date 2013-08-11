@@ -26,3 +26,5 @@ Method(s)| Description
 **View Management** |
 `[[Vector]]2 getViewPosition()` `setViewPosition(float x, float y)` | experimental
 `[[Vector]]2 getViewSize()` `setViewSize(float x, float y)` | experimental
+| `bool isSceneEnabled()` `setSceneEnabled(bool enabled)` | When set to true, will draw all 3D scene render passes for this camera. Set to true by default.
+| `bool isOverlayEnabled()` `setOverlayEnabled(bool enabled)` | When set to true, will draw all 2D overlay render passes for this camera. Set to true by default.
