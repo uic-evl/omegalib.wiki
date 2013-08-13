@@ -36,28 +36,6 @@ Return a list of the names of all the tiles used by the current configuration
 
 Switches between mono and stereo rendering mode on systems with stereo rendering support.
 
-### `toggleStats(stats)`
-
-Enables or disables statistics output from a specific source in the statitics window. The statistics window must be enabled for the configuration. The `stats` parameter is a list of statistic or tile names separated by spaces.
-
-Example:
-```python
-	# Starts displaying statistics for tile 0x0
-	toggleStats('0x0')
-	
-	# Stops displaying statistics for tile 0x0
-	toggleStats('0x0')
-	
-	# Starts displaying statistics for tile 1x0, 1x1, 0x1
-	toggleStats('1x0 1x1 0x1')
-	
-	# Displays statistics for all available sources
-	toggleStats('all')
-	
-	# Displays statistics in compact mode
-	toggleStats('compact')
-```
-
 
 ### `printObjCounts()`
 

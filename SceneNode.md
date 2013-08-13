@@ -1,7 +1,7 @@
 > `[[module omega]]`
 > wraps [omega::SceneNode](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_1_1_scene_node.html) 
 
-> **Last revision:** ver. 4.1 - 28 Jul 2013
+> **Last revision:** ver. 4.2-alpha1 - 8 Aug 2013
 
 
 Base class for nodes in the scene graph
@@ -49,7 +49,13 @@ Method(s)| Description
 `bool isSelected()`, `setSelected(bool value)`| 
 `isSelectable()`, `setSelectable(bool value)`| 
 `string getTag()`, `setTag(string tag)`| Gets or sets the string tag for the node
+**Camera**|
 `[[Camera]] getFacingCamera()`, `setFacingCamera([[Camera]] camera)`| Gets or sets the camera this node should be always facing (billboard mode)
+**Motion Capture**|
+`followTrackable(int trackabeId)`| Starts following the motion-captured trackable `trackableId`
+`setFollowOffset([[Vector]]3 offset, [[Quaternion]] orientationOffset)`| Sets the tracking position and orientation offset applied to this object, with respect to the motion captured trackable
+`unfollow()`| Stops following a motion-captured trackable
+
 
 ### The `Space` Enumeration
 The `Space` enumeration is used by some of the node methods to indicate what is the reference of the applied transformation. `Space` specifies three values: 

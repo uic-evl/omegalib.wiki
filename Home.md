@@ -31,7 +31,6 @@ This page offers extended information on how to develop applications for omegali
 
 - [[Cyclops: quickly create simple applications for Omegalib/OpenSceneGraph|BasicCyclops]]
 - [[Cyclops Effects, Materials and Shaders|EffectReference]]
-- [[Porthole: Adding Web Control and Image Streaming to your Application (3.0)|PortholeReference]]
 - [[Quick Commands Reference (3.0)|QuickCommands]]
 - [[Mission Control: Connecting and Controlling Multiple Applications (3.7)|MissionControl]]
 - [[Running Multiple Omegalib Instances (3.6.3)|MultiInstance]]

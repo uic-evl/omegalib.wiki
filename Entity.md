@@ -7,9 +7,6 @@ An entity is a drawable thing that derives from a scene node. Entities offer add
 ### Methods
 Method(s)| Description
 |---|---|
-`followTrackable(int trackabeId)`| Starts following the motion-captured trackable `trackableId`
-`setFollowOffset([[Vector]]3 offset, [[Quaternion]] orientationOffset)`| Sets the tracking position and orientation offset applied to this object, with respect to the motion captured trackable
-`unfollow()`| Stops following a motion-captured trackable
 **Visual Properties**| 
 `bool hasEffect()`| Returns true if an effect is set for the entity
 `[[Material]] getMaterial()`, `[[Material]] getMaterialByIndex(int index)`| Retrieves a material layer for this entity. `getMaterial()` returns material layer 0 by default

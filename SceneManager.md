@@ -1,7 +1,7 @@
 > `[[module cyclops]]`
 > wraps [cyclops::SceneManager](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_scene_manager.html)
 
-Manages a cyclops scene and its associated resources.
+Manages a cyclops scene and its associated resources. The scene manager can be accesed using the global `getSceneManager()` function.
 
 ### Methods
 Method(s)| Description
