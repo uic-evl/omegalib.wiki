@@ -10,11 +10,24 @@ omegalib version 4 will introduce and refine multi-view support and view streami
 
 ## omegalib v4.2 (**current developer version**)
 ### Notes
+This version greatly improved speed of user-centered stereo tracking in cluster installations. The Equalizer/omegalib interface and rendering code has also been simplified. Porthole is now included as a separate module.
 ### Major Changes
+**omega**
+- removed obsolete Equalizer statistics output
+- added New statistics display in Console overlay
+- Render passes get sorted by priority
+- added `SceneNode.rotate(Quaternion)` python method.
+
+**Porthole**
+- **Porthole improved and moved to a separate module**
+- Added touch / drag event forwarding
+- Added callbacks for client connection and camera creation
+- Added `portholeBasic.py` python demo
+
 
 ## omegalib v4.1
 ### Notes
-This version adds support for the Oculus Rift head mounted display through a custom omegalib module, and introduces major improvements to mission control client-to-client communication support.
+This version adds support for the Oculus Rift head mounted display through a custom omegalib module, introduces major improvements to mission control client-to-client communication support and further extends the python API. Omegalib 4.1 also introduces several add-in modules by Jason Leigh that add improved navigation, wand help and voice command support to python apps.
 
 ### Major Changes
 **omega**

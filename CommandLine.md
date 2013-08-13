@@ -1,4 +1,4 @@
-> **Last revision:** ver. 4.1-alpha6 - 18 July 2013
+> **Last revision:** ver. 4.1-alpha6 - 13 August 2013
 
 All omegalib applications (yes, even the ones you create) support a few predefined command line arguments. If you application needs more, you can also add custom ones.
 
@@ -8,7 +8,7 @@ The predefined command line syntax of an omegalib application is:
 omegaApp [-c configFile] [-?] [-K] [-D path] [-L path] [-I <...>] [--mc <...>]
 ```
 
-- `configFile`: is the configuration file to use with this application (default: same as the application name with a .cfg extention, or default.cfg if the previous is not found)
+- `-c configFile`: is the configuration file to use with this application (default: same as the application name with a .cfg extention, or default.cfg if the previous is not found). The `-c` option can also be used to manually start slave instances (see section below).
 - `-?`: prints the full command line reference (predefined AND custom options)
 - `-K`: kill all application instances, when running on a cluster system
 - `-D path`: changes the default omegalib data path see [the filesystem page](Filesystem) for more information
@@ -16,6 +16,13 @@ omegaApp [-c configFile] [-?] [-K] [-D path] [-L path] [-I <...>] [--mc <...>]
 - `-I <tx>,<ty>,<tw>,<th>,<portPool>`: (version 3.7+) sets up multi-instance mode. See [the Multi-Instance Guide](MultiInstance) for more information.
 - `--m <default|client|@host[:port]|server|disable>`: (version 3.7+) sets the mission control mode. Read more in the section below.
 - `-d`: (version 4.1+) disables the Control+C handler (useful when debugging with gdb)
+
+### Manual Start of Slave Instances
+On cluster systems, omegalib tries to start slave instances using the `nodeLauncher` command template in the configuration file. Slave instances can also be started manually: they will wait for a connection from the master node and run once all slaves are connected. To launch an omegalib application in slave mode, use the configuration command line option in this format:
+```
+	omegalibApp -c <configName>@<slaveName>:<slavePort>
+```
+Where `configName` is the name of the configuration the master will use for this system, `slaveName` is the slave node host name or ip address and `slavePort` is the port the slave will listen to for incoming master connections. This port must correspond to the port specified for the slave in the configuration file.
 
 ### Mission Control Mode
 The `--mc` switch speciies the mission control mode for the application. Mission control allows applications to receive remote commands and create connections to each other to support collaborative applications. See the [Mission Control Wiki Page](MissionControl) for more information about Mission Control.
@@ -27,7 +34,6 @@ The configuration of mission control is specified in the system configuration fi
 - `disable`: disables mission control
 
 ## Custom command line arguments
-
 You can create additional command line arguments for your application, right before calling `omain`:
 ```python
 	int main(int argc, char** argv)
