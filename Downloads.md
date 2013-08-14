@@ -1,5 +1,3 @@
-This page offers extended information on how to develop applications for omegalib.
-
 ## Omegalib Binaries
 
 Currently, precompiled versions of omegalib are available for windows only. You can compile your own version of omegalib on linux or osx following the instructions in [Building]
