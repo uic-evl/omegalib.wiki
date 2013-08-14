@@ -12,6 +12,9 @@ The current release is **version 4.2-alpha2**
 - [Download Zip](https://github.com/febret/omegalib-windows/archive/master.zip) 
 - [Go to GitHub Repository](https://github.com/febret/omegalib-windows)
 
+### Node on Windows 8
+omegalib will work fine on Windows 8 systems without enabling compatibility mode. If you get a `0xc000007b` startup error when you launch orun, you may have to install an old version of the .Net framework (2.x) on your machine.
+
 ### Additional precompiled libraries
 
 #### osgEarth
