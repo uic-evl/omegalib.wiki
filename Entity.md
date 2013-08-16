@@ -1,4 +1,4 @@
-> `[[module cyclops]](https://github.com/uic-evl/omegalib/wiki/Python-Reference#module-cyclops)`
+> [`module cyclops`](Python-Reference#module-cyclops)
 > extends `[[SceneNode]]`
 > wraps [cyclops::Entity](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_entity.html) 
 
