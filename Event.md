@@ -3,7 +3,7 @@
 > wraps [omicron::Event](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomicron_1_1_event.html)
 
 Encapsulates information about input events.
-Input events are explained in more detail [here](https://code.google.com/p/omicron-sdk/wiki/EventReference).
+Input events are explained in more detail [here](https://github.com/uic-evl/omicron/wiki/EventReference).
 This class is used within the context of an event handler function, registered through the `setEventFunction` call. The `EventType`, `EventFlags`, `EventExtraDataType`, `ServiceType` are together with the event class. 
 
 ### Methods
@@ -23,19 +23,19 @@ Method(s)| Description
 
 The method `getType()` returns a value from the `EventType` enumeration. The `EventType` enumeration contains the following values: `Select`, `Toggle`, `ChangeValue`, `Update`, `Move`, `Down`, `Up`, `Trace`, `Connect`, `Untrace`, `Disconnect`, `Click`, `Zoom`, `Split`, `Rotate`, `Null`
 
-For more information about event types read the [Event reference page](https://code.google.com/p/omicron-sdk/wiki/EventReference) of the omicron SDK
+For more information about event types read the [Event reference page](https://github.com/uic-evl/omicron/wiki/EventReference) of the omicron SDK
 
 ### Event flags
 
 The methods `isKeyDown()`, `isKeyUp()`, `isButtonDown()`, `isButtonUp()` return a value from the `EventFlags` enumeration. The `EventFlags` enumeration contains the following values: `Left`, `Middle`, `Right`, `Button1`, `Button2`, `Button3`, `Button4`, `Button5`, `Button6`, `Button7`, `SpecialButton1`, `SpecialButton2`, `SpecialButton3`, `Ctrl`, `Alt`, `Shift`, `ButtonDown`, `ButtonUp`, `ButtonLeft`, `ButtonRight`, `Processed`, `User`
 
-For more information about event flags read the [Event reference page](https://code.google.com/p/omicron-sdk/wiki/EventReference) of the omicron SDK
+For more information about event flags read the [Event reference page](https://github.com/uic-evl/omicron/wiki/EventReference) of the omicron SDK
 
 ### Event service types
 
 The method `getServiceType()` returns a value from the `ServiceType` enumeration. The `ServiceType` enumeration contains the following values: `Pointer`, `Mocap`, `Keyboard`, `Controller`, `Ui`, `Generic`, `Brain`, `Wand`, `Audio`
 
-For more information about event service types read the [Event reference page](https://code.google.com/p/omicron-sdk/wiki/EventReference) of the omicron SDK
+For more information about event service types read the [Event reference page](https://github.com/uic-evl/omicron/wiki/EventReference) of the omicron SDK
 
 ### Example
 
@@ -50,4 +50,3 @@ For more information about event service types read the [Event reference page](h
 			
 	setEventFunction(handleEvent)
 ```
-
