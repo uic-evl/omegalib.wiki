@@ -107,6 +107,12 @@ omegalib supports builds in visual studio 2008 and 2010. Both 32 and 64 bit buil
 Visual studio 2010 32 bit builds are tested regularly.
 
 ## Troubleshooting
+### "the omegalib build fails with error C3859: virtual memory range for PCH exceeded; please recompile with a command line option of '-Zm120' or greater"
+> **Updated:** ver. 4.2 - 16 August 2013
+
+Just add the suggested option in the Visual Studio Project property page:
+<p align="middle"><img src="https://f.cloud.github.com/assets/4543642/978462/a6633b76-06bd-11e3-9838-b3b41f23fc82.png" width="600"/></p><p align="middle">
+
 
 ### "When building omegalib from scratch with equalizer enabled the build fails with the compiler complaining about not finding `lexer.cpp`"
 This error is due to some incorrect dependencies in the equalizer project, and visual studio spawning multiple compiler processes on multiprocessor machines. Simply ignore the error and build the solution again. After one-two additional builds the problem should go away. This won't happen anymore, unless you rebuild omegalib from scratch.
