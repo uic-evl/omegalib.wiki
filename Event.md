@@ -37,8 +37,10 @@ The method `getServiceType()` returns a value from the `ServiceType` enumeration
 
 For more information about event service types read the [Event reference page](https://github.com/uic-evl/omicron/wiki/EventReference) of the omicron SDK
 
-### Example
+### Example: PS3 Move Controller Button Mapping
+<p align="middle"><img src="https://raw.github.com/wiki/uic-evl/omegalib/EventReference/Capture.PNG" width="600" /></p>
 
+### Example Scripts
 ```python
 	def handleEvent():
 		e = getEvent()
