@@ -10,7 +10,7 @@ omegalib version 4 will introduce and refine multi-view support and view streami
 
 ## omegalib v4.2 (current developer version)
 ### Notes
-This version greatly improved speed of user-centered stereo tracking in cluster installations. The Equalizer/omegalib interface and rendering code has also been simplified. Porthole is now included as a separate module.
+This version greatly improved speed of user-centered stereo tracking in cluster installations. The Equalizer/omegalib interface and rendering code has also been simplified. Porthole is now included as a separate module. The flipbookPlayer module has also been moved from the apps repository to the omegalib core repository.
 ### Major Changes
 **omega**
 - removed obsolete Equalizer statistics output
