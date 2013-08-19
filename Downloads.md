@@ -1,5 +1,3 @@
-This page offers extended information on how to develop applications for omegalib.
-
 ## Omegalib Binaries
 
 Currently, precompiled versions of omegalib are available for windows only. You can compile your own version of omegalib on linux or osx following the instructions in [Building]
@@ -11,6 +9,9 @@ The current developer version is the most up to date, but the binaries **may not
 The current release is **version 4.2-alpha2**
 - [Download Zip](https://github.com/febret/omegalib-windows/archive/master.zip) 
 - [Go to GitHub Repository](https://github.com/febret/omegalib-windows)
+
+### Note on Windows 8
+omegalib will work fine on Windows 8 systems without enabling compatibility mode. If you get a `0xc000007b` startup error when you launch orun, you may have to install an old version of the .Net framework (2.x) on your machine.
 
 ### Additional precompiled libraries
 

@@ -1,4 +1,4 @@
-> `[[module cyclops]]`
+> [`module cyclops`](Python-Reference#module-cyclops)
 > extends `[[SceneNode]]`
 > wraps [cyclops::Entity](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_entity.html) 
 
@@ -39,4 +39,3 @@ Method(s)| Description
 	leftPanel = house.getPiece('window/left')
 	leftPanel.yaw(radians(90))
 ```
-

@@ -35,9 +35,11 @@ This page offers extended information on how to develop applications for omegali
 - [[Mission Control: Connecting and Controlling Multiple Applications (3.7)|MissionControl]]
 - [[Running Multiple Omegalib Instances (3.6.3)|MultiInstance]]
 - [[Camera Controllers: customizing navigation and camera movement (2.0)|CameraController]]
+- [[Sound: Adding sounds to your application and setting up a sound server for desktop development|Sound Guide]]
 
 ## Reference
 - [[Configuration file reference|ConfigReference]]
+- [Input Event Reference](https://github.com/uic-evl/omicron/wiki/EventReference)
 - [[File management in omegalib|Filesystem]]
 - [[Application and Initialization Flow|AppFlow]]
 
