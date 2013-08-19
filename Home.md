@@ -39,6 +39,7 @@ This page offers extended information on how to develop applications for omegali
 
 ## Reference
 - [[Configuration file reference|ConfigReference]]
+- [Input Event Reference](https://github.com/uic-evl/omicron/wiki/EventReference)
 - [[File management in omegalib|Filesystem]]
 - [[Application and Initialization Flow|AppFlow]]
 
