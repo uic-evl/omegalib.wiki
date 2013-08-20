@@ -51,6 +51,23 @@ Another way to run an application is to right click on it inside visual studio (
 
 ---------------------------------------------------------------------------------------------------
 ## Building on Mac / Linux
+### Fast install script
+To performf a quick download and build of omegalib on Linux or OSX, you can use this script:
+http://uic-evl.github.io/omegalib/getomega
+
+Just download the script somewhere, make it executable and run it:
+```
+> wget http://uic-evl.github.io/omegalib/getomega
+> chmod +x getomega
+> ./getomega
+```
+That's it! The script will clone the git repository, generate a makefile for your platform and start a build. Go get a coffee. This will take a bit :)
+
+By default the command builds the master version of omegalib. If you want to build a specific tagged version, add its name as a command line argument, like `./getomega v4.1`. The script will create a separate directory for every version you build, so you can have more than one side-by-side.
+
+If yo want to see a list of available versions type `./getomega versions`. 
+
+### Step-by-step instructions
 The basic instructions are the same as for the Windows guide. Under linux, you will use make as your build system. To summarize, the process will be:
 - create a new directory for omegalib:
 - `mkdir omegalib`
