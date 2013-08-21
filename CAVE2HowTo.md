@@ -1,6 +1,6 @@
-**Last revision:** ver. 4.0 - 28 May 2013
+**Last revision:** ver. 4.0 - 21 August 2013
 
-This step by step guide explains how to run omegalib scripts on the EVL CAVE2 system. It is targeted at users that already have an account set up in the system. For more information on python programming check the [[BasicPython]] page, or the python reference section in the sidebar.
+This step by step guide explains how to run omegalib scripts on the EVL CAVE2 system. It is targeted at users that already have an account set up in the system. If you don't have an account check the **Using the USB Drive** section at the bottom of the page. For more information on python programming check the [[BasicPython]] page, or the python reference section in the sidebar.
 
 This guide can also serve as a basis for other cluster system setups.
 
@@ -32,7 +32,6 @@ This command should start omegalib on the cluster, showing a gray background on 
 You should see a sphere towards the front of CAVE2.
 
 ### Stopping orun
-
 To stop orun, type `oexit()` at the console, or press `control-C`. If orun gets stuck or crashes on some nodes and you can't control it anymore, you can force a kill by opening another ssh connection to the head node and running
 ```python
 	> orun -K
@@ -41,7 +40,6 @@ To stop orun, type `oexit()` at the console, or press `control-C`. If orun gets 
 This command will kill any orun instances you control on all nodes in the cluster.
 
 ## Step 2: running scripts
-
 Assume you have an omegalib script application in your home directory, into a directory called `hello`. If the main script for this application is called `main.py`, you can start it typing (from you home dir)
 ```python
 	> cd hello
@@ -51,7 +49,6 @@ Assume you have an omegalib script application in your home directory, into a di
 It is important to launch the script from the root directory of your application, since omegalib will use that directory to resolve relative data paths for file lookups.
 
 ## Step 3: using custom configurations
-
 By default omegalib configures the system by looking up for a `default.cfg` configuration file. If the file is not found in you application directory, omegalib will use the one in `/data/evl/omegalib-user/core/data`. If you want to run a custom configuration in CAVE2, simply add a default.cfg file in your application directory. You can use this file to **redirect** the system configuration to a different file:
 ```python
 	config:
@@ -69,7 +66,6 @@ Or you can directly write a full system configuration into your own default.cfg.
 ## Random Notes
 
 ### Sound in CAVE2
-
 CAVE2 uses a supercollider sound serve that can be controlled with the sound API in the omega module. But sound applications that run on your desktop may need a small change to run in CAVE2. In CAVE2, only the head node controls the sound server, so all the display nodes will have their sound interface disabled. `isSoundEnabled()` returns `False`, and `getSoundEnvironment()` returns `None` on all nodes except the master. This may lead to script errors unless you check for sound support before running you sound code:
 ```python
 	# Check for sound support
@@ -99,3 +95,13 @@ Make sure that the `systemConfig = "evl/lyra-xinerama.cfg";` is the only uncomme
 
 ### Directory permissions
 When launching `orun` you need to make sure you are running it from a directory on which you have write permissions. `orun` will need to create log files and Equalizer configuration files there. If your program segfaults immediately after running (i.e. before you see the ssh connection messages to the cluster nodes), the issue is probably due to incorrect directory permissions.
+
+
+## Using the USB Drive
+If you want to quickly load a 3d model or script without manually uploading data to the CAVE2 cluster, you can use the **USB Drive uploader**. Plug in your usb drive in the cord next to the CAVE2 entrance and choose the **USB Model Loader** or **USB Application launcher** from the iPad menu.
+
+### Loading 3D Models
+Your models need to be in .obj or .fbx format. Place them in your usb drive in a directory called `models`. To organize your files you can create sub-directories, they will appear as sub-menus in the model loader.
+
+### Launching python scripts
+Your script needs to be in the `scripts` directory. The application entry point will be a script called `launcher.py` in that directory.
