@@ -1,10 +1,10 @@
-> **Last revision:** ver. 1.0 - 16 August 2013
+> **Last revision:** ver. 1.1 - 21 August 2013
 
 This page introduces the Omicron SoundAPI which is integrated into Omegalib to provide audio feedback for applications. Some of the features of the SoundAPI are:
 
  * Playing mono .wav files from a location in virtual space and localizing the audio across a speaker array
  * Playing stereo .wav files as a 2-channel background audio track
- * Modifying the attributes of the sound during runtime (looping, volume, pitch)
+ * Modifying the attributes of the sound during runtime such as looping, volume, pitch, fading, and adding reverb
  * Full documentation: [Omicron SoundAPI Reference](https://github.com/uic-evl/omicron/wiki/SoundAPIReference)
 
 This guide will cover the following topics:
@@ -48,6 +48,14 @@ sclang.exe "C:/SoundServer/cave2_osc_desktop.scd"
 
 1. Magic
 2. Done
+
+### Setting up the Asset Cache Server to automatically transfer sound files
+
+Omicron's AssetCacheService allows the transfer of assets from an Omicron/Omegalib application to a target machine running an AssetCacheServer - in this case to the CAVE2 sound server. If you are running a local sound server for desktop development, it may be easier to copy the files manually to you sound server directory as this currently requires building Omicron from source.
+
+If you are connecting to the CAVE2 audio server, this setup has been done for you.
+
+ 1. WIP
 
 ### Configuring Omegalib to connect to a CAVE2 Sound Server
 
@@ -96,93 +104,44 @@ sound:
  * Full documentation: [Omicron SoundAPI Reference](https://github.com/uic-evl/omicron/wiki/SoundAPIReference)
 
 #### Placing your sound files on the CAVE2 Sound Server
-Place all your sound files in the root directory of your application (i.e. with the Python file). These files will automatically be copied to the sound server based on the paths set below. This is assuming the Omicron AssetCacheServer is running on the sound server machine.
+Using the Omicron AssetCacheManager, sound files in Omegalib can be automatically copied from your application folder to the CAVE2 audio server. This requires the AssetCacheServer to be running on the sound server. Otherwise you will have to manually place your sound files on the sound server directory.
 
-
-Otherwise just manually place your sound files in the sound server directory.
-
-CAVE2 Example:
+Using the soundExample project:
 ```
-// My application directory:
-mySoundApp.py
-bgmusic.wav
-beep.wav
-
-// If my sound setup in myApp.py looks like:
-env.setAssetDirectory("myApp");
-s_sound = env.loadSoundFromFile("beep", "beep.wav");
-s_music = env.loadSoundFromFile("music", "/music/bgmusic.wav");
-
-// The files will be copied to the sound server (assuming the server root directory is /Users/evldemo/sounds/):
-/Users/evldemo/sounds/myApp/beep.wav
-/Users/evldemo/sounds/myApp/music/bgmusic.wav
+soundExamples.py
+laser.wav
+/music/spaceExplorers.wav
+/my_menu/hide.wav
+/my_menu/show.wav
+/my_menu/select.wav
+/my_menu/scroll.wav
 ```
 
-Local Windows sound server example:
-```
-// If my sound setup in myApp.py looks like:
-env.setAssetDirectory("myApp");
-s_sound = env.loadSoundFromFile("beep", "beep.wav");
-s_music = env.loadSoundFromFile("music", "/music/bgmusic.wav");
+Since soundExamples.py uses the follow code to load the sounds:
+```python
+env.setAssetDirectory("soundExamples"); # Suggestion: Use you application name
 
-// The files should be copied to the sound server (assuming the server root directory is C:/SoundServer/sounds/):
-C:/SoundServer/sounds/myApp/beep.wav
-C:/SoundServer/sounds/myApp/music/bgmusic.wav
+s_laser = env.loadSoundFromFile("laser", "laser.wav");
+s_music = env.loadSoundFromFile("music", "/music/spaceExplorers.wav");
+
+env.loadSoundFromFile("showMenuSound", "/my_menu/show.wav");
+env.loadSoundFromFile("hideMenuSound", "/my_menu/hide.wav");
+env.loadSoundFromFile("selectMenuSound", "/my_menu/select.wav");
+env.loadSoundFromFile("scrollMenuSound", "/my_menu/scroll.wav");
+```
+
+The sound files will be copied to the following location on the CAVE2 audio server:
+```
+/Users/evldemo/sounds/soundExamples/music/spaceExplorers.wav
+/Users/evldemo/sounds/soundExamples/my_menu/hide.wav
+/Users/evldemo/sounds/soundExamples/my_menu/show.wav
+/Users/evldemo/sounds/soundExamples/my_menu/select.wav
+/Users/evldemo/sounds/soundExamples/my_menu/scroll.wav
 ```
 
 All sound effects should be mono .wav files. Background music files using playStereo() can be stereo .wav files.
 
 #### Python example
 ```python
-# Get the sound environment
-env = getSoundEnvironment()
-
-# If this is not set, you will have to set an absolute path below
-# Note: The CAVE2 Audio Server assumes sound are in '/Users/evldemo/sounds/'
-# and will append that file path to any additional paths
-# All file path here are for the sound server!
-env.setAssetDirectory("myApp");
-
-# Using s_ to denote a sound object verses a sound instance (si_)
-# This effectively looks for '/Users/demo/sounds/myApp/beep.wav'
-s_sound = env.loadSoundFromFile("beep", "beep.wav");
-
-# This effectively looks for '/Users/demo/sounds/myApp/music/bgmusic.wav'
-s_music = env.loadSoundFromFile("music", "/music/bgmusic.wav");
-
-# Here we could replace the default menu sounds specified in the Omegalib configuration file for our application 
-env.loadSoundFromFile("showMenuSound", "/my_menu/show.wav");
-env.loadSoundFromFile("hideMenuSound", "/my_menu/hide.wav");
-env.loadSoundFromFile("selectMenuSound", "/my_menu/select.wav");
-env.loadSoundFromFile("scrollMenuSound", "/my_menu/scroll.wav");
-
-# Play some background music at startup
-# playStereo() is for ambient music and plays in a fixed left/right channel configuration
-si_music = SoundInstance(s_music)
-
-si_music.setVolume(0.5)
-si_music.setLoop(True)
-si_music.playStereo()
-
-def onEvent():
-	global playStopLight
-	global moveVector
-	
-	e = getEvent()
-	if(e.getServiceType() == ServiceType.Wand):
-		
-		if(e.isButtonDown( EventFlags.ButtonLeft )):
-			si_sound = SoundInstance(s_sound)
-			
-			# Place the sound at the wand position
-			si_sound.setPosition( e.getPosition() )
-			
-			# We could also set other sound parameters before playing
-			si_sound.setVolume(0.7)
-			si_sound.setRoomSize(0.5)
-			
-			si_sound.play()
-			
-# Register our event function with Omegalib
-setEventFunction(onEvent)
+// WIP
 ```
