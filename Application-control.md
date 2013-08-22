@@ -1,6 +1,6 @@
 > `[[module omega]]`
 
-> **Last revision:** ver. 4.1-alpha6 - 18 July 2013
+> **Last revision:** ver. 4.2-alpha3 - 21 August 2013
 
 These functions control execution and can be used to start stop and clean scripts, and to execute deferred code.
 
@@ -68,8 +68,8 @@ Example:
 	if(isHostInTileSection(getHostname(), 1, 1, 2, 1) print('TRUE')
 ```
 
-### `hideLocalTiles()`, `showLocalTiles()`
-**TODO**
+### `setTilesEnabled(int tileX, int tileY, int tileW, int tileH, bool enabled)`
+Enables or disables rendering for the specified tile region. Tiles need to be part of a tile grid to be controllable with this function.
 
 
 ### `bool isEventDispatchEnabled()`, `setEventDispatchEnabled(bool value)`
