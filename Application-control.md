@@ -68,7 +68,7 @@ Example:
 	if(isHostInTileSection(getHostname(), 1, 1, 2, 1) print('TRUE')
 ```
 
-### `setTilesEnabled(int tileX, int tileY, int tileW, int tileH, bool enabled)`
+### `setTilesEnabled(int x, int y, int w, int h, bool enabled)`
 Enables or disables rendering for the specified tile region. Tiles need to be part of a tile grid to be controllable with this function.
 
 
