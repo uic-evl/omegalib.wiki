@@ -1,9 +1,9 @@
 > `[[module omega]]`
+> **Last revision:** ver. 4.2-alpha4 - 22 Aug 2013
 
 These functions are used to access the scene, query nodes and read input events.
 
 ### `[[SceneNode]] getScene()`
-
 Returns the root node of the scene.
 
 Example:
@@ -15,11 +15,9 @@ root.setPosition(Vector3(0, 2, 0))
 
 
 ### `[[Event]] getEvent()`
-
 Returns the event currenty being processed. Should be used only inside an event handler function.
 
 ### `getRayFromEvent([[Event]] evt)`
-
 Returns a 3D ray from events that support ray generation.
 `Pointer`, `Wand` and `Mocap` events all support the generation of 3D rays into the scene. A typical use of rays is object picking. (see `querySceneRay`)
 The function returns a tuple containing three values:
@@ -28,16 +26,19 @@ The function returns a tuple containing three values:
 - A `Vector3`containing the ray direction
 
 ### `getRayFromPoint(float x, float y)`
-
 Returns a ray from a 2D point on the screen plane. This method works for tiled displays as long as they provide a planar mapping of the display geometry (`PlanarDisplayConfig` and `CylindricalDisplayConfig` work. `CustomDisplayConfig` does not).
 The function returns a tuple containing three values:
 - A boolean, se tto true when ray generation was sucessfull
 - A `Vector3` containing the ray origin
 - A `Vector3`containing the ray direction
 
-### `querySceneRay([[Vector]]3 origin, [[Vector]]3 dir, callback)`
-
+### `querySceneRay([[Vector]]3 origin, [[Vector]]3 dir, callback, [flags])`
 Performs a query on the scene using a ray defined by the `origin` and `dir` parameters. For each hit node, it invokes a callback function taking the node reference and distance to the origin as parameters.
+
+The function accepts optional flags that control the query:
+- `QueryFlags.QuerySort` sorts the result nodes from closest to farthest.
+- `QueryFlags.QueryFirst` returns only one result.
+Multiple flags can be used together, i.e. `querySceneRay(a, b, func, QueryFlags.QuerySort | QueryFlags.QueryFirst)`
 
 **NOTE:** only nodes tagged as selectable (see `Node.setSelectable`) will be considered for the query.
 
