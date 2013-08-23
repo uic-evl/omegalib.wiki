@@ -35,6 +35,7 @@ This page offers extended information on how to develop applications for omegali
 - [[Mission Control: Connecting and Controlling Multiple Applications (3.7)|MissionControl]]
 - [[Running Multiple Omegalib Instances (3.6.3)|MultiInstance]]
 - [[Camera Controllers: customizing navigation and camera movement (2.0)|CameraController]]
+- [[Wand Quick Start Guide]]
 - [[Sound: Adding sounds to your application and setting up a sound server for desktop development|Sound Guide]]
 
 ## Reference
