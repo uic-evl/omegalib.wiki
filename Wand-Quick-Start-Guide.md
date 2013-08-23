@@ -16,6 +16,18 @@ and [Event Reference](https://github.com/uic-evl/omicron/wiki/EventReference)
 - `position`: Mocap position as a Vector3
 - `orientation`: Mocap orientation as a Quaternion
 
+#### Selected Python Event methods
+Not all Event class functions are accessible in Python. The following are accessible by omegaPythonApi.cpp. 
+- `isKeyDown(char)`: Returns the status of a key command
+- `isKeyUp(char)`: Returns the status of a key command
+- `isButtonDown(flag)` Returns the down status of a button (see controller flags below)
+- `isButtonUp(flag)` Returns the up status of a button (see controller flags below)
+- `getAxis(int)`: Take in an integer corresponding to ExtraDataFloat IDs below
+- `getSourceId()`: The ID assigned by the service that created the event
+- `getServiceType()`: The service that created the event (Wand, Controller, Mocap, Pointer, etc.)
+- `getPosition()`
+- `getOrientation()`
+
 #### PS3 Navigation controller fields
 - `ExtraDataFloat 0`: Left Analog Stick (-left, +right)
 - `ExtraDataFloat 1`: Left Analog Stick (-up, +down)
@@ -79,11 +91,11 @@ def onEvent():
 		if(e.isButtonDown( EventFlags.Button7 )): # Analog Trigger (L2)
 			print("Wand ", sourceID, "L2 button pressed")
 			
-		# Grab the analog stick vertical axis
-		analogUD = e.getAxis(0)
-
 		# Grab the analog stick horizontal axis
-		analogLR = e.getAxis(1)
+		analogLR = e.getAxis(0)
+
+		# Grab the analog stick vertical axis
+		analogUD = e.getAxis(1)
 
 		if( (analogUD + analogLR) > 0.001 or  (analogUD + analogLR) < -0.001 ):
 			print("Wand ", sourceID, "Analog stick: ", analogUD, " ", analogLR)
