@@ -17,6 +17,7 @@ This version greatly improved speed of user-centered stereo tracking in cluster 
 - added New statistics display in Console overlay
 - Render passes get sorted by priority
 - added `SceneNode.rotate(Quaternion)` python method.
+- added `querySceneRay` flags (see https://github.com/uic-evl/omegalib/wiki/Scene-management#queryscenerayvector3-origin-vector3-dir-callback-flags)
 
 **Porthole**
 - **Porthole improved and moved to a separate module**
