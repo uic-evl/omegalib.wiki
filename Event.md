@@ -41,6 +41,7 @@ For more information about event service types read the [Event reference page](h
 <p align="middle"><img src="https://raw.github.com/wiki/uic-evl/omegalib/EventReference/Capture.PNG" width="600" /></p>
 
 ### Example Scripts
+#### Button handling
 ```python
 	def handleEvent():
 		e = getEvent()
@@ -51,4 +52,13 @@ For more information about event service types read the [Event reference page](h
 			print("Up button pressed")
 			
 	setEventFunction(handleEvent)
+```
+
+#### Axis handling
+```python
+def onEvent():
+     e = getEvent()
+     if(e.getServiceType() = ServiceType.Wand):
+          print("Wand analog X : " + str(e.getAxis(0)))
+setEventFunction(handleEvent)
 ```
