@@ -1,4 +1,6 @@
 ## `class Event`
+> **Last revision:** ver. 4.1 - 23 August 2013
+
 > `[[module omega]]`
 > wraps [omicron::Event](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomicron_1_1_event.html)
 
