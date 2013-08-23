@@ -4,6 +4,17 @@ This page contains suggestions, code snippets and tips that are not elaborate en
 
 ## Python Snippets
 
+### Picking actors
+> **Added:** ver. 4.2 - 22 August 2013
+
+Question:
+> what is a good way to refer back to an Actor given a picked object?
+> Lets say I write an Actor that encapsulates a finite state machine and it controls a scenenode- like moves it around the scene. Now lets say I pick that scenenode and decide I want to move it somewhere. It would be nice if I can alert the Actor that it's being picked and act accordingly.
+
+I would keep the actors in a python dictionary, giving each actor the same name as the sceneNode they control: https://gist.github.com/febret/6314793
+Another way is to add the onEvent method of Actor, and check there is the sceneNode the actor owns has been picked, like in this example: https://github.com/uic-evl/omegalib/blob/master/examples/python/actor.py
+
+
 ### Creating a headlight
 > **Added:** ver. 3.3 - 29 January 2013
 
