@@ -60,5 +60,6 @@ def onEvent():
      e = getEvent()
      if(e.getServiceType() = ServiceType.Wand):
           print("Wand analog X : " + str(e.getAxis(0)))
+          
 setEventFunction(handleEvent)
 ```
