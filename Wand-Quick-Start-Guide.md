@@ -1,4 +1,4 @@
-> **Last revision:** ver. 1.0 - 23 August 2013
+> **Last revision:** ver. 4.2 - 23 August 2013
 
 This page will provide a quick overview of programming the Wand interface for Omegalib applications. The Wand, like the other interaction devices uses [Omicron's event structure](https://github.com/uic-evl/omicron/wiki/EventReference). The Wand is a combination of two [input services](https://github.com/uic-evl/omicron/wiki/ServiceReference) - a Mocap service and a Controller service. Typically these are the [VRPNService](https://github.com/uic-evl/omicron/wiki/VRPNService) for motion tracker data and the [XInputService](https://github.com/uic-evl/omicron/wiki/XInputService) for controller input.
 
