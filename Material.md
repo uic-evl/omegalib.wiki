@@ -34,7 +34,8 @@ The material class uses the shading program passed through the `setProgram` meth
 You can create your custom shading programs: see the [[ProgramAsset]] class and the program management methods of [[SceneManager]] for the python API, and the [[EffectReference]] page for more information on the shading program structure.
 
 cyclops offers the following default shading programs that you can use with your materials:
-Program Name| Description
+
+| Program Name | Description |
 |---|---|
 `colored` | Draw untextured objects with diffuse and emissive constant colors
 `colored-byvertex` | Draw untextured objects with diffuse per-vertex color. The color must be specified in the source vertex data as a vertex attribute.
