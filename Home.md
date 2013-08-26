@@ -46,4 +46,4 @@ This page offers extended information on how to develop applications for omegali
 
 ## Special Topics
 - [[How to run python scripts in CAVE2|CAVE2HowTo]]
-- [[How to compile and run osgearth inside omegalib on Mac|How-to-compile-and-run-osgearth-in-omegalib-on-Mac]]
+- [[How to run osgearth inside omegalib on Mac|How-to-run-osgearth-in-omegalib-on-Mac]]
