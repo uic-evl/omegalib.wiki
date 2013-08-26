@@ -30,6 +30,8 @@ Now let's go back to the main topic and take a look at the basic omega/osg appli
 	using namespace omega;
 	using namespace omegaOsg;
 
+        String sModelName;
+
 	class OsgViewer: public EngineModule
 	{
 	public:
@@ -43,6 +45,7 @@ Now let's go back to the main topic and take a look at the basic omega/osg appli
 
 	private:
 		OsgModule* myOsg;
+                osg::Light* myLight;
 	};
 
 	void OsgViewer::initialize()
