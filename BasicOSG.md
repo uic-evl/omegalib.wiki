@@ -1,6 +1,5 @@
 # OpenSceneGraph programming in omegalib
-
-<p>**Last revision:** ver. 2.1 - 26 June 2012</p>
+> **Last revision:** ver. 2.1 - 26 June 2012
 
 This page explains the basics of OpenSceneGrph programming inside omegalib. [OpenSceneGraph](http://www.openscenegraph.org/projects/osg) is an open source high performance 3D graphics toolkit, used by application developers in fields such as visual simulation, games, virtual reality, scientific visualization and modelling. Existing osg applications can be easily ported to omegalib, or users can develop their own omega/osg applications from scratch.
 
