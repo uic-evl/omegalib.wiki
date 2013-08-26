@@ -6,7 +6,7 @@ This page will provide a quick overview of programming the Wand interface for Om
 Also see [Wand Service](https://github.com/uic-evl/omicron/wiki/WandService)
 and [Event Reference](https://github.com/uic-evl/omicron/wiki/EventReference)
 
-#### Selected general event fields
+#### Selected General Event Fields
 - `sourceId`: Unique identifier for the Wand.
  - The first activated wand will be ID 0, second wand ID 1, etc.
  - The MocapID for the 'Batman' wand is 1, 'Robin' is 2, Head tracker is 0
@@ -16,7 +16,7 @@ and [Event Reference](https://github.com/uic-evl/omicron/wiki/EventReference)
 - `position`: Mocap position as a Vector3
 - `orientation`: Mocap orientation as a Quaternion
 
-#### Selected Python Event methods
+#### Selected Python Event Methods
 Not all Event class functions are accessible in Python. The following are accessible by omegaPythonApi.cpp. 
 - `isKeyDown(char)`: Returns the status of a key command
 - `isKeyUp(char)`: Returns the status of a key command
@@ -28,12 +28,12 @@ Not all Event class functions are accessible in Python. The following are access
 - `getPosition()`
 - `getOrientation()`
 
-#### PS3 Navigation controller fields
+#### PS3 Navigation Controller Fields
 - `ExtraDataFloat 0`: Left Analog Stick (-left, +right)
 - `ExtraDataFloat 1`: Left Analog Stick (-up, +down)
 - `ExtraDataFloat 4`: Analog Trigger L2 (0.0 to 1.0)
 
-#### PS3 Navigation controller flags
+#### PS3 Navigation Controller Flags
 - `ButtonUp`: D-pad Up
 - `ButtonRight`: D-pad Right
 - `ButtonDown`: D-pad Down
@@ -44,6 +44,7 @@ Not all Event class functions are accessible in Python. The following are access
 - `Button 6`: Left Analog Stick Button (L3)
 - `Button 7`: Left Analog Trigger ( Value > 0.5 ) (L2)
 
+<p align="middle"><img src="https://raw.github.com/wiki/uic-evl/omegalib/EventReference/Capture.PNG" width="600" /></p>
 
 ### Python example
 ```python
