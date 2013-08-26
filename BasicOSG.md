@@ -101,7 +101,7 @@ Now let's go back to the main topic and take a look at the basic omega/osg appli
 	int main(int argc, char** argv)
 	{
 		Application<OsgViewer> app("osgviewer");
-		oargs().newNamedString('m', "model", "model", "The osg model to load", sModelName);
+		oargs().newNamedString(':', "model", "model", "The osg model to load", sModelName);
 		return omain(app, argc, argv);
 	}
 ```
@@ -134,6 +134,7 @@ The application class basic code looks like this:
 
 	private:
 		OsgModule* myOsg;
+                osg::Light* myLight;
 	};
 ```
 
@@ -170,7 +171,7 @@ The line `myOsg->setRootNode(root)` is the central point of the application: it 
 	int main(int argc, char** argv)
 	{
 		Application<OsgViewer> app("osgviewer");
-		oargs().newNamedString('m', "model", "model", "The osg model to load", sModelName);
+		oargs().newNamedString(':', "model", "model", "The osg model to load", sModelName);
 		return omain(app, argc, argv);
 	}
 ```
