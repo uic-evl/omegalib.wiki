@@ -1,4 +1,6 @@
 ## `class Event`
+> **Last revision:** ver. 4.2-alpha6 - 26 August 2013
+
 > `[[module omega]]`
 > wraps [omicron::Event](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomicron_1_1_event.html)
 
@@ -11,6 +13,7 @@ Method(s)| Description
 |---|---|
 `isKeyDown(key)`, `isKeyUp(key)`| 
 `isButtonDown(button)`, `isButtonUp(button)`| 
+`bool isFlagSet(button)`| Check is a button or key is marked as pressed in this event.
 `getAxis(index)`| Gets the value for the specified axis (if available) Non available axes return 0 by default.
 `getSourceId()`| 
 `getType()`| 
