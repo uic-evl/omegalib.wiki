@@ -1,0 +1,74 @@
+# Compiling and running osgearth in omegalib on Mac
+This is a step by step guide on how to run osgearth inside omegalib on Mac.
+
+# Note
+The following guide has been written for Mac OSX 10.7. It should work on Mac OSX 10.8 as well. Let me know if it does not!
+
+# Prerequisites
+If you don't have them install the following:
+* [HomeBrew](http://mxcl.github.io/homebrew/)
+* [XQuartz](http://xquartz.macosforge.org/landing/)
+
+# Step by step guide
+In this tutorial I will download all the files into ~/projects. If you are using a different directory, make sure you set up the paths correctly.
+
+## Prerequisites libraries installation
+```shell
+> brew install ffmpeg gdal coin jasper wget qt
+```
+## Download and compile omegalib
+```shell
+> git clone https://github.com/febret/omegalib.git omegalib --recursive
+> cd omegalib
+> mdkir build
+> cd build
+> cmake ../
+> make -j 12
+```
+
+If you get this error:
+```shell
+Make Error: The source directory "~/projects/omegalib/omicron" does not appear to contain CMakeLists.txt.
+```
+then do the following:
+```shell
+> cd ../omicron
+> git clone https://github.com/febret/omicron .
+> cd ../build
+> make -j 12
+```
+## Test that omegalib has been compiled and works correctly
+Run X11 or XQuartz
+### Run ohello
+```shell
+> cd bin
+> ./ohello
+```
+Do you see a window with a spinning cube? Congratulations! Does not work? Contact me!
+
+## Download and compile osgearth
+```shell
+> cd ../../
+> wget osgearth-osx.tar.gz
+> tar xzvf osgeart-osx.tar.gz
+> cp -R osgearth-osx/lib/* omegalib/build/bin/
+```
+
+Set the environmental variables with the right paths:
+```shell
+> export OSG_LIBRARY_PATH=~/projects/osgearth-osx/lib
+```
+
+You probably want to add this line in your ~/.profile
+
+# Loading an example .earth file in omegalib! (Chicago flat map)
+```shell
+> wget http://www.vmateevitsi.com/omega/chicago_flat.py
+> wget http://www.vmateevitsi.com/omega/chicago_flat.earth
+```
+
+## Run it!
+```shell
+> ~/projects/omegalib/build/bin/orun -s chicago_flat.py
+```
+
