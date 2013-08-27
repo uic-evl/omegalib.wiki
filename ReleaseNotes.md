@@ -21,6 +21,9 @@ This version will introduce physics support in cyclops and will ship with update
 ### Notes
 This version greatly improves the speed of user-centered stereo tracking in cluster installations. The Equalizer/omegalib interface and rendering code has also been simplified. Porthole is now included as a separate module. The flipbookPlayer module has also been moved from the apps repository to the omegalib core repository. To support multi-view interaction, omegalib 4.2 also introduces ray-based wand event filtering: multiple applications can be controlled using the same wand device. Only the application currently pointed at receives input. Multi-view interaction is implemented in a new module (**mvi**).
 
+*breaking change:* the `overridePanopticStereo` function has been removed de to it's confusing name. The same function can now be controlled by doing `getDisplayConfig.panopticStereoEnabled = True / False`
+
+
 ### Major Changes
 **omega**
 - removed obsolete Equalizer statistics output
@@ -30,6 +33,7 @@ This version greatly improves the speed of user-centered stereo tracking in clus
 - fixes to event handling and rendering on non-planar configurations.
 - added `querySceneRay` flags (see https://github.com/uic-evl/omegalib/wiki/Scene-management#queryscenerayvector3-origin-vector3-dir-callback-flags)
 - added `Event.isFlagSet` to python API
+- added
 
 **Porthole**
 - **Porthole improved and moved to a separate module**
