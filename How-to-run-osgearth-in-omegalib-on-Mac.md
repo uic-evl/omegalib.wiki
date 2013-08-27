@@ -18,7 +18,7 @@ In this tutorial I will download all the files into ~/projects. If you are using
 ```
 ## Download and compile omegalib
 ```shell
-> git clone https://github.com/febret/omegalib.git omegalib --recursive
+> git clone https://github.com/uic-evl/omegalib.git omegalib --recursive
 > cd omegalib
 > mdkir build
 > cd build
@@ -33,7 +33,7 @@ Make Error: The source directory "~/projects/omegalib/omicron" does not appear t
 then do the following:
 ```shell
 > cd ../omicron
-> git clone https://github.com/febret/omicron .
+> git clone https://github.com/uic-evl/omicron .
 > cd ../build
 > make -j 12
 ```
@@ -49,7 +49,7 @@ Do you see a window with a spinning cube? Congratulations! Does not work? Contac
 ## Download and compile osgearth
 ```shell
 > cd ../../
-> wget osgearth-osx.tar.gz
+> wget http://omegalib.googlecode.com/files/osgearth-osx.tar.gz
 > tar xzvf osgeart-osx.tar.gz
 > cp -R osgearth-osx/lib/* omegalib/build/bin/
 ```
@@ -63,12 +63,11 @@ You probably want to add this line in your ~/.profile
 
 # Loading an example .earth file in omegalib! (Chicago flat map)
 ```shell
-> wget http://www.vmateevitsi.com/omega/chicago_flat.py
-> wget http://www.vmateevitsi.com/omega/chicago_flat.earth
+> wget http://omegalib.googlecode.com/files/chicago_flat.py
+> wget http://omegalib.googlecode.com/files/chicago_flat.earth
 ```
 
 ## Run it!
 ```shell
 > ~/projects/omegalib/build/bin/orun -s chicago_flat.py
 ```
-
