@@ -104,4 +104,4 @@ If you want to quickly load a 3d model or script without manually uploading data
 Your models need to be in .obj or .fbx format. Place them in your usb drive in a directory called `omega/models`. To organize your files you can create sub-directories, they will appear as sub-menus in the model loader.
 
 ### Launching python scripts
-Your script needs to be in the `omega/scripts` directory. The application entry point will be a script called `launcher.py` in that directory.
+Your script needs to be in the `omega/apps` directory. Each application should have its own folder. The application startup script should have the same name as the folder name. At startup, omegalib will show an on-screen menu with all the available applications listed.
