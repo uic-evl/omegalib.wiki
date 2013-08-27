@@ -2,7 +2,7 @@
 > extends `[[SceneNode]]`
 > wraps [omega::Camera](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_1_1_camera.html)
 
-> **Last revision:** ver. 4.2-alpha1 - 8 Aug 2013
+> **Last revision:** ver. 4.2-alpha4 - 26 Aug 2013
 
 
 Controls the applications camera (accessed through `getDefaultCamera()` or additional cameras in the application.
@@ -24,6 +24,7 @@ Method(s)| Description
 `setControllerEnabled(bool value)`, `bool isControllerEnabled()`| 
 `[[CameraController]] getController()` | Gets the controller used to handle this camera navigation.
 **View Management** |
+`[[DisplayTileConfig]] getCustomTileConfig()` | Gets the custom rendering configuration for this camera. Cameras usually render using the tile configuration of the physical tile they are rendering to. Setting this display tile configuration to enabled will cause the camera to render using these custom settings instead.
 `[[Vector]]2 getViewPosition()` `setViewPosition(float x, float y)` | experimental
 `[[Vector]]2 getViewSize()` `setViewSize(float x, float y)` | experimental
 | `bool isSceneEnabled()` `setSceneEnabled(bool enabled)` | When set to true, will draw all 3D scene render passes for this camera. Set to true by default.
