@@ -101,7 +101,7 @@ When launching `orun` you need to make sure you are running it from a directory 
 If you want to quickly load a 3d model or script without manually uploading data to the CAVE2 cluster, you can use the **USB Drive uploader**. Plug in your usb drive in the cord next to the CAVE2 entrance and choose the **USB Model Loader** or **USB Application launcher** from the iPad menu.
 
 ### Loading 3D Models
-Your models need to be in .obj or .fbx format. Place them in your usb drive in a directory called `models`. To organize your files you can create sub-directories, they will appear as sub-menus in the model loader.
+Your models need to be in .obj or .fbx format. Place them in your usb drive in a directory called `omega/models`. To organize your files you can create sub-directories, they will appear as sub-menus in the model loader.
 
 ### Launching python scripts
-Your script needs to be in the `scripts` directory. The application entry point will be a script called `launcher.py` in that directory.
+Your script needs to be in the `omega/scripts` directory. The application entry point will be a script called `launcher.py` in that directory.
