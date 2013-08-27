@@ -51,7 +51,7 @@ Do you see a window with a spinning cube? Congratulations! Does not work? Contac
 > cd ../../
 > wget http://omegalib.googlecode.com/files/osgearth-osx.tar.gz
 > tar xzvf osgearth-osx.tar.gz
-> cp -R osgearth-osx/lib/* build/bin/
+> cp -R osgearth-osx/lib/* omegalib/build/bin/
 ```
 
 Set the environmental variables with the right paths:
