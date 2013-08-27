@@ -14,7 +14,7 @@ In this tutorial I will download all the files into ~/projects. If you are using
 
 ## Prerequisites libraries installation
 ```shell
-> brew install ffmpeg gdal coin jasper wget qt
+> brew install ffmpeg gdal coin jasper wget qt geos
 ```
 ## Download and compile omegalib
 ```shell
@@ -50,7 +50,7 @@ Do you see a window with a spinning cube? Congratulations! Does not work? Contac
 ```shell
 > cd ../../
 > wget http://omegalib.googlecode.com/files/osgearth-osx.tar.gz
-> tar xzvf osgeart-osx.tar.gz
+> tar xzvf osgearth-osx.tar.gz
 > cp -R osgearth-osx/lib/* omegalib/build/bin/
 ```
 
