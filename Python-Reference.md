@@ -17,6 +17,7 @@
 |[[Point]](2D,3D)		|[[Plane]]		|[[Line, Ray, LineSegment]](2D/3D)
 |[[Circle]]			|[[Sphere]]		|[[Misc Math Functions]]
 
+--------------------------------------------------------------------------------
 ### module `omegaToolkit`
 omegaToolkit is a utility module for omegalib. It exposes some non-core functionalities such as
 - a 2D / 3D graphical user interface
@@ -35,6 +36,7 @@ omegaToolkit is a utility module for omegalib. It exposes some non-core function
 |				|[[Slider]]			|			|
 
 
+--------------------------------------------------------------------------------
 ### module `cyclops`
 Cyclops is a utility library that sits on top of omegalib and OpenSceneGraph, and it is designed to simplify developement of applications that need to draw complex and visually pleasant scenes, without having to deal with the low-level details of osg. SOme of cyclops features are:
 - Support for loading scenes defined in a simple xml format
