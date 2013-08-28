@@ -9,7 +9,7 @@ This page offers extended information on how to develop applications for omegali
 - [[Release Notes | ReleaseNotes]]
  
 ## Python Programming
-- [[Python Reference]]
+- [[**Python Reference**]]
 - [[Mixing Python and C++ with custom modules | ExtendingOmegalib]]
  
 ## C++ Programming
