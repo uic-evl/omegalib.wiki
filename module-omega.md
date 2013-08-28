@@ -11,4 +11,6 @@
 |[[Color]]			|[[Actor]]		|[[PixelData]]
 |[[MissionControlClient]]	|[[CameraController]]	|[[DisplayConfig]]
 |				|			|[[DisplayTileConfig]]
+| **Math** 			|			|
+|[[Vector]]			|[[Quaternion]]		|[[Matrix]]
 
