@@ -1,6 +1,6 @@
 > [[module omega]]
 
-Spheres are constructed with a center **Point3** and a radius:
+Spheres are constructed with a center [[Point]]3 and a radius:
 ```
    >>> s = Sphere(Point3(1.0, 1.0, 1.0), 0.5)
    >>> s
