@@ -12,6 +12,7 @@ To run python omegalib programs, you need the `orun` application. orun is part o
 You have two ways to start a script using orun:
 - Though the command line using a command in the form: `orun -s <filepath.py>`
 - After starting orun, typing: `:r <applicationName>`
+
 To stop an orun program, press esc, type `oexit()` or `:q` or press control-C (on linux) at the orun console, or run `orun -K` on another terminal.
 
 ## omegalib Python Reference
