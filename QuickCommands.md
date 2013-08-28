@@ -25,11 +25,6 @@ Here is a list of the quick commands supported by various omegalib modules and a
 
 **command**| **description**
 |---|---|
-**omegalib**| 
-| `:c [ls]` | Turn on-screen console on/off (same as TAB key). Optionally specify `l` or `s`, to toggle the console log and statistics window respectively. |
-| `:s` | Print a summary of performance statistics |
-| `:debug <on/off>` | Turn debug mode on and off. When debug mode is enabled, omegalib modules may output more information to the console. or change some visual properties (i.e. display bounding boxes for objects). The behavior depends on each module handling this command. |
-| `:freefly` | *Wand camera controller* Enable/ Disable freefly mode. |
 | **orun** | |
 | `:? [prefix] [topic]` | prints help reference for objects and classes. Use this to quickly look up the methods offered by a specific class or object. The command also accepts a `prefix` argument, to limit results that start with a specified string. The command `:? .` returns the name of all global variables currently used by the script. A few examples of the command are `:? .`, `:? SceneNode`, `:? Entity get`.| `:u` | Unload the current running script and reset the environment. |
 | `:r <script>` | Run the specified script |
@@ -37,8 +32,12 @@ Here is a list of the quick commands supported by various omegalib modules and a
 | `:ln` | Print the scene node tree |
 | `:lo` | List all allocated objects |
 | `:w` | Turn the wand drawable object on / off. Works only when a motion-captured wand object is available |
-| `:porthole [xmlFile] [cssFile]` | Turn on the Porthole web server. Accepts an optional xml interface description and css style. When left unspecified, `porthole/porthello.xml` and `porthole/porthello.css` will be used. For more information about porthole see the [PortholeReference Porthole Reference Page] |
 | `:check_update` | *windows only* looks for an updates version of omegalib and if one is found shows a download link. Updates are automatically checked each day when orun starts. |
+**omegalib**| 
+| `:c [ls]` | Turn on-screen console on/off (same as TAB key). Optionally specify `l` or `s`, to toggle the console log and statistics window respectively. |
+| `:s` | Print a summary of performance statistics |
+| `:debug <on/off>` | Turn debug mode on and off. When debug mode is enabled, omegalib modules may output more information to the console. or change some visual properties (i.e. display bounding boxes for objects). The behavior depends on each module handling this command. |
+| `:freefly` | *Wand camera controller* Enable/ Disable freefly mode. |
 | *omegaToolkit* | |
 | `:interactor-move [on/off]` | Enables or disables object moving with interactors (supported by wand interactor only) |
 | `:interactor-rotate [on/off]` | Enables or disables object rotating with interactors (supported by wand interactor only) |
