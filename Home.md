@@ -9,18 +9,11 @@ This page offers extended information on how to develop applications for omegali
 - [[Release Notes | ReleaseNotes]]
  
 ## Python Programming
-
 - [[Python Omegalib Developement | BasicPython]]
 - [[Mixing Python and C++ with custom modules | ExtendingOmegalib]]
-- **Python Reference**
-- `[[module omega]]` the core omegalib module
-- `[[module omegaToolkit]]` a module with a few utility classes
-- `[[module cyclops]]` a simple osg-based graphic engine
-- `[[module euclid]]` a 3d math module
-	
+- [[Python Reference]]
  
 ## C++ Programming
-
 - [[Setting Up a Standalone Omegalib C++ Application|NewApplication]]
 - [[OpenGL Programming in Omegalib|BasicOpenGL]]
 - [[OpenSceneGraph programming in Omegalib|BasicOSG]]
@@ -28,7 +21,6 @@ This page offers extended information on how to develop applications for omegali
 - [**Omegalib C++ API Reference**](http://omegalib.googlecode.com/svn/refdocs/trunk/html/index.html)
 
 ## Feature Guides
-
 - [[Cyclops: quickly create simple applications for Omegalib/OpenSceneGraph|BasicCyclops]]
 - [[Cyclops Effects, Materials and Shaders|EffectReference]]
 - [[Quick Commands Reference (3.0)|QuickCommands]]
