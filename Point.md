@@ -16,7 +16,7 @@ methods apply.  In particular, subtracting two points gives a vector:
 
 The following methods are also defined:
 ### `intersect(other)`
-For a 3D point, If *other* is a [Sphere]], returns `True` if the point lies within the sphere. For a 2D point, other must be a [[Circle]]
+For a 3D point, If *other* is a [[Sphere]], returns `True` if the point lies within the sphere. For a 2D point, other must be a [[Circle]]
 
 ### `connect(other)`
 Returns a `LineSegment` which is the minimum length line segment that can connect the two shapes.  *other* may be a `Point`, `Line`, `Ray`, `LineSegment`, `Sphere` or `Plane`.
