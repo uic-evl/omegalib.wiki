@@ -1,4 +1,4 @@
-> ``[[module omegaToolkit | Python-Reference#module-omegaToolkit]]``
+> `[[module omegaToolkit | Python-Reference#module-omegatoolkit]]`
 
 Manages the Porthole, a web-based interaction and display service for omegalib applications.
 

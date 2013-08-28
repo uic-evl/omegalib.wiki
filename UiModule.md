@@ -1,4 +1,4 @@
-> ``[[module omegaToolkit | Python-Reference#module-omegaToolkit]]``
+> `[[module omegaToolkit | Python-Reference#module-omegatoolkit]]`
 > wraps [omegaTookit::ui::UiModule](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1_ui_module.html)
 
 Base class for graphical user interface support.

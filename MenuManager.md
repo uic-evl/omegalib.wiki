@@ -1,4 +1,4 @@
-> ``[[module omegaToolkit | Python-Reference#module-omegaToolkit]]``
+> `[[module omegaToolkit | Python-Reference#module-omegatoolkit]]`
 > wraps the [omegaTookit::ui::MenuManager](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1ui_1_1_menu_manager.html)
 
 Offers a simple to use menu system to control applications.
