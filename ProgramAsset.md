@@ -1,4 +1,4 @@
-> `[[module cyclops]]`
+> ``[[module cyclops | Python-Reference#module-cyclops``
 > wraps [cyclops::ProgramAsset](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_program_asset.html)
 
 Represents a Gpu program source and its associated binary code.

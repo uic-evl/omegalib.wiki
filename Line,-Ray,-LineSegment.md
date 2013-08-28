@@ -1,4 +1,4 @@
-> [[module omega]]
+> `[[module omega | Python-Reference#module-omega]]`
 
 A `Line` is a line on plane extending to infinity in both directions. 
 a `Ray` has a finite end-point and extends to infinity in a single direction; a `LineSegment` joins two points. All of these classes exist in 2D and 3D variants. Just append a `2` or `3` to the class name to indicate the number of dimensions.

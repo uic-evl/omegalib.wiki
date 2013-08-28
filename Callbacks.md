@@ -1,4 +1,4 @@
-> `[[module omega]]`
+> ``[[module omega | Python-Reference#module-omega]]``
 
 These functions specify callbacks to be executed during frame updates and when events are received.
 

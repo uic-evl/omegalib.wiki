@@ -1,7 +1,7 @@
 ## `class Event`
 > **Last revision:** ver. 4.2-alpha6 - 26 August 2013
 
-> `[[module omega]]`
+> ``[[module omega | Python-Reference#module-omega]]``
 > wraps [omicron::Event](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomicron_1_1_event.html)
 
 Encapsulates information about input events.

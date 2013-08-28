@@ -1,4 +1,4 @@
-> `[[module cyclops]]`
+> ``[[module cyclops | Python-Reference#module-cyclops``
 > extends `[[Entity]]`
 > wraps [cyclops::LineSet](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_line_set.html)
 

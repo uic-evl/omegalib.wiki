@@ -1,4 +1,4 @@
-> `[[module omega]]`
+> ``[[module omega | Python-Reference#module-omega]]``
 > extends `[[SceneNode]]`
 > wraps [omega::Camera](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_1_1_camera.html)
 

@@ -1,4 +1,4 @@
-> `[[module omega]]`
+> ``[[module omega | Python-Reference#module-omega]]``
 
 > **Last revision:** ver. 4.2-alpha1 - 8 Aug 2013
 

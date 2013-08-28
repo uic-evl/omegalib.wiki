@@ -1,4 +1,4 @@
-> `[[module omegaToolkit]]`
+> ``[[module omegaToolkit | Python-Reference#module-omegaToolkit]]``
 > extends `[[Widget]]`
 > wraps [omegaTookit::ui::Label](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1ui_1_1_label.html)
 

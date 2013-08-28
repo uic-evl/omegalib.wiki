@@ -1,4 +1,4 @@
-> [[module omega]]
+> `[[module omega | Python-Reference#module-omega]]`
 
 Circles are constructed with a center [[Point]]2 and a radius:
 ```

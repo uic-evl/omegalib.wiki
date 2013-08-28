@@ -1,4 +1,4 @@
-> `[[module omega]]`
+> ``[[module omega | Python-Reference#module-omega]]``
 > wraps [omega::SceneNode](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_1_1_scene_node.html) 
 
 > **Last revision:** ver. 4.2-alpha1 - 8 Aug 2013

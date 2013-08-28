@@ -1,4 +1,4 @@
-> `[[module cyclops]]`
+> ``[[module cyclops | Python-Reference#module-cyclops``
 > extends `[[Entity]]`
 > wraps [cyclops::CylinderShape](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_cylinder_shape.html)
 

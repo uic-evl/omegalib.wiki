@@ -1,4 +1,4 @@
-> `[[module omegaToolkit]]`
+> ``[[module omegaToolkit | Python-Reference#module-omegaToolkit]]``
 > wraps [omegaTookit::ui::WidgetFactory](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1ui_1_1_widget_factory.html)
 
 Use this class to create ui widgets.

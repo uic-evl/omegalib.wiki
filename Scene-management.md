@@ -1,4 +1,4 @@
-> `[[module omega]]`
+> ``[[module omega | Python-Reference#module-omega]]``
 > **Last revision:** ver. 4.2-alpha4 - 22 Aug 2013
 
 These functions are used to access the scene, query nodes and read input events.

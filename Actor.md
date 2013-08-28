@@ -1,4 +1,4 @@
-> `[[module omega]]`
+> ``[[module omega | Python-Reference#module-omega]]``
 
 Actors can be used to modularize interaction and animation in an omegalib script. Each actor has its own update, event and command handler callbacks and can be derived from a python class to define custom behaviors.
 

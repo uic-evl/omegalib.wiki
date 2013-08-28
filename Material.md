@@ -1,6 +1,6 @@
 > **Last revision:** ver. 4.2 - 26 August 2013
 
-> `[[module cyclops]]`
+> ``[[module cyclops | Python-Reference#module-cyclops``
 > extends `[[Uniforms]]`
 
 Contains visual properties for an entity. Visual properties set through a material are applied after an effect definition, and override properties specified in the effect. See [the effect and material reference page](EffectReference) for more information.

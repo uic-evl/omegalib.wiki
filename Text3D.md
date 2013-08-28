@@ -1,4 +1,4 @@
-> `[[module cyclops]]`
+> ``[[module cyclops | Python-Reference#module-cyclops``
 > extends `[[Entity]]`
 
 **last revision:** v4.0.2 - 12 Jun 2013

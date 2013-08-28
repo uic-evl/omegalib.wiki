@@ -1,4 +1,4 @@
-> `[[module omega]]`
+> ``[[module omega | Python-Reference#module-omega]]``
 > wraps [omega::DisplayConfig](http://omegalib.googlecode.com/svn/refdocs/trunk/html/structomega_1_1_display_config.html) 
 
 > **Last revision:** ver. 4.2-alpha5 - 26 Aug 2013

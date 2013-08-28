@@ -1,4 +1,4 @@
-> [[module omega]]
+> `[[module omega | Python-Reference#module-omega]]`
 
 Spheres are constructed with a center [[Point]]3 and a radius:
 ```

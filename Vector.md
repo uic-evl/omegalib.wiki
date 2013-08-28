@@ -1,4 +1,4 @@
-> `[[module omega]]`
+> ``[[module omega | Python-Reference#module-omega]]``
 
 Two mutable vector types are available: **Vector2** and **Vector3**,
 for 2D and 3D vectors, respectively.  Vectors are assumed to hold

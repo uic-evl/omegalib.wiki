@@ -1,4 +1,4 @@
-> [[module omega]]
+> `[[module omega | Python-Reference#module-omega]]`
 
 Planes can be constructed with any of:
 

@@ -1,4 +1,4 @@
-> [[module omega]]
+> `[[module omega | Python-Reference#module-omega]]`
 
 Two versions of the `Point` class exist. `Point2` represents 2D points, and `Point3` represents 3D points. Both have the same interface
 
