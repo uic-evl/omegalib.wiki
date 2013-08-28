@@ -18,12 +18,10 @@ It is possible to use quick commands from within a script file, using the `queue
 
 
 ## Extending quick commands
-
 If you are implementing your own omegalib module, you can expose additional quick commands. Quick commands are useful to allow runtime control for your modules, without the need to expose full python commands. To add quick commands to your module or application in C++, you have to implement the `EngineModule::handleCommand` method. When the user types a command starting with a colon, all modules implementing `handleCommand` will receive a copy of the command. See `src/apps/orun/orun.cpp` for an example of how quick commands are implemented.
 
 ## Quick Commands List
-
-Here is alist of the quick commands supported by various omegalib modules and applications.
+Here is a list of the quick commands supported by various omegalib modules and applications.
 
 **command**| **description**
 |---|---|
@@ -33,7 +31,7 @@ Here is alist of the quick commands supported by various omegalib modules and ap
 | `:debug <on/off>` | Turn debug mode on and off. When debug mode is enabled, omegalib modules may output more information to the console. or change some visual properties (i.e. display bounding boxes for objects). The behavior depends on each module handling this command. |
 | `:freefly` | *Wand camera controller* Enable/ Disable freefly mode. |
 | **orun** | |
-| `:u` || Unload the current running script and reset the environment. ||
+| `:? [prefix] [topic]` | prints help reference for objects and classes. Use this to quickly look up the methods offered by a specific class or object. The command also accepts a `prefix` argument, to limit results that start with a specified string. The command `:? .` returns the name of all global variables currently used by the script. A few examples of the command are `:? .`, `:? SceneNode`, `:? Entity get`.| `:u` | Unload the current running script and reset the environment. |
 | `:r <script>` | Run the specified script |
 | `:r! <script>` || Run the specified script after resetting the environment |
 | `:ln` | Print the scene node tree |
