@@ -24,18 +24,6 @@ After starting orun, typing:
 ### Stopping orun
 To stop an orun program, press esc, type `oexit()` or `:q` or press control-C (on linux) at the orun console, or run `orun -K` on another terminal.
 
-### orun quick commands
-If the interactive console as been enabled in the loaded configuration file (using `pythonShellEnabled = true;`) it will be possible to type in commands while the script runs. orun offers a full python interpreter, and preloads all the default omegalib modules (euclid, omega, omegaToolkit, cyclops).
-
-In addition to python, the orun console supports **quick commands** that perform some utility functions at runtime. All quick commands start with a colon symbol, like `:q` or `:r`. The default commands supported by orun are:
-- `:? [prefix] [topic]`: prints help reference for objects and classes. Use this to quickly look up the methods offered by a specific class or object. The command also accepts a `prefix` argument, to limit results that start with a specified string. The command `:? .` returns the name of all global variables currently used by the script. A few examples of the command are `:? .`, `:? SceneNode`, `:? Entity get`.
-- `:r [script]` Runs a script (shortcut to `orun(script)`)
-- `:r! [script]` Runs a script, after unloading the current one (shortcut to `ocleanrun(script)`)
-- `:lo` Lists all live, reference counted objects
-- `:ln` Prints the scene node tree
-
-For a full reference about quick commands check the [[QuickCommands]] page
-
 ## omegalib Python Reference
 ### module `omega`
 `[[module omega]]` contains all the core functionality of omegalib like scene graph management and event handling. It also offers a few utility functions to manage verious aspects of an omegalib application. omega is always imported by default in omegalib applications, so you do not need to write any `import` statement to access its classes and functions.
