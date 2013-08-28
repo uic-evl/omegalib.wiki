@@ -42,7 +42,7 @@ Here is a list of the quick commands supported by various omegalib modules and a
 | `:interactor-move [on/off]` | Enables or disables object moving with interactors (supported by wand interactor only) |
 | `:interactor-rotate [on/off]` | Enables or disables object rotating with interactors (supported by wand interactor only) |
 | `:interactor-scale [on/off]` | Enables or disables object scaling with interactors (supported by wand interactor only) |
-| *cyclops* | |
+| **cyclops** | |
 | `:shaderInfo` | Print a list of currently loaded shaders. |
 | **omegaOsg** | |
 | `:autonearfar [on/off]` | *experimental* Enable auto calculation of the near and far clipping planes. |
