@@ -2,7 +2,7 @@
 
 In addition to running python code, the omegalib interactive console supports **quick commands** that perform some utility functions at runtime. All quick commands start with a colon symbol, like `:q` or `:r`. 
 All omegalib modules (classes derived from `EngineModule`) can expose quick commands.
-If you are running a python script from orun you will have some default quick commands available: for a list see the [Running Python Applications Page](BasicPython).
+If you are running a python script from orun you will have some default quick commands available: for a list see the [Python Reference Page](Python-Reference).
 
 ## Quick Commands vs Python Functions
 

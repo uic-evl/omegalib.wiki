@@ -1,6 +1,6 @@
 **Last revision:** ver. 4.0 - 21 August 2013
 
-This step by step guide explains how to run omegalib scripts on the EVL CAVE2 system. It is targeted at users that already have an account set up in the system. If you don't have an account check the **Using the USB Drive** section at the bottom of the page. For more information on python programming check the [[BasicPython]] page, or the python reference section in the sidebar.
+This step by step guide explains how to run omegalib scripts on the EVL CAVE2 system. It is targeted at users that already have an account set up in the system. If you don't have an account check the **Using the USB Drive** section at the bottom of the page. For more information on python programming check the [[Python-Reference]] page, or the python reference section in the sidebar.
 
 This guide can also serve as a basis for other cluster system setups.
 
