@@ -12,6 +12,6 @@
 |[[MissionControlClient]]	|[[CameraController]]	|[[DisplayConfig]]
 |				|			|[[DisplayTileConfig]]
 | **Math** 			|			|
-|[[Vector]](2,3)		|[[Quaternion]]		|[[Matrix]]
-|[[Point]](2,3)			|[[Plane]]		|[[Line, Ray, LineSegment]](2/3)
+|[[Vector]](2D,3D)		|[[Quaternion]]		|[[Matrix]]
+|[[Point]](2D,3D)		|[[Plane]]		|[[Line, Ray, LineSegment]](2D/3D)
 |[[Circle]]			|[[Sphere]]		|[[Misc Math Functions]]
