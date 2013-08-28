@@ -9,9 +9,8 @@ This page offers extended information on how to develop applications for omegali
 - [[Release Notes | ReleaseNotes]]
  
 ## Python Programming
-- [[Python Omegalib Developement | BasicPython]]
-- [[Mixing Python and C++ with custom modules | ExtendingOmegalib]]
 - [[Python Reference]]
+- [[Mixing Python and C++ with custom modules | ExtendingOmegalib]]
  
 ## C++ Programming
 - [[Setting Up a Standalone Omegalib C++ Application|NewApplication]]
@@ -23,7 +22,6 @@ This page offers extended information on how to develop applications for omegali
 ## Feature Guides
 - [[Cyclops: quickly create simple applications for Omegalib/OpenSceneGraph|BasicCyclops]]
 - [[Cyclops Effects, Materials and Shaders|EffectReference]]
-- [[Quick Commands Reference (3.0)|QuickCommands]]
 - [[Mission Control: Connecting and Controlling Multiple Applications (3.7)|MissionControl]]
 - [[Running Multiple Omegalib Instances (3.6.3)|MultiInstance]]
 - [[Camera Controllers: customizing navigation and camera movement (2.0)|CameraController]]
@@ -32,6 +30,7 @@ This page offers extended information on how to develop applications for omegali
 
 ## Reference
 - [[Configuration file reference|ConfigReference]]
+- [[Quick Commands Reference (3.0)|QuickCommands]]
 - [Input Event Reference](https://github.com/uic-evl/omicron/wiki/EventReference)
 - [[File management in omegalib|Filesystem]]
 - [[Application and Initialization Flow|AppFlow]]
