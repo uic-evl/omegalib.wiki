@@ -12,7 +12,7 @@ that *n.p* = *k* for any point on the plane *p*.
 The following methods are supported:
 
 ### `intersect(other)`
-If *other* is a `Line3`, `Ray3** or `LineSegment3`, returns a [[Point]]3 of intersection, or ``None`` if there is no intersection. If *other* is a **Plane**, returns the `Line3` of intersection.
+If *other* is a `Line3`, `Ray3` or `LineSegment3`, returns a [[Point]]3 of intersection, or ``None`` if there is no intersection. If *other* is a **Plane**, returns the `Line3` of intersection.
 
 ### `connect(other)`
 Returns a `LineSegment3` which is the minimum length line segment that can connect the two shapes. *other* may be a [[Point]]3, `Line3`, `Ray3`, `LineSegment3`, [[Sphere]] or [[Plane]].
