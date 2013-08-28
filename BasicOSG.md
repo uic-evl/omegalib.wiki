@@ -1,6 +1,5 @@
-# OpenSceneGraph programming in omegalib
-
-<p>**Last revision:** ver. 2.1 - 26 June 2012</p>
+## OpenSceneGraph programming in omegalib
+> **Last revision:** ver. 2.1 - 26 June 2012
 
 This page explains the basics of OpenSceneGrph programming inside omegalib. [OpenSceneGraph](http://www.openscenegraph.org/projects/osg) is an open source high performance 3D graphics toolkit, used by application developers in fields such as visual simulation, games, virtual reality, scientific visualization and modelling. Existing osg applications can be easily ported to omegalib, or users can develop their own omega/osg applications from scratch.
 
@@ -101,7 +100,7 @@ Now let's go back to the main topic and take a look at the basic omega/osg appli
 	int main(int argc, char** argv)
 	{
 		Application<OsgViewer> app("osgviewer");
-		oargs().newNamedString('m', "model", "model", "The osg model to load", sModelName);
+		oargs().newNamedString(':', "model", "model", "The osg model to load", sModelName);
 		return omain(app, argc, argv);
 	}
 ```
@@ -134,6 +133,7 @@ The application class basic code looks like this:
 
 	private:
 		OsgModule* myOsg;
+                osg::Light* myLight;
 	};
 ```
 
@@ -170,7 +170,7 @@ The line `myOsg->setRootNode(root)` is the central point of the application: it 
 	int main(int argc, char** argv)
 	{
 		Application<OsgViewer> app("osgviewer");
-		oargs().newNamedString('m', "model", "model", "The osg model to load", sModelName);
+		oargs().newNamedString(':', "model", "model", "The osg model to load", sModelName);
 		return omain(app, argc, argv);
 	}
 ```

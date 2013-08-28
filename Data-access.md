@@ -1,4 +1,4 @@
-> `[[module omega]]`
+> ``[[module omega | Python-Reference#module-omega]]``
 
 These functions are used control the loading of assets.
 

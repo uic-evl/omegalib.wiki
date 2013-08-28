@@ -1,4 +1,4 @@
-> `[[module cyclops]]`
+> `[[module cyclops | Python-Reference#module-cyclops]]`
 
 Represents a collection of shader uniforms.
 

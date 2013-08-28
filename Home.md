@@ -9,18 +9,10 @@ This page offers extended information on how to develop applications for omegali
 - [[Release Notes | ReleaseNotes]]
  
 ## Python Programming
-
-- [[Python Omegalib Developement | BasicPython]]
+- **[[Python Reference]]**
 - [[Mixing Python and C++ with custom modules | ExtendingOmegalib]]
-- **Python Reference**
-- `[[module omega]]` the core omegalib module
-- `[[module omegaToolkit]]` a module with a few utility classes
-- `[[module cyclops]]` a simple osg-based graphic engine
-- `[[module euclid]]` a 3d math module
-	
  
 ## C++ Programming
-
 - [[Setting Up a Standalone Omegalib C++ Application|NewApplication]]
 - [[OpenGL Programming in Omegalib|BasicOpenGL]]
 - [[OpenSceneGraph programming in Omegalib|BasicOSG]]
@@ -28,10 +20,8 @@ This page offers extended information on how to develop applications for omegali
 - [**Omegalib C++ API Reference**](http://omegalib.googlecode.com/svn/refdocs/trunk/html/index.html)
 
 ## Feature Guides
-
 - [[Cyclops: quickly create simple applications for Omegalib/OpenSceneGraph|BasicCyclops]]
 - [[Cyclops Effects, Materials and Shaders|EffectReference]]
-- [[Quick Commands Reference (3.0)|QuickCommands]]
 - [[Mission Control: Connecting and Controlling Multiple Applications (3.7)|MissionControl]]
 - [[Running Multiple Omegalib Instances (3.6.3)|MultiInstance]]
 - [[Camera Controllers: customizing navigation and camera movement (2.0)|CameraController]]
@@ -40,10 +30,11 @@ This page offers extended information on how to develop applications for omegali
 
 ## Reference
 - [[Configuration file reference|ConfigReference]]
+- [[Quick Commands Reference (3.0)|QuickCommands]]
 - [Input Event Reference](https://github.com/uic-evl/omicron/wiki/EventReference)
 - [[File management in omegalib|Filesystem]]
 - [[Application and Initialization Flow|AppFlow]]
 
 ## Special Topics
 - [[How to run python scripts in CAVE2|CAVE2HowTo]]
-- [[How to compile and run osgearth inside omegalib on Mac|How-to-compile-and-run-osgearth-in-omegalib-on-Mac]]
+- [[How to run osgearth inside omegalib on Mac|How-to-run-osgearth-in-omegalib-on-Mac]]

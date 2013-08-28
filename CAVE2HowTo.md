@@ -1,6 +1,6 @@
 **Last revision:** ver. 4.0 - 21 August 2013
 
-This step by step guide explains how to run omegalib scripts on the EVL CAVE2 system. It is targeted at users that already have an account set up in the system. If you don't have an account check the **Using the USB Drive** section at the bottom of the page. For more information on python programming check the [[BasicPython]] page, or the python reference section in the sidebar.
+This step by step guide explains how to run omegalib scripts on the EVL CAVE2 system. It is targeted at users that already have an account set up in the system. If you don't have an account check the **Using the USB Drive** section at the bottom of the page. For more information on python programming check the [[Python-Reference]] page, or the python reference section in the sidebar.
 
 This guide can also serve as a basis for other cluster system setups.
 
@@ -101,7 +101,7 @@ When launching `orun` you need to make sure you are running it from a directory 
 If you want to quickly load a 3d model or script without manually uploading data to the CAVE2 cluster, you can use the **USB Drive uploader**. Plug in your usb drive in the cord next to the CAVE2 entrance and choose the **USB Model Loader** or **USB Application launcher** from the iPad menu.
 
 ### Loading 3D Models
-Your models need to be in .obj or .fbx format. Place them in your usb drive in a directory called `models`. To organize your files you can create sub-directories, they will appear as sub-menus in the model loader.
+Your models need to be in .obj or .fbx format. Place them in your usb drive in a directory called `omega/models`. To organize your files you can create sub-directories, they will appear as sub-menus in the model loader.
 
 ### Launching python scripts
-Your script needs to be in the `scripts` directory. The application entry point will be a script called `launcher.py` in that directory.
+Your script needs to be in the `omega/apps` directory. Each application should have its own folder. The application startup script should have the same name as the folder name. At startup, omegalib will show an on-screen menu with all the available applications listed.

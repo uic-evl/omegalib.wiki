@@ -1,4 +1,4 @@
-> `[[module cyclops]]`
+> `[[module cyclops | Python-Reference#module-cyclops]]`
 > wraps [cyclops::Skybox](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_skybox.html)
 
 Defines a sky box for the scene, using a cube map texture

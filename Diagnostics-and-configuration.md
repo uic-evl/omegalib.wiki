@@ -1,6 +1,6 @@
-> `[[module omega]]`
+> ``[[module omega | Python-Reference#module-omega]]``
 
-**Last revision:** ver. 4.1-alpha2 - 18 Jun 2013
+> **Last revision:** ver. 4.2-alpha5 - 26 August 2013
 
 These functins are used to configure various aspects of the application, and to print debug information.
 
@@ -24,9 +24,8 @@ If the setting is not found, the function return the specified default value. Th
 
 Prints the tree of children of `node` up to the specified depth
 
-### `overridePanopticStereo(value)`
-
-When set to true, switches from panoptic stereo tracking to standard tracking. This option is used only when panoptic stereo is enabled for the current display system.
+### `[[DisplayConfig]] getDisplayConfig()`
+returns the display configuration object.
 
 ### `listTiles()`
 

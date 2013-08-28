@@ -1,4 +1,4 @@
-> `[[module omegaToolkit]]`
+> `[[module omegaToolkit | Python-Reference#module-omegatoolkit]]`
 > wraps [omegaTookit::ToolkitUtils](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1_toolkit_utils.html) 
 
 Offers some generic utility static functions.
