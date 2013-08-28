@@ -1,4 +1,4 @@
-> **Last revision:** ver. 4.2 - 23 August 2013
+> **Last revision:** ver. 4.2 - 28 August 2013
 
 This page will provide a quick overview of programming the Wand interface for Omegalib applications. The Wand, like the other interaction devices uses [Omicron's event structure](https://github.com/uic-evl/omicron/wiki/EventReference). The Wand is a combination of two [input services](https://github.com/uic-evl/omicron/wiki/ServiceReference) - a Mocap service and a Controller service. Typically these are the [VRPNService](https://github.com/uic-evl/omicron/wiki/VRPNService) for motion tracker data and the [XInputService](https://github.com/uic-evl/omicron/wiki/XInputService) for controller input.
 
@@ -8,11 +8,9 @@ and [Event Reference](https://github.com/uic-evl/omicron/wiki/EventReference)
 
 #### Selected General Event Fields
 - `sourceId`: Unique identifier for the Wand.
- - The first activated wand will be ID 0, second wand ID 1, etc.
- - The MocapID for the 'Batman' wand is 1, 'Robin' is 2, Head tracker is 0
- - Note: The Wand's sourceID will match it's assigned controller sourceID
- - i.e. The 'Batman' mocap ID is 1, but the Wand ID is 0.
- - If the controllers are not activated in order, the IDs may be off 
+ - As of v4.2-a5 Wand IDs now match the mocap ID instead of the controller ID.
+ - If the controllers are not activated order according to their Wand ID, the button and trackable mapping may be swapped.
+ - i.e. Controllers should be activated as: Batman (mocap ID 1), Robin (mocap ID 2), then Xbox360 (mocap ID 3)
 - `position`: Mocap position as a Vector3
 - `orientation`: Mocap orientation as a Quaternion
 
@@ -81,6 +79,12 @@ def onEvent():
 		if(e.isButtonDown( EventFlags.Button6 )): # Analog stick button (L3)
 			print("Wand ", sourceID, "L3 button pressed")
 			
+		# Check if some buttons are also released
+		if(e.isButtonUp( EventFlags.Button3 )): # Cross
+			print("Wand ", sourceID, "Left button released")
+		if(e.isButtonUp( EventFlags.Button2 )): # Circle
+			print("Wand ", sourceID, "Right button released")
+			
 		# If L1 is pressed print mocap data
 		if(e.isButtonDown( EventFlags.Button5 )): # L1 button
 			print("Wand ", sourceID, " position: ", e.getPosition() )
@@ -113,5 +117,4 @@ def onEvent():
 #--------------------------------------------------------------------------------------------------
 # Register our onEvent function with Omegalib
 setEventFunction(onEvent)
-
 ```
