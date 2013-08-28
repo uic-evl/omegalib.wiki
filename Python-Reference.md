@@ -54,7 +54,7 @@ omegaToolkit is a utility module for omegalib. It exposes some non-core function
 
 --------------------------------------------------------------------------------
 ### module `cyclops`
-Cyclops is a utility library that sits on top of omegalib and OpenSceneGraph, and it is designed to simplify developement of applications that need to draw complex and visually pleasant scenes, without having to deal with the low-level details of osg. SOme of cyclops features are:
+Cyclops is a utility library that sits on top of omegalib and OpenSceneGraph. It is designed to speed-up development of simple graphical applications, without having to deal with the low-level details of osg. In a sense, cyclops is the `GLUT` library of omegalib. Some of cyclops features are:
 - Support for loading scenes defined in a simple xml format
 - Easy creation of primitive shapes, like planes, spheres, cubes and so on
 - Out-of-the-box support for soft shadows
