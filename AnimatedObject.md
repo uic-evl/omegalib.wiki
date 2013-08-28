@@ -1,4 +1,4 @@
-> ``[[module cyclops | Python-Reference#module-cyclops``
+> `[[module cyclops | Python-Reference#module-cyclops]]`
 > extends `[[Entity]]`
 > wraps [cyclops::AnimatedObject](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_animated_object.html)
 

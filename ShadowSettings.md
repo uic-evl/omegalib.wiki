@@ -1,4 +1,4 @@
-> ``[[module cyclops | Python-Reference#module-cyclops``
+> `[[module cyclops | Python-Reference#module-cyclops]]`
 > wraps [cyclops::ShadowSettings](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_shadow_settings.html)
 
 Contains shadow setting for the scene

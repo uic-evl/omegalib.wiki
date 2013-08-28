@@ -1,4 +1,4 @@
-> ``[[module cyclops | Python-Reference#module-cyclops``
+> `[[module cyclops | Python-Reference#module-cyclops]]`
 > wraps [cyclops::ModelInfo](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_model_info.html)
 
 > **Last revision:** ver. 4.1-alpha2 - 1 Jul 2013
