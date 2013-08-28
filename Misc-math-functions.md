@@ -1,0 +1,1 @@
+> `[[module omega | Python-Reference#module-omega]]`
