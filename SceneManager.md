@@ -1,3 +1,5 @@
+> **Last revision:** ver. 4.2-alpha6 - 28 August 2013
+
 > `[[module cyclops | Python-Reference#module-cyclops]]`
 > wraps [cyclops::SceneManager](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_scene_manager.html)
 
@@ -12,6 +14,7 @@ Method(s)| Description
 **Scene management**| 
 `loadModel(modelInfo)`| Loads a model defined by the data in `modelInfo`
 `loadModelAsync(modelInfo, command)`| Queues a model for loading. Call the command in the `command` string when loading is done (successful or not)
+`addModel([[ModelGeometry]] model)` | Adds a model based on the specified [[ModelGeometry]] object.
 `loadScene(path)`| Loads a cyclops xml scene file
 `unload()`| Cleans the scene and releases all associated resources
 `addLoader(loader)`| Registers a new model loader. loader must be an object of `ModelLoader` type
@@ -49,4 +52,3 @@ Method(s)| Description
 	customFloat = scene.getGlobalUniforms().addUniform("unif_CustomFloat", UniformType.Float)
 	customFloat.setFloat(0.5)
 ```
-
