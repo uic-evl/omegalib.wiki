@@ -22,7 +22,7 @@ Method(s)| Description
 `displayWand(wandId, trackableId)`| Displays a wand (identified by `wandId`) and attaches it to a trackable object `trackableId`
 `setWandEffect(wandId, effect)`| Sets the render effect for wand `wandId`
 `setWandSize(width, height)`| 
-**Shadow support**| 
+**Shadow support** (**experimental**)| 
 `getMainLight()`, `setMainLight(light)`| Sets the main scene light. When shadow mapping is enabled, it will be used to cast shadows
 `getCurrentShadowSettings()`| Gets the current settings for shadow mapping
 `resetShadowSettings(settings)`| Resets the shadow settings. Can be used to turn shadow maps on and off, and to change their quality
