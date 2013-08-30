@@ -1,4 +1,4 @@
-**Last revision:** ver. 4.0.5 - 20 April 2012
+**Last revision:** ver. 4.0.5 - 30 August 2013
 
 This page explains how to set up the build environment for an empty omegalib application. When using **omegaSource** on this page, we refer to the root directory of your source copy of omegalib. **omegaBuild** will be the root directory of your build.
 
@@ -17,15 +17,7 @@ This page only covers solutions 1 and 2.
 ## Solution 1: Building an external application
 This solution assumes you have minimal knowledge of the CMake build system. This guide follows steps similar to the [Mixing Python and C++ Guide](ExtendingOmegalib). Check that page as well for some additional information.
 
-### Step 1: Create the directory structure
-
-- Create a new directory (say, `myapp-source`).
-- copy `omegaSource`/CMakeModules/FindOmegalib.cmake to myapp-source
-
-> `omegaSource` is the path to the omegalib source directory (i.e. the directory where you cloned the omegalib git repository)
-
-### Step 2: Create the source and cmake file
-
+### Step 1: Create the source and cmake file
 In a new directory, create a source file `myapp.cpp` with the same contents as shown in solution 1 step 2. Also create a `CMakeLists.txt` file in the same directory, with the following content:
 ```python
 	cmake_minimum_required(VERSION 2.8.1) 
@@ -38,11 +30,9 @@ In a new directory, create a source file `myapp.cpp` with the same contents as s
 	target_link_libraries(myapp ${OMEGA_LIB})
 ```
 
-
 The last line, `target_link_libraries(myapp ${OMEGA_LIB})`, links your application against the omegalib libraries. You can add `{OMEGA_TOOLKIT_LIB}`, `{OMEGA_OSG_LIB}`, `{OMEGA_CYCLOPS_LIB}`, `{OMEGA_VTK_LIB}`, depending on what you need.
 
-### Step 4: Configure your build
-
+### Step 2: Configure your build
 Now run cmake using `myapp` as your source directory. During configuration, CMake will ask you to set the `Omegalib_DIR` variable. Set this to the path of your omegalib build directory (i.e, on Windows the directory containing OmegaLib.sln). Configure, generate, exit. You should now have a build environment ready for your application.
 **Note:** In windows when you run your application, you should have the binary folder from the omegalib install containing the omegalib dlls in your `PATH`, otherwise the application will fail to launch due to missing dlls. 
 
