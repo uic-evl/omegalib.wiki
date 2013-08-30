@@ -11,7 +11,7 @@ Controls the applications camera (accessed through `getDefaultCamera()` or addit
 Method(s)| Description
 |---|---|
 `setEnabled(bool enabled)` `bool isEnabled()` | When set to disabled, the camera will not draw new frames.
-`setPitchYawRoll([[Vector]]3 value)`| Sets the camera orientation as yaw, pitch roll in radians. `value` is a `Vector3`. For example, to rotate 45 degrees around the global Y axis: ` camera.setPitchYawRoll([[Vector3]](0, radians(45), 0)) `
+`setPitchYawRoll([[Vector]]3 value)`| Sets the camera orientation as yaw, pitch roll in radians. `value` is a `Vector3`. For example, to rotate 45 degrees around the global Y axis: ` camera.setPitchYawRoll([[Vector]]3(0, radians(45), 0)) `
 `[[Vector]]3 getHeadOffset()`, `setHeadOffset([[Vector]]3 value)`| 
 `setEyeSeparation(float value)`, `float getEyeSeparation()`| Gets or sets the eye separation for stereo rendering
 `setHeadOrientation([[Quaternion]] value)`, `[[Quaternion]] getHeadOrientation()`| 
