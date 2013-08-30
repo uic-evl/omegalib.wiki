@@ -47,7 +47,7 @@ Now run cmake using `myapp` as your source directory. During configuration, CMak
 **Note:** In windows when you run your application, you should have the binary folder from the omegalib install containing the omegalib dlls in your `PATH`, otherwise the application will fail to launch due to missing dlls. 
 
 You can download a prepackaged external application example here:
-http://febret.github.io/omegalib/omegalib-external-app.tar.gz
+http://uic-evl.github.io/omegalib/omegalib-external-app.tar.gz
 
 ---------------------------------------------------------------------
 ## Solution 2: Adding an application to the omegalib build
