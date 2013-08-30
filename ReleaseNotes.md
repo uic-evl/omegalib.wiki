@@ -33,7 +33,7 @@ This version greatly improves the speed of user-centered stereo tracking in clus
 - fixes to event handling and rendering on non-planar configurations.
 - added `querySceneRay` flags (see https://github.com/uic-evl/omegalib/wiki/Scene-management#queryscenerayvector3-origin-vector3-dir-callback-flags)
 - added `Event.isFlagSet` to python API
-- added
+- added PixelData pixel access python API (`getPixel[R,G,B,A]` and `setPixel` functions)
 
 **Porthole**
 - **Porthole improved and moved to a separate module**
