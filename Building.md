@@ -15,7 +15,7 @@ This is the current supported status of omegalib:
 This section explains how to build omegalib on Windows. The basic procedure and requirements are similar for all supported operating systems, so you can use this as a general guideline.
 ### Requirements
 
-- An Git client.
+- An Git client (I suggest TortoiseGit: https://code.google.com/p/tortoisegit/)
 - Visual Studio 2010 (Visual C++ 2010 Express edition works too, [Download it here](http://www.microsoft.com/visualstudio/en-us/products/2010-editions/visual-cpp-express))
 - CMake [Download it here](http://www.cmake.org/cmake/resources/software.html)
 - (Optional) Vtk [Download here](http://www.vtk.org/VTK/resources/software.html). You need this only if you want to build **omegaVtk** and add vtk support.
