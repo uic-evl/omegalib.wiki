@@ -51,6 +51,8 @@ Another way to run an application is to right click on it inside visual studio (
 
 ---------------------------------------------------------------------------------------------------
 ## Building on Mac / Linux
+As for windows, you will need git and cmake installed. Use the package manager that comes with your OS/Distro to find and install them. 
+
 ### Fast install script
 To perform a quick download and build of omegalib on Linux or OSX, you can use this script:
 http://uic-evl.github.io/omegalib/getomega
