@@ -38,17 +38,6 @@ On the other hand, introducing the `Material` class is useful for the following 
 - For dynamically changing properties (i.e. a diffuse color or alpha value changing every frame). the Material API is much more efficient, since it does not require string parsing and can also skip some internal OpenSceneGraph logic.
 - Materials let users specify shader uniforms (see the cyclops `Uniforms` class, from which `Material` derives).
 
-The co-existence of `Material` and `setEffect` turned out to have a few advantages for applications. one can think of effects as *material templates* that define what shader to use, textures and a few other basic properties of a material. The effect can be applied to multiple entities that can then *personalize* the way the effect looks on them, using their own Material properties like colors and shader uniforms. Changes to an Entity material will show only on that specific entity, and not on other entities using the same effect.
-
-Effects are naturally used to define what shader program to use for object rendering. Omegalib provides a few default shaders ('colored', 'textured', 'bump'), but users can add their own:
-dbca9e5cba87dbd3dbe14d00af20f81b
-Using Effects and Materials together gives users a lot of creative flexibility, and altough a few things can be done with either of them, you can follow these quidelines to help you choose:
-- You need to specify which shader you want to use with an entity: *use setEffect*
-- You want to quickly test visual variations of an object at runtime: *use setEffect*
-- You want to do multipass rendering for an object: *use setEffect*
-- You have a shader with custom uniforms and want to set them at runtime: *use Material*
-- You want to change an object color or alpha value at each frame: *use Material*
-
 The rest of this document will explain how to use effect definitions. For more information about the Material API, check the [CyclopsPythonReference Cyclops Python Reference Page](CyclopsPythonReference]).
 	
 -------------------------------------------------------------------------------
