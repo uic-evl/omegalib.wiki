@@ -70,6 +70,17 @@ You probably want to add this line in your ~/.profile
 ```shell
 > ~/projects/omegalib/build/bin/orun -s chicago_flat.py
 ```
+if it returns error message like following:
+```shell
+dyld: Library not loaded: libosgd.80.dylib
+  Referenced from: /Users/name/projects/omegalib/build/bin/orun
+  Reason: image not found
+Trace/BPT trap: 5
+```
+try following commands:
+```shell
+> cd ~/projects/omegalib/build/bin
+> ./orun -s ../../chicago_flat.py
 
 # Using Yahoo! maps
 You can also use Yahoo! maps:
