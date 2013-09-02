@@ -2,7 +2,7 @@
 
 This page explains how to create a basic openGL omegalib application. It is based on the `ohello` example. You can find the example source code under omegaSource/src/apps/ohello.
 
-Before getting into the code, it's important to understand the structure of a generic omegalib application. Omegalib applications perform rendering on a thread (or threads) different than the one used to update your application logic. This is done to enable scalability on machines with multiple graphic pipes. rendering thread may in turn run several independent sequential operations, called **Render passes**. Render passes allow applications and libraries to `plug` their own rendering code into render threads. When using more advanced libraries like osg, vtk or cyclops, you won't have to write render passes directly. But if you want to program low-level openGL, implementing a render pass is the way to go.
+Before getting into the code, it's important to understand the structure of a generic omegalib application. Omegalib applications perform rendering on a thread (or threads) different than the one used to update your application logic. This is done to enable scalability on machines with multiple graphic pipes. rendering thread may in turn run several independent sequential operations, called **Render passes**. Render passes allow applications and libraries to insert their own rendering code into render threads. When using more advanced libraries like osg, vtk or cyclops, you won't have to write render passes directly. But if you want to program low-level openGL, implementing a render pass is the way to go.
 
 Here is how your application would work:
 - create a subclass of `omega::RenderPass`
