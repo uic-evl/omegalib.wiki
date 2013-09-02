@@ -81,6 +81,7 @@ try following commands:
 ```shell
 > cd ~/projects/omegalib/build/bin
 > ./orun -s ../../chicago_flat.py
+```
 
 # Using Yahoo! maps
 You can also use Yahoo! maps:
