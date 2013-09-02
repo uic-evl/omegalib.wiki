@@ -1,4 +1,3 @@
-# Running osgearth in omegalib on Mac
 This is a step by step guide on how to run osgearth inside omegalib on Mac.
 
 # Note
