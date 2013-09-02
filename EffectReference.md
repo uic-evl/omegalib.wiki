@@ -32,7 +32,8 @@ For instance, you can set the diffuse color of an object using both:
 In general, the `setEffect` function exists for historical reasons: before a simpler way to wrap the API to python was available, it was quicker to expose a simple function accepting a string definition of a visual effect instead of implementing a full material class. When the Material class was introduced, removal of `setEffect` was considered but ultimately this way of setting visual properties was kept for a few practical reasons:
 - using a single `setEffect` call instead of multiple longer material property sets keeps code shorter and more readable for simple effects. It is also very practical for runtime debugging of graphics (i.e. Its easier to type `box.setEffect('colored -e #ffffff80 -t')` than `box.getMaterial().setColor(Color('#ffffff80'), Color('black')); box.getMaterial().getTransparent(True)`)
 - `setEffect` can be used to easily specify *multipass effects* using the pipe operator `|`.
-- effect definitions are easier to serialize / deserialize
+- effect definitions are easier to serialize / deserialize.
+
 On the other hand, introducing the `Material` class is useful for the following reasons:
 - For dynamically changing properties (i.e. a diffuse color or alpha value changing every frame). the Material API is much more efficient, since it does not require string parsing and can also skip some internal OpenSceneGraph logic.
 - Materials let users specify shader uniforms (see the cyclops `Uniforms` class, from which `Material` derives).
