@@ -72,6 +72,7 @@ You probably want to add this line in your ~/.profile
 > ~/projects/omegalib/build/bin/orun -s chicago_flat.py
 ```
 
+# Using Yahoo! maps
 You can also use Yahoo! maps:
 ```shell
 > wget http://omegalib.googlecode.com/files/chicago_yahoo.earth
@@ -86,7 +87,7 @@ to
 orusModel.path = "chicago_yahoo.earth"
 ```
 
-## Run it!
+Run it!
 ```shell
 > ~/projects/omegalib/build/bin/orun -s chicago_flat.py
 ```
