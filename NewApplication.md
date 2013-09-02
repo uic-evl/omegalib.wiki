@@ -25,7 +25,7 @@ Create a new folder named as your application (we will be calling it `myapp` fro
 
 	using namespace omega;
 
-	class HelloApplication: public ServerModule
+	class HelloApplication: public EngineModule
 	{
 	public:
 		HelloApplication() {}
