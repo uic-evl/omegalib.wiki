@@ -99,7 +99,7 @@ Note that you need to attach the light to the camera **AND** to the head trackab
 ### "When I try to use orun to launch a script, it fails and complains about missing libraries"
 > **Added:** 2 September 2013
 
-On WIndows and OSX, make sure you are launchng orun from the bin directory, or that you have the path to the bin directory added to your PATH environment variable.
+On Windows and OSX, make sure you are launchng orun from the bin directory, or that you have the path to the bin directory added to your PATH environment variable.
 
 For instance, do this:
 ```
@@ -153,7 +153,7 @@ Cameras in omegalib (and in other VR toolkits) work a little differently compare
 ### "In a VR system, how do I convert my trackable object position / orientation into world coordinates?"
 > **Added:** ver. 3.2 - 20 December 2012
 
-Tracked objects like stereo glasses, wands etc. generate events with positions and orientations in **sensor space**. This space usually corresponds to the physical space used to describe the VR system structure. For instance in CAVE2 bot sensor space and VR system space cosider the origin as the center of the sphere (on the ground), with Z pointing forward.
+Tracked objects like stereo glasses, wands etc. generate events with positions and orientations in **sensor space**. This space usually corresponds to the physical space used to describe the VR system structure. For instance in CAVE2 both sensor space and VR system space cosider the origin as the center of the sphere (on the ground), with Z pointing forward.
 
 When navigating within the scene, you move the camera to a different position and orientation. Consequently, tracked object positions do not make sense anymore, until you convert them to this new, "virtual world" space defined by the camera transformations. Luckily, the `Camera` class comes with method that do exactly this.
 
