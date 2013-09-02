@@ -96,6 +96,22 @@ Note that you need to attach the light to the camera **AND** to the head trackab
 
 ## FAQ
 
+### "When I try to use orun to launch a script, it fails and complains about missing libraries"
+> **Added:** 2 September 2013
+On WIndows and OSX, make sure you are launchng orun from the bin directory, or that you have the path to the bin directory added to your PATH environment variable.
+
+For instance, do this:
+```
+> cd ~/omegalib/build/bin
+> orun -s ~/omegalib/core/examples/python/planes.py
+```
+Instead of this:
+```
+> cd ~/omegalib/core/examples/python
+> ~/omegalib/build/bin/orun -s planes.py
+```
+
+
 ### "my osgEarth demo does not run in a cluster system"
 > **Added:** ver. 4.1-alpha4 - 8 Jul 2013
 
