@@ -16,10 +16,12 @@ In this tutorial I will download all the files into ~/projects. If you are using
 > brew install ffmpeg gdal coin jasper wget qt geos
 ```
 ## Download and compile omegalib
+First we download omegalib
 ```shell
 > git clone https://github.com/uic-evl/omegalib.git omegalib --recursive
 ```
-your Terminal should display following information
+
+If you see following message:
 ```shell
 Cloning into 'omegalib'...
 remote: Counting objects: 7313, done.
@@ -33,15 +35,51 @@ Cloning into 'omicron'...
 remote: Counting objects: 1464, done.
 remote: Compressing objects: 100% (654/654), done.
 remote: Total 1464 (delta 809), reused 1439 (delta 784)
-Receiving objects: 100% (1464/1464), 15.92 MiB | 2.59 MiB/s, done.
+Receiving objects: 100% (1464/1464), 15.92 MiB | 3.02 MiB/s, done.
 Resolving deltas: 100% (809/809), done.
 Submodule path 'omicron': checked out '4d6ef6683bc9def42bf78cd926bfdace0f09a281'
 ```
+
+then run CMake
 ```
 > cd omegalib
 > mdkir build
 > cd build
 > cmake ../
+```
+
+If everything is working you should see message looks like this:
+```shell
+-- The C compiler identification is Clang 4.2.0
+-- The CXX compiler identification is Clang 4.2.0
+-- Check for working C compiler: /usr/bin/cc
+-- Check for working C compiler: /usr/bin/cc -- works
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++
+-- Check for working CXX compiler: /usr/bin/c++ -- works
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+CMAKE_SYSTEM_PROCESSOR: i386
+-- Downloading FreeImage source...
+-- [download 16% complete]
+-- [download 100% complete]
+-- Downloading OpenSceneGraph binary archive...
+-- [download 0% complete]
+-- [download 100% complete]
+-- Extracting OpenSceneGraph...
+-- Downloading FBX SDK binary archive...
+-- [download 0% complete]
+-- [download 100% complete]
+-- Found OpenGL: /System/Library/Frameworks/OpenGL.framework  
+SAGE_DIRECTORY not found: SAGE support DISABLED
+-- Configuring done
+-- Generating done
+-- Build files have been written to: ~/projects/omegalib/build
+```
+
+Now using makefile that CMake generated for us to build omegalib
+```shell
 > make -j 12
 ```
 
@@ -75,7 +113,7 @@ Do you see a window with a spinning cube? Congratulations! Does not work? Contac
 
 Set the environmental variables with the right paths:
 ```shell
-> export OSG_LIBRARY_PATH=~/projects/osgearth-osx/lib
+> export OSG_LIBRARY_PATH=~/projects/omegalib/osgearth-osx/lib
 ```
 
 You probably want to add this line in your ~/.profile
