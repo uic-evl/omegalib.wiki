@@ -51,7 +51,10 @@ Another way to run an application is to right click on it inside visual studio (
 
 ---------------------------------------------------------------------------------------------------
 ## Building on Mac / Linux
-As for windows, you will need git and cmake installed. Use the package manager that comes with your OS/Distro to find and install them. 
+As for windows, you will need git and cmake installed. Use the package manager that comes with your OS/Distro to find and install them. On linux, you will also need the following installed
+- `flex`
+- `bison`
+Together with other basic libraries and tool like the openGL developement libs and the g++ compiler
 
 ### Fast install script
 To perform a quick download and build of omegalib on Linux or OSX, you can use this script:
