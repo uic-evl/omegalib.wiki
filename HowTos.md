@@ -202,7 +202,7 @@ Just add the suggested option in the Visual Studio Project property page:
 
 using ` /Zm500` should fix the problem.
 
-### "When building omegalib from scratch with equalizer enabled the build fails with the compiler complaining about not finding `lexer.cpp`"
+### "When building omegalib from scratch with equalizer enabled the build fails with the compiler complaining about not finding `lexer.cpp` or `parser.hpp`" 
 This error is due to some incorrect dependencies in the equalizer project, and visual studio spawning multiple compiler processes on multiprocessor machines. Simply ignore the error and build the solution again. After one-two additional builds the problem should go away. This won't happen anymore, unless you rebuild omegalib from scratch.
 
 ### "When enabling DirectInput support, the build fails because `hidsdi.h` is not found"
