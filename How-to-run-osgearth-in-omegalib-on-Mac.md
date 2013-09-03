@@ -18,6 +18,26 @@ In this tutorial I will download all the files into ~/projects. If you are using
 ## Download and compile omegalib
 ```shell
 > git clone https://github.com/uic-evl/omegalib.git omegalib --recursive
+```
+your Terminal should display following information
+```shell
+Cloning into 'omegalib'...
+remote: Counting objects: 7313, done.
+remote: Compressing objects: 100% (2774/2774), done.
+remote: Total 7313 (delta 4740), reused 7064 (delta 4495)
+Receiving objects: 100% (7313/7313), 308.97 MiB | 2.96 MiB/s, done.
+Resolving deltas: 100% (4740/4740), done.
+Checking out files: 100% (821/821), done.
+Submodule 'omicron' (https://github.com/febret/omicron.git) registered for path 'omicron'
+Cloning into 'omicron'...
+remote: Counting objects: 1464, done.
+remote: Compressing objects: 100% (654/654), done.
+remote: Total 1464 (delta 809), reused 1439 (delta 784)
+Receiving objects: 100% (1464/1464), 15.92 MiB | 2.59 MiB/s, done.
+Resolving deltas: 100% (809/809), done.
+Submodule path 'omicron': checked out '4d6ef6683bc9def42bf78cd926bfdace0f09a281'
+```
+```
 > cd omegalib
 > mdkir build
 > cd build
