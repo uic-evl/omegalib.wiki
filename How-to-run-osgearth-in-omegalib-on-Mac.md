@@ -120,27 +120,15 @@ You probably want to add this line in your ~/.profile
 
 # Loading an example .earth file in omegalib! (Chicago flat map)
 ```shell
+> cd build/bin
 > wget http://omegalib.googlecode.com/files/chicago_flat.py
 > wget http://omegalib.googlecode.com/files/chicago_flat.earth
 ```
 
 ## Run it!
 ```shell
-> ~/projects/omegalib/build/bin/orun -s chicago_flat.py
+> ./orun -s chicago_flat.py
 ```
-if it returns error message like following:
-```shell
-dyld: Library not loaded: libosgd.80.dylib
-  Referenced from: /Users/name/projects/omegalib/build/bin/orun
-  Reason: image not found
-Trace/BPT trap: 5
-```
-try following commands:
-```shell
-> cd ~/projects/omegalib/build/bin
-> ./orun -s ../../chicago_flat.py
-```
-
 # Using Yahoo! maps
 You can also use Yahoo! maps:
 ```shell
@@ -149,14 +137,14 @@ You can also use Yahoo! maps:
 
 Edit chicago_flat.py and change 
 ```shell
-orusModel.path = "chicago_flat.earth"
+torusModel.path = "chicago_flat.earth"
 ```
 to
 ```shell
-orusModel.path = "chicago_yahoo.earth"
+torusModel.path = "chicago_yahoo.earth"
 ```
 
 Run it!
 ```shell
-> ~/projects/omegalib/build/bin/orun -s chicago_flat.py
+> ./orun -s chicago_flat.py
 ```
