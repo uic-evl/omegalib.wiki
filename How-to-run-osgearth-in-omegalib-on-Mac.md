@@ -158,4 +158,4 @@ vim geos.rb
    change system "./configure" line to: system "./configure", "CC=/usr/bin/clang", "CXX=/usr/bin/clang++", "--disable-debug", "--disable-dependency-tracking", "--prefix=#{prefix}"
 brew install geos
 ```
-####### Thanks Thomas!
+###### Thanks Thomas!
