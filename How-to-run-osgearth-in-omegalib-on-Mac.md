@@ -96,15 +96,15 @@ Do you see a window with a spinning cube? Congratulations! Does not work? Contac
 > cd ../../
 > wget http://omegalib.googlecode.com/files/osgearth-osx.tar.gz
 > tar xzvf osgearth-osx.tar.gz
-> cp -R osgearth-osx/lib/* build/bin/
 ```
 
 Set the environmental variables with the right paths:
 ```shell
-> export OSG_LIBRARY_PATH=~/projects/omegalib/osgearth-osx/lib
+> export OSG_LIBRARY_PATH=$OSG_LIBRARY_PATH:~/projects/omegalib/osgearth-osx/lib
+> export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:~/projects/omegalib/osgearth-osx/lib 
 ```
 
-You probably want to add this line in your ~/.profile
+You probably want to add these lines in your ~/.profile or ~/.bashrc
 
 # Loading an example .earth file in omegalib! (Chicago flat map)
 ```shell
