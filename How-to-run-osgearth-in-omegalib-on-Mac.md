@@ -1,4 +1,5 @@
 This is a step by step guide on how to run osgearth inside omegalib on Mac.
+For troubleshooting, look at the last section.
 
 # Note
 The following guide has been written for Mac OSX 10.7. It should work on Mac OSX 10.8 as well. Let me know if it does not!
