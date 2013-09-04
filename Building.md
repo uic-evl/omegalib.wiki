@@ -28,10 +28,10 @@ This section explains how to build omegalib on Windows. The basic procedure and 
 - In the **where to build the binaries** field, specify a directory you will want your project files and binaries to be generated.
 - Hit **Configure**: The option table will look simlar to the following figure:
 <p align="middle"><img src="http://omegalib.googlecode.com/svn/wiki/Building/cmake-ds.PNG" width="500"/></p><p align="middle">
-*^The Windows CMake GUI. Versions on other operating systems have a similar layout.^*
+*The Windows CMake GUI. Versions on other operating systems have a similar layout.*
 </p>
 - Enable and disable desired options. For a guide on options go to the bottom of this page. **Note:** omegalib should build just fine if you leave everything to their default values.
-- If you changed any options, hit **configure** again. You may have to repeat this proces multiple times if new options appear.
+- **Important!** hit **configure** again, **even if you didn't change anything**. You may have to repeat this process multiple times if you changed options and new options appear.
 - Once you are done configuring all build options, hit **Generate**. If the process ends without errors, you will have Visual Studio solution files under your build directory.
 
 **SUGGESTION:** Keep both directories under a single 'root' folder. For example you can have something like this
