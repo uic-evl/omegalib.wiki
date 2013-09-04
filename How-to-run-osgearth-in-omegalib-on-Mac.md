@@ -82,18 +82,6 @@ Now using makefile that CMake generated for us to build omegalib
 ```shell
 > make -j 12
 ```
-
-If you get this error:
-```shell
-Make Error: The source directory "~/projects/omegalib/omicron" does not appear to contain CMakeLists.txt.
-```
-then do the following:
-```shell
-> cd ../omicron
-> git clone https://github.com/uic-evl/omicron .
-> cd ../build
-> make -j 12
-```
 ## Test that omegalib has been compiled and works correctly
 Run X11 or XQuartz
 ### Run ohello
@@ -148,3 +136,26 @@ Run it!
 ```shell
 > ./orun -s chicago_flat.py
 ```
+
+# Troubleshooting
+## Make Error: The source directory "~/projects/omegalib/omicron" does not appear to contain CMakeLists.txt.
+If you get this error when compiling omegalib:
+```shell
+Make Error: The source directory "~/projects/omegalib/omicron" does not appear to contain CMakeLists.txt.
+```
+then:
+```shell
+> cd ../omicron
+> git clone https://github.com/uic-evl/omicron .
+> cd ../build
+> make -j 12
+```
+
+## Brew install fails to compile geos
+```shell
+cd /usr/local/Library/Formula
+vim geos.rb
+   change system "./configure" line to: system "./configure", "CC=/usr/bin/clang", "CXX=/usr/bin/clang++", "--disable-debug", "--disable-dependency-tracking", "--prefix=#{prefix}"
+brew install geos
+```
+### Thanks Thomas!
