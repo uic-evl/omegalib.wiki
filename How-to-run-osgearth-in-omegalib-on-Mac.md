@@ -13,7 +13,7 @@ In this tutorial I will download all the files into ~/projects. If you are using
 
 ## Prerequisites libraries installation
 ```shell
-> brew install ffmpeg gdal coin jasper wget qt geos
+> brew install ffmpeg gdal coin jasper wget qt geos git
 ```
 ## Download and compile omegalib
 First we download omegalib
