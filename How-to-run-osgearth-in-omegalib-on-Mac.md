@@ -2,7 +2,7 @@ This is a step by step guide on how to run osgearth inside omegalib on Mac.
 For troubleshooting, look at the last section.
 
 # Note
-The following guide has been written for Mac OSX 10.7. It should work on Mac OSX 10.8 as well. Let me know if it does not!
+The following guide has been written and tested for Mac OSX 10.7 and higher.
 
 # Prerequisites
 If you don't have them install the following:
@@ -40,7 +40,6 @@ Receiving objects: 100% (1464/1464), 15.92 MiB | 3.02 MiB/s, done.
 Resolving deltas: 100% (809/809), done.
 Submodule path 'omicron': checked out '4d6ef6683bc9def42bf78cd926bfdace0f09a281'
 ```
-
 then run CMake
 ```
 > cd omegalib
