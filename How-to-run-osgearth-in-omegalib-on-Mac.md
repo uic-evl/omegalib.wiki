@@ -159,3 +159,14 @@ vim geos.rb
 brew install geos
 ```
 ###### Thanks Thomas!
+
+## dyld: Library not loaded: libosgd.80.dylib error
+If you are getting the following error:
+```shell
+dyld: Library not loaded: libosgd.80.dylib
+  Referenced from: /Users/name/projects/omegalib/build/bin/orun
+  Reason: image not found
+Trace/BPT trap: 5
+```
+you are not running orun from build/bin. cd into build/bin and then run orun or add the build/bin path to the DYLD environmental variable.
+###### Thanks Shi!
