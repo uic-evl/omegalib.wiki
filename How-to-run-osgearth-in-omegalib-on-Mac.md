@@ -100,8 +100,9 @@ Do you see a window with a spinning cube? Congratulations! Does not work? Contac
 
 Set the environmental variables with the right paths:
 ```shell
-> export OSG_LIBRARY_PATH=$OSG_LIBRARY_PATH:~/projects/omegalib/osgearth-osx/lib
-> export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:~/projects/omegalib/osgearth-osx/lib 
+> export OSG_LIBRARY_PATH=$OSG_LIBRARY_PATH:~/projects/omegalib/osgearth-osx/lib:~/projects/omegalib/build/bin
+> export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH:~/projects/omegalib/osgearth-osx/lib
+> export PATH=$PATH:~/projects/omegalib/build/bin
 ```
 
 You probably want to add these lines in your ~/.profile or ~/.bashrc
@@ -115,7 +116,7 @@ You probably want to add these lines in your ~/.profile or ~/.bashrc
 
 ## Run it!
 ```shell
-> ./orun -s chicago_flat.py
+> orun -s chicago_flat.py
 ```
 # Using Yahoo! maps
 You can also use Yahoo! maps:
@@ -134,7 +135,7 @@ torusModel.path = "chicago_yahoo.earth"
 
 Run it!
 ```shell
-> ./orun -s chicago_flat.py
+> orun -s chicago_flat.py
 ```
 
 # Troubleshooting
@@ -168,5 +169,5 @@ dyld: Library not loaded: libosgd.80.dylib
   Reason: image not found
 Trace/BPT trap: 5
 ```
-you are not running orun from build/bin. cd into build/bin and then run orun or add the build/bin path to the DYLD environmental variable.
+Check that your PATH, DYLD_LIBRARY_PATH and OSG_LIBRARY_PATH are correctly set.
 ###### Thanks Shi!
