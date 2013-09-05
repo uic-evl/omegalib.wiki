@@ -10,7 +10,11 @@ If you don't have them install the following:
 * [XQuartz](http://xquartz.macosforge.org/landing/)
 
 # Step by step guide
-In this tutorial I will download all the files into ~/projects. If you are using a different directory, make sure you set up the paths correctly.
+I like to keep my code in a ~/projects directory. In this tutorial I will download all the files into ~/projects. If you are using a different directory, make sure you set up the paths correctly.
+
+```shell
+> cd ~/projects
+```
 
 ## Prerequisites libraries installation
 ```shell
