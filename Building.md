@@ -55,7 +55,7 @@ As for windows, you will need git and cmake installed. Use the package manager t
 - `flex`
 - `bison`
 - `libreadline-dev`
-
+- `zlibc`
 Together with other basic libraries and tool like the openGL developement libs and the g++ compiler
 
 ### Fast install script
@@ -132,6 +132,4 @@ This section is a quick guide to some build options ofered in cmake.
 - `OMEGA_USE_DISPLAY_EQUALIZER`: Enables Equalizer display system support. You should leave this turned on.
 - `OMEGA_USE_DISPLAY_GLUT`: Enables GLUT display system support. GLUT support is not really tested and may be broken. By default, omegalib uses the Equalizer display system even if you leave this option on, so you should not need to change it.
 - `OMEGA_USE_EXTERNAL_OSG`: **Advanced** specifies an external osg build instead of the internal one. Used for debugging.
-- `OMEGA_USE_OPENCL`: Enables OpenCL support. You will need OpenCL-compatible hardware to select this option. omegalib will try to use an internal copy of the OpenCL SDK when enabled.
-- `OMEGA_USE_SAGE`: Enables SAGE support. This option is enabled by default if a SAGE installation is found on the target machine.
 - `OMEGA_APP_DIR`: Optional path to the omegalib applications root directory. Omegalib applications can be downloaded from this repository: https://code.google.com/p/omegalib-apps/
