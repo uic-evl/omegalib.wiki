@@ -1,3 +1,5 @@
+> **Last revision:** ver. 4.2 - 7 September 2013
+
 > `[[module cyclops | Python-Reference#module-cyclops]]`
 > extends `[[Entity]]`
 > wraps [cyclops::AnimatedObject](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_animated_object.html)
@@ -16,5 +18,6 @@ static `create(modelName)` | Creates an object using a loaded model with the spe
 `stopAllAnimations()`| 
 `getCurAnimation()`| 
 `getAnimationLength(animId)`| 
-`getAnimationStart(animId)`| 
-`setAnimationStart(animId)`| 
+`getAnimationStart(animId)` `setAnimationStart(int animId)`| 
+`getCurrentModelIndex(int modelIndex)`, `setCurrentModelIndex(int modelIndex)`| Sets or gets the index of the currently visualized model (valid only for multi-model animated entities).
+`getNumModels()`| Gets the number of models stored in this entity. Use with `setCurrentModelIndex`.
