@@ -8,7 +8,7 @@ Omegalib versions are identified by a major, minor and release number:
 # omegalib 4
 omegalib version 4 will introduce and refine multi-view support and view streaming. No API breaks are planned for this version.
 
-## omegalib v4.3 (future version)
+## omegalib v4.3 (current developer version)
 ### Notes
 This version will introduce physics support in cyclops and will ship with updated versions of several internal libraries (OpenSceneGraph, osgWorks, FBX)
 
@@ -17,7 +17,7 @@ This version will introduce physics support in cyclops and will ship with update
 - OpenScenegraph is now built automatically instead of being downloaded as a binary dependency
 - Fixed several project dependencies in the build scripts. omegalib should now compile without hiccups during parallel builds (`make -j 32` is your friend)
 
-## omegalib v4.2 (current developer version)
+## omegalib v4.2 
 ### Notes
 This version greatly improves the speed of user-centered stereo tracking in cluster installations. The Equalizer/omegalib interface and rendering code has also been simplified. Porthole is now included as a separate module. The flipbookPlayer module has also been moved from the apps repository to the omegalib core repository. To support multi-view interaction, omegalib 4.2 also introduces ray-based wand event filtering: multiple applications can be controlled using the same wand device. Only the application currently pointed at receives input. Multi-view interaction is implemented in a new module (**mvi**).
 
@@ -34,12 +34,16 @@ This version greatly improves the speed of user-centered stereo tracking in clus
 - added `querySceneRay` flags (see https://github.com/uic-evl/omegalib/wiki/Scene-management#queryscenerayvector3-origin-vector3-dir-callback-flags)
 - added `Event.isFlagSet` to python API
 - added PixelData pixel access python API (`getPixel[R,G,B,A]` and `setPixel` functions)
+- Degree unit functions for node orientation (Issue #57)
 
 **Porthole**
 - **Porthole improved and moved to a separate module**
 - Added touch / drag event forwarding
 - Added callbacks for client connection and camera creation
 - Added `portholeBasic.py` python demo
+
+**cyclops**
+- AnimatedObject.setCurrentModelIndex in python (Issue #50)
 
 **Misc**
 - Started working on a multiview interaction (mvi) module.
