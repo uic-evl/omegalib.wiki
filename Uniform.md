@@ -5,6 +5,7 @@ Represents a shader uniform value.
 ### Methods
 Method(s)| Description
 |---|---|
+`**static** Uniform create(string name, UniformType type, int elements)`| Creates a new uniform
 `getType()`| Returns the uniform type.
 `setInt(value)`, `getInt()`| 
 `setFloat(value)`, `getFloat()`| 

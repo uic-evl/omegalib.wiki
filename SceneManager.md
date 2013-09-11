@@ -19,7 +19,8 @@ Method(s)| Description
 `unload()`| Cleans the scene and releases all associated resources
 `addLoader(loader)`| Registers a new model loader. loader must be an object of `ModelLoader` type
 **Wand**| 
-`displayWand(wandId, trackableId)`| Displays a wand (identified by `wandId`) and attaches it to a trackable object `trackableId`
+`displayWand(int wandId, int trackableId)`| Displays a wand (identified by `wandId`) and attaches it to a trackable object `trackableId`
+`hideWand(int wandId)`  | Hides the wand
 `setWandEffect(wandId, effect)`| Sets the render effect for wand `wandId`
 `setWandSize(width, height)`| 
 **Shadow support** (**experimental**)| 

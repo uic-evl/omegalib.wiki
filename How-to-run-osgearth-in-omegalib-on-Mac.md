@@ -47,7 +47,7 @@ Submodule path 'omicron': checked out '4d6ef6683bc9def42bf78cd926bfdace0f09a281'
 then run CMake
 ```
 > cd omegalib
-> mdkir build
+> mkdir build
 > cd build
 > cmake ../
 ```
