@@ -35,6 +35,7 @@ This version greatly improves the speed of user-centered stereo tracking in clus
 - added `Event.isFlagSet` to python API
 - added PixelData pixel access python API (`getPixel[R,G,B,A]` and `setPixel` functions)
 - Degree unit functions for node orientation (Issue #57)
+- (**4.2.1**) FIX: wrong up-vector orientation for nodes that are set to face a camera
 
 **Porthole**
 - **Porthole improved and moved to a separate module**
