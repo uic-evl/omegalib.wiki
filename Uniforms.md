@@ -5,7 +5,8 @@ Represents a collection of shader uniforms.
 ### Methods
 Method(s)| Description
 |---|---|
-`addUniform(name, type)`| 
+`attachUniform([[Uniform]] uniform)` | Attaches an existing uniform to this object
+`[[Uniform]] addUniform(name, type)`| 
 `addUniformrray(name, type, numElements)`| 
-`getUniform(name)`| 
+`[[Uniform]] getUniform(name)`| 
 `removeAllUniforms()`| 
