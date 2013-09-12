@@ -2,7 +2,7 @@ This page offers extended information on how to develop applications for omegali
 
 ## Basic Topics
 - [[Downloads]]
-- [[Building omegalib | Building]].
+- [[Building omegalib | Building]]
 - [[Using the Command Line | CommandLine]]
 - [[Troubleshooting Builds and FAQ | HowTos]]
 - [Support Forum](https://groups.google.com/forum/#!forum/omegalib)
