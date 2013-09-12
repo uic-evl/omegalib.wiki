@@ -1,9 +1,9 @@
 ## Omegalib Binaries
 
-Currently, precompiled versions of omegalib are available for windows only. You can compile your own version of omegalib on linux or osx following the instructions in [Building]
+Currently, precompiled versions of omegalib are available for windows only. You can compile your own version of omegalib on linux or osx following the instructions in [[Building | Building]]
 	
 ### Releases
-For each release you can read release notes in the [ReleaseNotes] page.
+For each release you can read release notes in the [[ReleaseNotes | ReleaseNote]] page.
 The current developer version is the most up to date, but the binaries **may not** contain all the features listed in the release notes page (some of them may still be on the source repository only).
 
 The current release is **version 4.2.1**
