@@ -28,10 +28,10 @@ Method(s)| Description
 `setUpdateCommand(string cmdstring)` `string getUpdateCommand()`| Gets or specified an update command to be executed for each update cycle on the widget. Example: <code> widget.setUpdateCommand("print('widget updated')") </code>
 `bool isStereo()` `setStereo(bool value)`| Gets or sets stereo mode for the Widget. Some widgets (like `Image`) perform rendering differently when stereo mode is enabled. For instance, `Image` supports rendering of side-by-side stereo images.
 **Navigation**|
-`[[Widget]] getHorizontalNextWidget()`, `setHorizontalNextWidget([[Widget w]])` | Gets or sets the widget that will be selected when the user presses the right arrow on this widget.
-`[[Widget]] getHorizontalPrevWidget()`, `setHorizontalPrevWidget([[Widget w]])` | Gets or sets the widget that will be selected when the user presses the left arrow on this widget.
-`[[Widget]] getVerticalNextWidget()`, `setVerticalNextWidget([[Widget w]])` | Gets or sets the widget that will be selected when the user presses the up arrow on this widget.
-`[[Widget]] getVerticalPrevWidget()`, `setVerticalPrevWidget([[Widget w]])` | Gets or sets the widget that will be selected when the user presses the up arrow on this widget.
+`[[Widget]] getHorizontalNextWidget()`, `setHorizontalNextWidget([[Widget]] w)` | Gets or sets the widget that will be selected when the user presses the right arrow on this widget.
+`[[Widget]] getHorizontalPrevWidget()`, `setHorizontalPrevWidget([[Widget]] w)` | Gets or sets the widget that will be selected when the user presses the left arrow on this widget.
+`[[Widget]] getVerticalNextWidget()`, `setVerticalNextWidget([[Widget]] w)` | Gets or sets the widget that will be selected when the user presses the up arrow on this widget.
+`[[Widget]] getVerticalPrevWidget()`, `setVerticalPrevWidget([[Widget]] w)` | Gets or sets the widget that will be selected when the user presses the up arrow on this widget.
 
 ### Widget layers
 The method `getLayer()` returns a value from the `WidgetLayer` enumeration. The `WidgetLayer` enumeration contains the following values: `Front`, `Middle`, `Back`
