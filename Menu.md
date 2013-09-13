@@ -20,6 +20,8 @@ Method(s)| Description
 `getContainer()`| Gets the 'Container' widget containing the items of this menu
 
 ### Examples
+#### Multi-column menu
+```python
 # Add a bunch of buttons to the columns
 # Column 1
 b1c1 = Button.create(c1)
