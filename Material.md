@@ -39,7 +39,7 @@ cyclops offers the following default shading programs that you can use with your
 |---|---|
 `colored` | Draw untextured objects with diffuse and emissive constant colors
 `colored byvertex` | Draw untextured objects with diffuse per-vertex color. The color must be specified in the source vertex data as a vertex attribute.
-`colored envmap` | Like `colored`, but modulates the final color by the sky box environment map (if `colored byvertex-emissive` | Draw untextured objects with emissive per-vertex color. The color must be specified in the source vertex data as a vertex attribute.
+`colored byvertex-emissive` | Draw untextured objects with emissive per-vertex color. The color must be specified in the source vertex data as a vertex attribute.
 `colored envmap` | Like `colored`, but modulates the final color by the sky box environment map (if present)
 `bump` | Draw textured object with a normal map. Objects must have a tangent-space basis added as a vertex attributes to work with this shader.
 `textured` | Draw textured object, with a texture applied as a diffuse component. The texture will be influenced by lighting.
