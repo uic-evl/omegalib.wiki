@@ -20,7 +20,45 @@ Method(s)| Description
 `getContainer()`| Gets the 'Container' widget containing the items of this menu
 
 ### Examples
+# Add a bunch of buttons to the columns
+# Column 1
+b1c1 = Button.create(c1)
+b2c1 = Button.create(c1)
 
-#### Place on wand
+ 
+# Column 2
+b1c2 = Button.create(c2)
+b2c2 = Button.create(c2)
+b3c2 = Button.create(c2)
+ 
+# Column 3
+b1c3 = Button.create(c3)
+b2c3 = Button.create(c3)
+b3c3 = Button.create(c3)
 
-**TODO**
+# setup navigation
+# vertical navigation for buttons will be set up automatically by the container.
+# we set horizontal navigation manually
+
+# Buttons on the first row
+b1c1.setHorizontalNextWidget(b1c2)
+b1c2.setHorizontalPrevWidget(b1c1)
+
+b1c2.setHorizontalNextWidget(b1c3)
+b1c3.setHorizontalPrevWidget(b1c2)
+
+# Buttons on the second row
+b2c1.setHorizontalNextWidget(b2c2)
+b2c2.setHorizontalPrevWidget(b2c1)
+
+b2c2.setHorizontalNextWidget(b2c3)
+b2c3.setHorizontalPrevWidget(b2c2)
+
+# Buttons on the third row
+# since the first column does not have a third row, prev navigation
+# from column 2 goes to the last button of column 1
+b3c2.setHorizontalPrevWidget(b2c1)
+
+b3c2.setHorizontalNextWidget(b3c3)
+b3c3.setHorizontalPrevWidget(b3c2)
+```
