@@ -278,3 +278,13 @@ calmButton.getButton().setRadio(True)
 toggleMusButton.getButton().setChecked(True)
 calmButton.getButton().setChecked(True)
 ```
+
+### Troubleshooting
+If you receive the error 'SC_PortAudioDriver: PortAudio failed at Pa_OpenDefaultStream with error: 'Device
+unavailable':
+ * Verify that you have a microphone plugged into the microphone input of your machine (seen on Windows 8)
+
+If your application launches and locks up at 'Connected: setting cache': 
+ * Try opening your system/desktop.cfg (or system/desktop-sound.cfg) and adding the line
+*assetCacheEnabled = false;* to the "sound:" section of the config
+
