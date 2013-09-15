@@ -11,7 +11,7 @@ This class is used within the context of an event handler function, registered t
 ### Methods
 Method(s)| Description
 |---|---|
-`isKeyDown(key)`, `isKeyUp(key)`| 
+`isKeyDown(int key)`, `isKeyUp(int key)`| Check if a key has been prssed / depressed in this event. Use this for keyboard-generated events. `key` should be a keyboard scan-code. Convert between characters and scan-codes using the python `ord` function: `isKeyDown(ord('A'))`
 `isButtonDown(button)`, `isButtonUp(button)`| 
 `bool isFlagSet(button)`| Check is a button or key is marked as pressed in this event.
 `getAxis(index)`| Gets the value for the specified axis (if available) Non available axes return 0 by default.
@@ -65,4 +65,17 @@ def onEvent():
           print("Wand analog X : " + str(e.getAxis(0)))
           
 setEventFunction(handleEvent)
+```
+
+#### Key Handling
+```python
+def onEvent():
+	e = getEvent()
+	if ( type == ServiceType.Keyboard ): 
+		# DO NOT pass the character directly to isKeyDown, use ord().
+		# The reason is that the isKeyDown function needs the key scan code,
+		# not the character (since keys like Shift, Alt, etc do not have an 
+		# ASCII character). ord() does the conversion for you.
+		if ( e.isKeyDown(ord('a'))): 
+			print("key 'a' pressed")
 ```
