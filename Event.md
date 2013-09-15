@@ -20,7 +20,7 @@ Method(s)| Description
 `getServiceType()`| 
 `getPosition()`,	`getOrientation()`| 
 `isProcessed()`| Returns `True` if this event has already been handled somewhere else
-`setProcessed()`| Marks this event as processed
+`setProcessed()`| Marks this event as processed. When an event is marked as processed, it will not be sent to engine modules with priority lower than the module that marked the event as processed. Python scripts always run with normal priority, so setting an event as processed will not forward it to modules with `Low` or `Lowest` priority. To see what modules are active in your application and what is their priority, type `printModules()` in the console.
 
 ### Event types
 
