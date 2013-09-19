@@ -1,7 +1,7 @@
 > ``[[module omega | Python-Reference#module-omega]]``
 > wraps [omega::SceneNode](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_1_1_scene_node.html) 
 
-> **Last revision:** ver. 4.2-alpha1 - 8 Aug 2013
+> **Last revision:** ver. 4.2.3 - 19 September 2013
 
 
 Base class for nodes in the scene graph
@@ -51,6 +51,7 @@ Method(s)| Description
 `string getTag()`, `setTag(string tag)`| Gets or sets the string tag for the node
 **Camera**|
 `[[Camera]] getFacingCamera()`, `setFacingCamera([[Camera]] camera)`| Gets or sets the camera this node should be always facing (billboard mode)
+`bool isFacingCameraFixedY()`, `setFacingCameraFixedY(bool value)` | When set to True, Y axis for nodes facing camera will be fixed to the world Y axis. When set to false, the Y axis will follow the camera Y axis (This is the default mode).
 **Motion Capture**|
 `followTrackable(int trackabeId)`| Starts following the motion-captured trackable `trackableId`
 `setFollowOffset([[Vector]]3 offset, [[Quaternion]] orientationOffset)`| Sets the tracking position and orientation offset applied to this object, with respect to the motion captured trackable
