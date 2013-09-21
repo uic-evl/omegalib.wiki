@@ -1,3 +1,5 @@
+> **Last revision:** ver. 4.2.4 - 20 September 2013
+
 > [`module cyclops`](Python-Reference#module-cyclops)
 > extends `[[SceneNode]]`
 > wraps [cyclops::Entity](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_entity.html) 
@@ -8,6 +10,7 @@ An entity is a drawable thing that derives from a scene node. Entities offer add
 Method(s)| Description
 |---|---|
 **Visual Properties**| 
+`bool isCullingActive()`, `setCullingActive(bool value)` | Enables or disables frustum culling for this entity. If culling is enabled (the default state), this entity will be culled when its bounding box does not intersect the camera frustum.
 `bool hasEffect()`| Returns true if an effect is set for the entity
 `[[Material]] getMaterial()`, `[[Material]] getMaterialByIndex(int index)`| Retrieves a material layer for this entity. `getMaterial()` returns material layer 0 by default
 `int getMaterialCount()`| Returns the number of material layers for this entity.
