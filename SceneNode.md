@@ -69,25 +69,6 @@ root = getScene()
 root.setPosition(Vector3(0, 2, 0))
 ```
 
-
-#### `[[Event]] getEvent()`
-Returns the event currenty being processed. Should be used only inside an event handler function.
-
-#### `getRayFromEvent([[Event]] evt)`
-Returns a 3D ray from events that support ray generation.
-`Pointer`, `Wand` and `Mocap` events all support the generation of 3D rays into the scene. A typical use of rays is object picking. (see `querySceneRay`)
-The function returns a tuple containing three values:
-- A boolean, se tto true when ray generation was sucessfull
-- A `Vector3` containing the ray origin
-- A `Vector3`containing the ray direction
-
-#### `getRayFromPoint(float x, float y)`
-Returns a ray from a 2D point on the screen plane. This method works for tiled displays as long as they provide a planar mapping of the display geometry (`PlanarDisplayConfig` and `CylindricalDisplayConfig` work. `CustomDisplayConfig` does not).
-The function returns a tuple containing three values:
-- A boolean, se tto true when ray generation was sucessfull
-- A `Vector3` containing the ray origin
-- A `Vector3`containing the ray direction
-
 #### `querySceneRay([[Vector]]3 origin, [[Vector]]3 dir, callback, [flags])`
 Performs a query on the scene using a ray defined by the `origin` and `dir` parameters. For each hit node, it invokes a callback function taking the node reference and distance to the origin as parameters.
 
