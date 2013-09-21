@@ -21,12 +21,12 @@ To stop an orun program, press esc, type `oexit()` or `:q` or press control-C (o
 
 | **Core**			| **Scene**		| **Other** 				|
 |---|---|---|
-|[[Callbacks]]			|[[Scene Management]]	|[[Sound Management]]
-|[[Application Control]]	|[[Camera Management]]	|[[Diagnostics and Configuration]]
-|[[Data Access]]		|[[SceneNode]]		|[[DrawInterface]]
-|[[Event]]			|[[Camera]]		|[[Font]]
-|[[Color]]			|[[Actor]]		|[[PixelData]]
-|[[MissionControlClient]]	|[[CameraController]]	|[[DisplayConfig]]
+|[[Callbacks]]			|[[SceneNode]]		|[[Sound Management]]
+|[[Application Control]]	|[[Camera]]		|[[Diagnostics and Configuration]]
+|[[Data Access]]		|[[Actor]]		|[[DrawInterface]]
+|[[Event]]			|[[CameraController]]	|[[Font]]
+|[[Color]]			|			|[[PixelData]]
+|[[MissionControlClient]]	|			|[[DisplayConfig]]
 |				|			|[[DisplayTileConfig]]
 | **Math** 			|			|
 |[[Vector]](2D,3D)		|[[Quaternion]]		|[[Matrix]]
