@@ -42,18 +42,16 @@ omegaToolkit is a utility module for omegalib. It exposes some non-core function
 - a 2D / 3D graphical user interface
 - a set of object manipulator techniques based on mouse / touch, 3d wands and kinect tracking
 
-| **General**			| **GUI**			| **Menu System** 	|
-|---|---|---|
-| [[omegaToolkit Functions]]	|[[Container3dSettings]]	|[[MenuManager]]	|
-| [[ToolkitUtils]]		|[[UiModule]]			|[[Menu]]		|
-| [[PortholeService]]		|[[WidgetFactory]]		|[[MenuItem]]		|
-|				|[[Widget]]			|			|
-|				|[[Container]]			|			|
-|				|[[Button]]			|			|
-|				|[[Label]]			|			|
-|				|[[Image]]			|			|
-|				|[[Slider]]			|			|
-
+||||
+---|---|---
+| **General**			| 				|
+[[omegaToolkit Functions]]	|[[ToolkitUtils]]		|[[PortholeService]]
+| **GUI**			| 				|
+[[Container3dSettings]]		|[[UiModule]]			|[[WidgetFactory]]
+[[Widget]]			|[[Container]]			|[[Button]]
+[[Label]]			|[[Image]]			|[[Slider]]
+| **Menu System**		| 				|
+[[MenuManager]]			|[[Menu]]			|[[MenuItem]]
 
 --------------------------------------------------------------------------------
 ### module `cyclops`
