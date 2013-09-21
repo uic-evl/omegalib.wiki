@@ -22,8 +22,26 @@ Method(s)| Description
 `isProcessed()`| Returns `True` if this event has already been handled somewhere else
 `setProcessed()`| Marks this event as processed. When an event is marked as processed, it will not be sent to engine modules with priority lower than the module that marked the event as processed. Python scripts always run with normal priority, so setting an event as processed will not forward it to modules with `Low` or `Lowest` priority. To see what modules are active in your application and what is their priority, type `printModules()` in the console.
 
-### Event types
+### Global Functions
+#### `[[Event]] getEvent()`
+Returns the event currenty being processed. Should be used only inside an event handler function.
 
+#### `getRayFromEvent([[Event]] evt)`
+Returns a 3D ray from events that support ray generation.
+`Pointer`, `Wand` and `Mocap` events all support the generation of 3D rays into the scene. A typical use of rays is object picking. (see `querySceneRay`)
+The function returns a tuple containing three values:
+- A boolean, se tto true when ray generation was sucessfull
+- A `Vector3` containing the ray origin
+- A `Vector3`containing the ray direction
+
+#### `getRayFromPoint(float x, float y)`
+Returns a ray from a 2D point on the screen plane. This method works for tiled displays as long as they provide a planar mapping of the display geometry (`PlanarDisplayConfig` and `CylindricalDisplayConfig` work. `CustomDisplayConfig` does not).
+The function returns a tuple containing three values:
+- A boolean, se tto true when ray generation was sucessfull
+- A `Vector3` containing the ray origin
+- A `Vector3`containing the ray direction
+
+### Event types
 The method `getType()` returns a value from the `EventType` enumeration. The `EventType` enumeration contains the following values: `Select`, `Toggle`, `ChangeValue`, `Update`, `Move`, `Down`, `Up`, `Trace`, `Connect`, `Untrace`, `Disconnect`, `Click`, `Zoom`, `Split`, `Rotate`, `Null`
 
 For more information about event types read the [Event reference page](https://github.com/uic-evl/omicron/wiki/EventReference) of the omicron SDK
