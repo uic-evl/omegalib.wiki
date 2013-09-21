@@ -19,7 +19,7 @@ To stop an orun program, press esc, type `oexit()` or `:q` or press control-C (o
 ### module `omega`
 ``[[module omega | Python-Reference#module-omega]]`` contains all the core functionality of omegalib like scene graph management and event handling. It also offers a few utility functions to manage verious aspects of an omegalib application. omega is always imported by default in omegalib applications, so you do not need to write any `import` statement to access its classes and functions.
 
-||
+|||
 ---|---|---
 **Core**			|.				|.
 [[Callbacks]]			|[[Application Control]]	|[[Data Access]]	
