@@ -62,13 +62,6 @@ The following is a list of useful global functions related to scene node managem
 #### `[[SceneNode]] getScene()`
 Returns the root node of the scene.
 
-Example:
-```python
-# Move the entire scene
-root = getScene()
-root.setPosition(Vector3(0, 2, 0))
-```
-
 #### `querySceneRay([[Vector]]3 origin, [[Vector]]3 dir, callback, [flags])`
 Performs a query on the scene using a ray defined by the `origin` and `dir` parameters. For each hit node, it invokes a callback function taking the node reference and distance to the origin as parameters.
 
@@ -79,68 +72,11 @@ Multiple flags can be used together, i.e. `querySceneRay(a, b, func, QueryFlags.
 
 **NOTE:** only nodes tagged as selectable (see `Node.setSelectable`) will be considered for the query.
 
-Example 1 - Simple query:
-```python
-node = SceneNode.create('node')
-getScene().addChild(node)
-node.setSelectable(true)
-
-# attach some stuff to the node...
-# [ ... ]
-
-def queryCallback(node distance):
-	print("Node " + node.getName() + " hit at " + distance)
-
-querySceneRay(Vector3f(0, 0, 0), Vector3f(0, 0, -1), queryCallback)
-```
-
-
-Example 2 - Picking and moving objects:
-```python
-# Create multiple objects, do setSelectable(True) on them
-# to make them selectable in ray queries
-# [...] Skipping code
-
-# Create an interactor, this will be used to move objects once they
-# are selected
-interactor = ToolkitUtils.setupInteractor('config/interactor')
-
-# This function is called when an object is picked.
-# Just set the object as the active movable object by passing it
-# to the interactor
-def onObjectSelected(node, distance):
-	interactor.setSceneNode(node)
-
-# Event function: on pointer events when the left button is pressed,
-# do picking. 
-def onEvent():
-	e = getEvent()
-	if(e.getServiceType() == ServiceType.Pointer):
-		# When the confirm button is pressed:
-		if(e.isButtonDown(EventFlags.Button1)):
-			r = getRayFromEvent(e)
-			if(r[0]): querySceneRay(r[1], r[2], onObjectSelected)
-
-setEventFunction(onEvent)
-```
-
 #### `hitNode([[SceneNode]] node, [[Vector]]3 origin, [[Vector]]3 direction)`
 Computes a ray / scene node interesction. Returns a tuple with two elements:
 - Elements 0 is a boolean set to true if the ray interescts the node
 - Element 1 is a Vector3 storing the intersection position
 
-```python
-cube = BoxShape(1,1,1)
-# This event handler changes a cube color when it's clicked.
-def onEvent():
-	e = getEvent()
-	if(e.isButtonDown(EventFlags.Button2)):
-		r = getRayFromEvent(e)
-		hitData = hitNode(cube, r[1], r[2])
-		if(hitData[0]):
-			cube.setEffect('colored -e red')
-setEventFunction(onEvent)
-```
 
 ### The `Space` Enumeration
 The `Space` enumeration is used by some of the node methods to indicate what is the reference of the applied transformation. `Space` specifies three values: 
@@ -173,7 +109,7 @@ The `Space` enumeration is used by some of the node methods to indicate what is 
 	root.yaw(1)
 ```
 
-### Hierarchy, relative position, rotation around another node
+#### Hierarchy, relative position, rotation around another node
 ```python
 from omega import *
 from euclid import *
@@ -193,4 +129,62 @@ a.setPosition(Vector3(1,0,0))
  
 # apply 90 degrees yaw to a: b will rotate around a's center (1,0,0)
 a.yaw(radians(90))
+```
+
+#### Simple node hit callback
+```python
+node = SceneNode.create('node')
+getScene().addChild(node)
+node.setSelectable(true)
+
+# attach some stuff to the node...
+# [ ... ]
+
+def queryCallback(node distance):
+	print("Node " + node.getName() + " hit at " + distance)
+
+querySceneRay(Vector3f(0, 0, 0), Vector3f(0, 0, -1), queryCallback)
+```
+
+#### Picking and moving objects
+```python
+# Create multiple objects, do setSelectable(True) on them
+# to make them selectable in ray queries
+# [...] Skipping code
+
+# Create an interactor, this will be used to move objects once they
+# are selected
+interactor = ToolkitUtils.setupInteractor('config/interactor')
+
+# This function is called when an object is picked.
+# Just set the object as the active movable object by passing it
+# to the interactor
+def onObjectSelected(node, distance):
+	interactor.setSceneNode(node)
+
+# Event function: on pointer events when the left button is pressed,
+# do picking. 
+def onEvent():
+	e = getEvent()
+	if(e.getServiceType() == ServiceType.Pointer):
+		# When the confirm button is pressed:
+		if(e.isButtonDown(EventFlags.Button1)):
+			r = getRayFromEvent(e)
+			if(r[0]): querySceneRay(r[1], r[2], onObjectSelected)
+
+setEventFunction(onEvent)
+```
+
+#### The `hitNode` function
+```python
+cube = BoxShape(1,1,1)
+# This event handler changes a cube color when it's clicked.
+def onEvent():
+	e = getEvent()
+	if(e.isButtonDown(EventFlags.Button2)):
+		r = getRayFromEvent(e)
+		hitData = hitNode(cube, r[1], r[2])
+		if(hitData[0]):
+			cube.setEffect('colored -e red')
+setEventFunction(onEvent)
 ```
