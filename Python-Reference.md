@@ -36,21 +36,6 @@ To stop an orun program, press esc, type `oexit()` or `:q` or press control-C (o
 |[[Point]](2D,3D)		|[[Plane]]		|[[Line, Ray, LineSegment]](2D/3D)
 |[[Circle]]			|[[Sphere]]		|[[Misc Math Functions]]
 
-
-| **Core**			| **Scene**		| **Other** 				|
-|---|---|---|
-|[[Callbacks]]			|[[SceneNode]]		|[[Sound Management]]
-|[[Application Control]]	|[[Camera]]		|[[Diagnostics and Configuration]]
-|[[Data Access]]		|[[Actor]]		|[[DrawInterface]]
-|[[Event]]			|[[CameraController]]	|[[Font]]
-|[[Color]]			|			|[[PixelData]]
-|[[MissionControlClient]]	|			|[[DisplayConfig]]
-|				|			|[[DisplayTileConfig]]
-| **Math** 			|			|
-|[[Vector]](2D,3D)		|[[Quaternion]]		|[[Matrix]]
-|[[Point]](2D,3D)		|[[Plane]]		|[[Line, Ray, LineSegment]](2D/3D)
-|[[Circle]]			|[[Sphere]]		|[[Misc Math Functions]]
-
 --------------------------------------------------------------------------------
 ### module `omegaToolkit`
 omegaToolkit is a utility module for omegalib. It exposes some non-core functionalities such as
