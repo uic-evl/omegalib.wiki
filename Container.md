@@ -1,3 +1,5 @@
+> **Last revision:** ver. 4.2.4 - 20 September 2013
+
 > `[[module omegaToolkit | Python-Reference#module-omegatoolkit]]`
 > extends `[[Widget]]`
 > wraps the [omegaTookit::ui::Container](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1ui_1_1_container.html)
@@ -17,6 +19,8 @@ static `Container create(Container parent, Layout layout)` | Creates a new conta
 `getChildByName()`| Returns a child by name. Returns `None` if name is invalid.
 **Layout**| 
 `ContainerLayout getLayout()`, `setLayout(ContainerLayout layout)`| Gets or sets the layout of this container. The `ContainerLayout` enumeration contains the following values: `LayoutFree`, `LayoutHorizontal`, `LayoutVertical`, `LayoutGrid`
+`VAlign getVerticalAlign()`, `setVerticalAlign(VAlign align)` | Gets or sets the vertical alignment of widgets in the container. Supported values are `VAlign.AlignTop`, `VAlign.AlignMiddle`, `VAlign.AlignBottom`
+`HAlign getHorizontalAlign()`, `setHorizontalAlign(HAlign align)` | Gets or sets the horizontal alignment of widgets in the container. Supported values are `HAlign.AlignLeft`, `HAlign.AlignCenter`, `HAlign.AlignRight`
 `int getMargin()`, `setMargin(int pixels)`| Gets or sets the margin between the container's content and its borders
 `int getPadding()`, `setPadding(int pixels)`| Gets or sets the padding space between elements within the container
 **Interaction**| 
