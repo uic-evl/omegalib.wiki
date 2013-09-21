@@ -3,6 +3,8 @@
 
 > **Last revision:** ver. 4.2-alpha5 - 26 Aug 2013
 
+Represents the currently active display configuration. The configuration can be accessed through the global function `[[DisplayConfig]] getDisplayConfig()`
+
 | Property | Description |
 |---|---|
 `forceMono` | Forces mono rendering for all tiles in the configuration. This setting overrides the global and tile-specific stereo mode.
