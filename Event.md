@@ -82,7 +82,7 @@ def onEvent():
      if(e.getServiceType() = ServiceType.Wand):
           print("Wand analog X : " + str(e.getAxis(0)))
           
-setEventFunction(handleEvent)
+setEventFunction(onEvent)
 ```
 
 #### Key Handling
@@ -96,4 +96,6 @@ def onEvent():
 		# ASCII character). ord() does the conversion for you.
 		if ( e.isKeyDown(ord('a'))): 
 			print("key 'a' pressed")
+
+setEventFunction(onEvent)
 ```
