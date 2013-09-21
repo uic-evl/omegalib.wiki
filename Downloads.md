@@ -6,7 +6,7 @@ Currently, precompiled versions of omegalib are available for windows only. You 
 For each release you can read release notes in the [[ReleaseNotes | ReleaseNotes]] page.
 The current developer version is the most up to date, but the binaries **may not** contain all the features listed in the release notes page (some of them may still be on the source repository only).
 
-The current release is **version 4.2.3**
+The current release is **version 4.2.4**
 - [Download Zip](https://github.com/febret/omegalib-windows/archive/master.zip) 
 - [Go to GitHub Repository](https://github.com/febret/omegalib-windows)
 
