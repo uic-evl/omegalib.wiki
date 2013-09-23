@@ -17,6 +17,8 @@ Method(s)| Description
 `setName(stirng name)`, `string getName()`| Gets or sets the widget name
 `setStyle(style)`| Sets one or more widget styles as `key: value` pairs
 `setStyleValue(style, value)`| Sets the value for a single style key
+`setFillEnabled(bool value)`|
+`setFillColor([[Color]] color)`|
 `refresh()`| Forces a widget refresh
 `hitTest([[Vector]]2 position)`| Checks if the specified pixel position lies within the widget area
 `setUIEventCommand(string command)`| Sets the command to be invoked when events happen in the widget area (like clicks or value changes)
