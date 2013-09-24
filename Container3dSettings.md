@@ -1,7 +1,7 @@
 > `[[module omegaToolkit | Python-Reference#module-omegatoolkit]]`
 > wraps [omegaTookit::ui::Container3dSettings](http://omegalib.googlecode.com/svn/refdocs/trunk/html/structomega_toolkit_1_1ui_1_1_container3d_settings.html)
 
-Stored settings used by ui container when rendering in 3d mode.
+Stores settings used by ui container when rendering in 3d mode.
 
 ### Properties
 Property| Description
