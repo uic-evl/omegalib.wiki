@@ -30,7 +30,7 @@ Method(s)| Description
 **Hierarchy**| 
 `int numChildren()`| Gets the number of children of this node
 `[[SceneNode]] getChildByName(string name)`| Finds a child by name
-`[[SceneNode]] getChildByIndex(int index)`| Gets a child by index
+`[[SceneNode]] getChildByIndex(int index)`| Gets a child by index. **Note** there is no guarantee the objects will be returned back in the same order they were added. If you need precise ordering, consider adding scene nodes to your own list.
 `addChild([[SceneNode]] node)`| Adds a child to this node
 `removeChildByRef([[SceneNode]] node)`| Removes a child by reference
 `removeChildByName(string name)`| Removes a child by its name

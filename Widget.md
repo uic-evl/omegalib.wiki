@@ -1,4 +1,4 @@
-> **Last revision:** ver. 4.2.2 - 13 September 2013
+> **Last revision:** ver. 4.2.5 - 24 September 2013
 
 > `[[module omegaToolkit | Python-Reference#module-omegatoolkit]]`
 > wraps [omegaTookit::ui::Widget](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1ui_1_1_widget.html)
@@ -17,6 +17,8 @@ Method(s)| Description
 `setName(stirng name)`, `string getName()`| Gets or sets the widget name
 `setStyle(style)`| Sets one or more widget styles as `key: value` pairs
 `setStyleValue(style, value)`| Sets the value for a single style key
+`setFillEnabled(bool value)`|
+`setFillColor([[Color]] color)`|
 `refresh()`| Forces a widget refresh
 `hitTest([[Vector]]2 position)`| Checks if the specified pixel position lies within the widget area
 `setUIEventCommand(string command)`| Sets the command to be invoked when events happen in the widget area (like clicks or value changes)
@@ -27,6 +29,7 @@ Method(s)| Description
 `setBlendMode(WidgetBlendMode value)` `WidgetBlendMode setBlendMode()`| Gets or sets the blend mode for the widget
 `setUpdateCommand(string cmdstring)` `string getUpdateCommand()`| Gets or specified an update command to be executed for each update cycle on the widget. Example: <code> widget.setUpdateCommand("print('widget updated')") </code>
 `bool isStereo()` `setStereo(bool value)`| Gets or sets stereo mode for the Widget. Some widgets (like `Image`) perform rendering differently when stereo mode is enabled. For instance, `Image` supports rendering of side-by-side stereo images.
+`requestLayoutRefresh()` | Forces a layout recalculation for this widget and parent containers
 **Navigation**|
 `[[Widget]] getHorizontalNextWidget()`, `setHorizontalNextWidget([[Widget]] w)` | Gets or sets the widget that will be selected when the user presses the right arrow on this widget.
 `[[Widget]] getHorizontalPrevWidget()`, `setHorizontalPrevWidget([[Widget]] w)` | Gets or sets the widget that will be selected when the user presses the left arrow on this widget.

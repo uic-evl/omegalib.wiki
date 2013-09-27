@@ -1,6 +1,8 @@
 > ``[[module omega | Python-Reference#module-omega]]``
 
 These global functions are used to handle the sound environment.
+ * Full documentation: [Omicron SoundAPI Reference](https://github.com/uic-evl/omicron/wiki/SoundAPIReference)
+
 
 ### `getSoundEnvironment()`
 

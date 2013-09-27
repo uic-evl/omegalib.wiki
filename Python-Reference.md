@@ -42,18 +42,16 @@ omegaToolkit is a utility module for omegalib. It exposes some non-core function
 - a 2D / 3D graphical user interface
 - a set of object manipulator techniques based on mouse / touch, 3d wands and kinect tracking
 
-| **General**			| **GUI**			| **Menu System** 	|
-|---|---|---|
-| [[omegaToolkit Functions]]	|[[Container3dSettings]]	|[[MenuManager]]	|
-| [[ToolkitUtils]]		|[[UiModule]]			|[[Menu]]		|
-| [[PortholeService]]		|[[WidgetFactory]]		|[[MenuItem]]		|
-|				|[[Widget]]			|			|
-|				|[[Container]]			|			|
-|				|[[Button]]			|			|
-|				|[[Label]]			|			|
-|				|[[Image]]			|			|
-|				|[[Slider]]			|			|
-
+||||
+---|---|---
+| **General**			| 				|
+[[omegaToolkit Functions]]	|[[ToolkitUtils]]		|[[PortholeService]]
+| **GUI**			| 				|
+[[Container3dSettings]]		|[[UiModule]]			|[[WidgetFactory]]
+[[Widget]]			|[[Container]]			|[[Button]]
+[[Label]]			|[[Image]]			|[[Slider]]
+| **Menu System**		| 				|
+[[MenuManager]]			|[[Menu]]			|[[MenuItem]]
 
 --------------------------------------------------------------------------------
 ### module `cyclops`
@@ -63,14 +61,17 @@ Cyclops is a utility library that sits on top of omegalib and OpenSceneGraph. It
 - Out-of-the-box support for soft shadows
 - An expandable shaders and effects library
 
-| **Entities** 		| **Materials and Shading** 	| **Core** 			|
-|---|---|---|
-|[[Entity]]		|[[ProgramAsset]]		|[[cyclops misc functions]] 	|
-|[[SphereShape]]	|[[Uniform]]			|[[SceneManager]]	 	|
-|[[PlaneShape]]		|[[Uniforms]]			|[[ModelLoader]]		|
-|[[BoxShape]]		|[[Material]]			|[[ModelInfo]]			|
-|[[CylinderShape]]	|				|[[Light]]			|
-|[[LineSet]]		|				|[[ShadowSettings]]		|
-|[[StaticObject]]	|				|[[SkyBox]]			|
-|[[AnimatedObject]]	|				|[[ModelGeometry]]				|
-|[[Text3D]]		|				|				|		
+||||
+---|---|---
+|  **Core**			| 				|
+[[cyclops misc functions]]	|[[SceneManager]]		|[[ModelLoader]]
+[[ModelInfo]]			|[[Light]]			|[[ShadowSettings]]
+[[SkyBox]]			|[[ModelGeometry]]		|
+| **Entities**			| 				|
+[[Entity]]			|[[SphereShape]]		|[[PlaneShape]]	
+[[BoxShape]]			|[[CylinderShape]]		|[[LineSet]]
+[[StaticObject]]		|[[AnimatedObject]]		|[[Text3D]]
+| **Materials and Shading**	| 				|
+[[ProgramAsset]]		|[[Uniform]]			|[[Uniforms]]
+[[Material]]			|				|
+
