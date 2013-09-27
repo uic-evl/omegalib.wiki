@@ -5,24 +5,38 @@ Omegalib versions are identified by a major, minor and release number:
 - Minor versions are released on iterative improvements of a major feature, or when a new minor feature is introduced (i.e. a set of new widgets for the ui toolkit, or a new stereo mode). 
 - Releases are incremental updates to a specific version. All the features of an omegalib version are typically released in a few steps, to preview features, testing, or fixing bugs and regressions.
 
-# omegalib 4
-omegalib version 4 will introduce and refine multi-view support and view streaming. No API breaks are planned for this version.
+-------------------------------------------------------------------------------
+# omegalib 5 (planned version)
+This version will introduce physics support in cyclops and will ship with updated versions of several internal libraries (OpenSceneGraph, osgWorks, FBX). 
+No API breaks are planned for this version, but due to changes in the dependency structure, a full, clean rebuild will be needed after updating to this version.
 
-## omegalib v4.3 (current developer version)
-### Notes
-This version will introduce physics support in cyclops and will ship with updated versions of several internal libraries (OpenSceneGraph, osgWorks, FBX)
-
+-------------------------------------------------------------------------------
+## omegalib v5.0
 ### Major Changes
 **general**
 - OpenScenegraph is now built automatically instead of being downloaded as a binary dependency
 - Fixed several project dependencies in the build scripts. omegalib should now compile without hiccups during parallel builds (`make -j 32` is your friend)
 
+-------------------------------------------------------------------------------
+# omegalib 4
+omegalib version 4 will introduce and refine multi-view support and view streaming. No API breaks are planned for this version.
+
+-------------------------------------------------------------------------------
+## omegalib v4.3 (current developer version)
+### Notes
+
+### Major Changes
+**omegaToolkit**
+- Improved Container python API
+
+-------------------------------------------------------------------------------
 ## omegalib v4.2 
 ### Notes
 This version greatly improves the speed of user-centered stereo tracking in cluster installations. The Equalizer/omegalib interface and rendering code has also been simplified. Porthole is now included as a separate module. The flipbookPlayer module has also been moved from the apps repository to the omegalib core repository. To support multi-view interaction, omegalib 4.2 also introduces ray-based wand event filtering: multiple applications can be controlled using the same wand device. Only the application currently pointed at receives input. Multi-view interaction is implemented in a new module (**mvi**).
 
-*breaking change:* the `overridePanopticStereo` function has been removed due to it's confusing name. The same function can now be controlled by doing `getDisplayConfig.panopticStereoEnabled = True / False`
+**breaking change:** the `overridePanopticStereo` function has been removed due to it's confusing name. The same function can now be controlled by doing `getDisplayConfig.panopticStereoEnabled = True / False`
 
+**v4.2.4 breaking change:** the CMake option `HARDCODE_DATA_PATHS` is disabled by default on new builds. Omegalib applications now use the`OMEGA_HOME` environment variable to find the main omegalib data directory. You should create this environment variable and set it to the `data` directory of your omegalib repository copy. Old installations will use the cached value of `HARDCODE_DATA_PATHS` and will keep working as expected. In version 4.3, all hardcoded build-specific data paths will be removed from Omegalib builds. This is a planned step to simplify installing omegalib from build, and consolidating the way from-source installs and precompiled installs look for data.
 
 ### Major Changes
 **omega**
@@ -36,6 +50,8 @@ This version greatly improves the speed of user-centered stereo tracking in clus
 - added PixelData pixel access python API (`getPixel[R,G,B,A]` and `setPixel` functions)
 - Degree unit functions for node orientation (Issue #57)
 - (**4.2.1**) FIX: wrong up-vector orientation for nodes that are set to face a camera
+- (**4.2.3**) FIX: added missing `setNearFarZ`, `getNearZ`, `getFarZ` methods to camera python API
+- (**4.2.3**) added `SceneNode` facing camera fixed Y axis for billboard nodes.
 
 **Porthole**
 - **Porthole improved and moved to a separate module**
@@ -43,12 +59,23 @@ This version greatly improves the speed of user-centered stereo tracking in clus
 - Added callbacks for client connection and camera creation
 - Added `portholeBasic.py` python demo
 
+**omegaToolkit**
+- (**4.2.4**) FIX: 3D Menu jitter on very large scenes (Issue #44)
+- (**4.2.4**) Container child alignment methods added to python API
+- (**4.2.5**) Widget library: widgets are draggable, and can be pinned. Added a new example showing widget functionality. Various fixes to ui library.
+
 **cyclops**
 - AnimatedObject.setCurrentModelIndex in python (Issue #50)
+- (**4.2.4**) Entity culling can be disabled
 
 **Misc**
 - Started working on a multiview interaction (mvi) module.
+- (**4.2.2**) Fixed Oculus Rift support
 
+**omegaToolkit**
+- **4.2.2**: Widget navigation control in python API
+
+-------------------------------------------------------------------------------
 ## omegalib v4.1
 ### Notes
 This version adds support for the Oculus Rift head mounted display through a custom omegalib module, introduces major improvements to mission control client-to-client communication support and further extends the python API. Omegalib 4.1 also introduces several add-in modules by Jason Leigh that add improved navigation, wand help and voice command support to python apps.
@@ -82,7 +109,7 @@ This version adds support for the Oculus Rift head mounted display through a cus
 **omegaVtk**
 - **FIX** actor bounding box and draw settings.
 
-
+-------------------------------------------------------------------------------
 ## omegalib v4.0.6
 ### Notes
 **Sound API changes** All sound paths in applications need to switch to use relative paths.
