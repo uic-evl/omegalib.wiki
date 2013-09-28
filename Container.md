@@ -1,4 +1,4 @@
-> **Last revision:** ver. 4.2.4 - 20 September 2013
+> **Last revision:** ver. 4.3-alpha1 - 27 September 2013
 
 > `[[module omegaToolkit | Python-Reference#module-omegatoolkit]]`
 > extends `[[Widget]]`
@@ -17,6 +17,7 @@ static `Container create(Container parent, Layout layout)` | Creates a new conta
 `removeChild(Widget child)`| Removes a child from this container
 `getChildByIndex(int)`| Returns a child by index. Returns `None` if index is invalid.
 `getChildByName()`| Returns a child by name. Returns `None` if name is invalid.
+`int getNumChildren()` | Returns the number of children of this container
 **Layout**| 
 `ContainerLayout getLayout()`, `setLayout(ContainerLayout layout)`| Gets or sets the layout of this container. The `ContainerLayout` enumeration contains the following values: `LayoutFree`, `LayoutHorizontal`, `LayoutVertical`, `LayoutGrid`
 `VAlign getVerticalAlign()`, `setVerticalAlign(VAlign align)` | Gets or sets the vertical alignment of widgets in the container. Supported values are `VAlign.AlignTop`, `VAlign.AlignMiddle`, `VAlign.AlignBottom`
