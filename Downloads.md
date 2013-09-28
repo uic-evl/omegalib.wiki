@@ -13,6 +13,11 @@ The current release is **version 4.2.4**
 ### Note on Windows 8
 omegalib will work fine on Windows 8 systems without enabling compatibility mode. If you get a `0xc000007b` startup error when you launch orun, you may have to install an old version of the .Net framework (2.x) on your machine.
 
+### The `OMEGA_HOME` environment variable
+After downloading and extracting omegalib, you will probably ant to create a new environment variable called `OMEGA_HOME`, and point it to the extraction directory. Omegalib uses this directory to find data, modules and other omegalib components. If you plan to launch applications directly from this directory, creating the environment variable is not needed, but won't hurt.
+
+On windows, you also want to add the extracted directory bin folder to your `PATH`, or external omegalib applications will not be able to find the omegalib dlls.
+
 ### Additional precompiled libraries
 
 #### osgEarth
