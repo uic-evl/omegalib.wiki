@@ -11,7 +11,7 @@ omegaApp [-c configFile] [-?] [-K] [-D path] [-L path] [-I <...>] [--mc <...>]
 - `-c configFile`: is the configuration file to use with this application (default: same as the application name with a .cfg extention, or default.cfg if the previous is not found). The `-c` option can also be used to manually start slave instances (see section below).
 - `-?`: prints the full command line reference (predefined AND custom options)
 - `-K`: kill all application instances, when running on a cluster system
-- `-D path`: changes the default omegalib data path see [the filesystem page](Filesystem) for more information
+- `-D path`: changes the default omegalib data path. The default data path is read from the `OMEGA_HOME` environment variable. see [the filesystem page](Filesystem) for more information
 - `-L path`: changes the path of the application log file (default: same as the application name with a .log extention)
 - `-I <tx>,<ty>,<tw>,<th>,<portPool>`: (version 3.7+) sets up multi-instance mode. See [the Multi-Instance Guide](MultiInstance) for more information.
 - `--m <default|client|@host[:port]|server|disable>`: (version 3.7+) sets the mission control mode. Read more in the section below.
