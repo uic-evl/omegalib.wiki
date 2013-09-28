@@ -132,4 +132,3 @@ This section is a quick guide to some build options ofered in cmake.
 - `OMEGA_USE_DISPLAY_EQUALIZER`: Enables Equalizer display system support. You should leave this turned on.
 - `OMEGA_USE_DISPLAY_GLUT`: Enables GLUT display system support. GLUT support is not really tested and may be broken. By default, omegalib uses the Equalizer display system even if you leave this option on, so you should not need to change it.
 - `OMEGA_USE_EXTERNAL_OSG`: **Advanced** specifies an external osg build instead of the internal one. Used for debugging.
-- `OMEGA_APP_DIR`: Optional path to the omegalib applications root directory. Omegalib applications can be downloaded from this repository: https://code.google.com/p/omegalib-apps/
