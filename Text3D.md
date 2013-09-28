@@ -16,6 +16,9 @@ static `create(string fontName, float size, string text)` | Creates a new Text3D
 `setText(string text)`| Sets the text displayed by this entity
 `setColor(Color color)`| Sets the text color
 
+### Text Positioning
+ Text3D always get placed using the bottom right corner of the first line of text. Other offsets have to be applied manually. Try using the Text3D getBoundCenter (or getBoundMinimum for the top left corner) to offset your object placement. If you need more control over text layout consider using the omegatoolkit widget library with 3D containers.
+
 ### Example
 ```python
 	t = Text3D.create('fonts/arial.ttf', 1, "Hello World!")
