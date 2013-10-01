@@ -24,6 +24,7 @@ omegalib version 4 will introduce and refine multi-view support and view streami
 -------------------------------------------------------------------------------
 ## omegalib v4.3 (current developer version)
 ### Notes
+Version 4.3 introduces shader-based widget rendering in omegaToolkit, and several other minor fixes and improvements.
 
 ### Major Changes
 **omegaToolkit**
