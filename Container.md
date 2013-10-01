@@ -9,7 +9,7 @@ Base class for GUI container elements
 ### Methods
 Method(s)| Description
 |---|---|
-static `Container create(Container parent, Layout layout)` | Creates a new container widget with the specified layout
+static `Container create(Layout layout, Container parent)` | Creates a new container widget with the specified layout
 `get3dSettings()`| Returns the container 3d settings for the container
 `setPixelOutputEnabled(bool)` `isPixelOutputEnabled()`| Sets pixel output for the container. When enabled, the container will render to a pixel buffer instead of the screen
 `getPixels()`| Returns the pixel data from the container when pixel output is enabled. Returned object is of `PixelData` type
