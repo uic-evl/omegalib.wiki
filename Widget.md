@@ -11,6 +11,7 @@ Method(s)| Description
 `setVisible(bool visible)`, `bool isVisible()`| Gets or sets the visibility for the widget
 `setPosition([[Vector]]2 position)`, `[[Vector]]2 getPosition()`| Gets or sets the widget position in pixels
 `[[Vector]]2 getSize()`, `'setSize([[Vector]]2 size)`| Gets or sets the size of the widget in pixels
+`float getScale()`, `setScale(float scale)` | Sets the widget scale. Scale controls the visual appearance of a widget without changing its actual size or forcing a layout refresh of the widget container. Scale is indicated as a proportion of the current widget size.
 `int getWidth()`, `'setWidth(int value)`| Gets or sets the widget width
 `int getHeight()`, `'setHeight(int value)`| Gets or sets the widget height
 |`setAutosize(bool value)`, `bool getAutosize()` | Enables / disables autosize mode.
