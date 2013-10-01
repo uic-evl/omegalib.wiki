@@ -18,9 +18,6 @@ No API breaks are planned for this version, but due to changes in the dependency
 - Fixed several project dependencies in the build scripts. omegalib should now compile without hiccups during parallel builds (`make -j 32` is your friend)
 
 -------------------------------------------------------------------------------
-# omegalib 4
-
--------------------------------------------------------------------------------
 ## omegalib v4.3 (current developer version)
 ### Notes
 Version 4.3 introduces shader-based widget rendering in omegaToolkit, and several other minor fixes and improvements.
