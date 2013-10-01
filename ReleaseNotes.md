@@ -19,7 +19,6 @@ No API breaks are planned for this version, but due to changes in the dependency
 
 -------------------------------------------------------------------------------
 # omegalib 4
-omegalib version 4 will introduce and refine multi-view support and view streaming. No API breaks are planned for this version.
 
 -------------------------------------------------------------------------------
 ## omegalib v4.3 (current developer version)
