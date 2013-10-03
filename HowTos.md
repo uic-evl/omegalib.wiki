@@ -173,6 +173,7 @@ When saving the new obj **make sure you disable colors** in the vertex attribute
 
 ### "When I load and obj file with textures, the object looks textured but the texture moved in weird ways"
 > **Added:** ver. 4.3 - 02 October 2013
+
 Make sure your .obj file contains normals. OpenSceneGraph does not like obj files without them.
 
 ### "My model disappears when I get close / far from it, or it just shows up on a few tiles of my tiled display"
