@@ -171,6 +171,10 @@ Given a `Vector3f trackerPosition`, you can convert it to the world reference fr
 This is likely due to your obj model using **per-vertex colors**. The OpenSceneGraph obj loader does not like per-vertex colors. The typical solution is to use per-face colors instead. An easy way to do this is to open your mesh in a tool like MeshLab and use Filters > Color Creation and Processing > Vertex Colors to Face Colors
 When saving the new obj **make sure you disable colors** in the vertex attributes section.
 
+### "When I load and obj file with textures, the object looks textured but the texture moved in weird ways"
+> **Added:** ver. 4.3 - 02 October 2013
+Make sure your .obj file contains normals. OpenSceneGraph does not like obj files without them.
+
 ### "My model disappears when I get close / far from it, or it just shows up on a few tiles of my tiled display"
 > **Updated:** ver. 3.7 - 3 May 2013
 
