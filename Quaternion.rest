@@ -1,4 +1,4 @@
-> `[[module euclid]]`
+> ``[[module euclid | Python-Reference#module-euclid]]``
 
 A quaternion represents a three-dimensional rotation or reflection
 transformation.  They are the preferred way to store and manipulate
