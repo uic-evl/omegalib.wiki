@@ -25,6 +25,7 @@ Version 4.3 introduces shader-based widget rendering in omegaToolkit, and severa
 ### Major Changes
 **omegaToolkit**
 - Improved Container python API
+- Widgets now render through shader (mostly done to simplify alpha modulation but could have other uses in the future)
 
 -------------------------------------------------------------------------------
 ## omegalib v4.2 
