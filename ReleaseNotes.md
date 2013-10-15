@@ -27,6 +27,7 @@ Version 4.3 introduces shader-based widget rendering in omegaToolkit, and severa
 - Improved Container python API
 - Widgets now render through shader (mostly done to simplify alpha modulation but could have other uses in the future)
 - Fixed Mouse ButtonUp event flags
+- (**4.3.1**) Container clipping support
 
 -------------------------------------------------------------------------------
 ## omegalib v4.2 
