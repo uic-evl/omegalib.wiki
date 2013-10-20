@@ -8,7 +8,11 @@ Omegalib versions are identified by a major, minor and release number:
 -------------------------------------------------------------------------------
 # omegalib 5 (planned version)
 This version will introduce physics support in cyclops and will ship with updated versions of several internal libraries (OpenSceneGraph, osgWorks, FBX). 
-No API breaks are planned for this version, but due to changes in the dependency structure, a full, clean rebuild will be needed after updating to this version.
+No API breaks are planned for this version, but due to changes in the dependency structure, a full, clean rebuild will be needed after updating to this version. This release notes will still list changes to external modules that are considered part of the core omegalib distribution: omegaOsg, omegaVtk and cyclops.
+
+### Major Changes
+**cyclops**
+- Added multi-txture support in Material C++ and Python API
 
 -------------------------------------------------------------------------------
 ## omegalib v5.0
