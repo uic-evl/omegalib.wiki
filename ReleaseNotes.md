@@ -10,10 +10,6 @@ Omegalib versions are identified by a major, minor and release number:
 This version will introduce physics support in cyclops and will ship with updated versions of several internal libraries (OpenSceneGraph, osgWorks, FBX). 
 No API breaks are planned for this version, but due to changes in the dependency structure, a full, clean rebuild will be needed after updating to this version. This release notes will still list changes to external modules that are considered part of the core omegalib distribution: omegaOsg, omegaVtk and cyclops.
 
-### Major Changes
-**cyclops**
-- Added multi-txture support in Material C++ and Python API
-
 -------------------------------------------------------------------------------
 ## omegalib v5.0
 ### Major Changes
@@ -21,6 +17,8 @@ No API breaks are planned for this version, but due to changes in the dependency
 - OpenScenegraph is now built automatically instead of being downloaded as a binary dependency
 - Fixed several project dependencies in the build scripts. omegalib should now compile without hiccups during parallel builds (`make -j 32` is your friend)
 
+**cyclops**
+- Added multi-texture support in Material C++ and Python API
 -------------------------------------------------------------------------------
 ## omegalib v4.3 (current developer version)
 ### Notes
@@ -29,6 +27,7 @@ Version 4.3 introduces shader-based widget rendering in omegaToolkit, and severa
 ### Major Changes
 **omega**
 - (**4.3.2**) Fixes to node transform update (caused update lags in nodes attached to cameras)
+- (**4.3.2**, backport from 5.0) Added multi-texture support in Material C++ and Python API
 
 **omegaToolkit**
 - Improved Container python API
