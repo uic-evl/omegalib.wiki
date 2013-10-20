@@ -19,6 +19,8 @@ No API breaks are planned for this version, but due to changes in the dependency
 
 **cyclops**
 - Added multi-texture support in Material C++ and Python API
+- **NEW** Physics support (`RigidBody` API)
+
 -------------------------------------------------------------------------------
 ## omegalib v4.3 (current developer version)
 ### Notes
