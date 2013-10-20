@@ -1,6 +1,6 @@
 > **Last revision:** ver. 4.2 - 26 August 2013
 
-> **<font color="red">NOTE</font>**
+> **<font color="red">NOTE:</font>** Methods marked as **v5** are available only to omegalib version 5.x and above.
 
 > `[[module cyclops | Python-Reference#module-cyclops]]`
 > extends `[[Uniforms]]`
