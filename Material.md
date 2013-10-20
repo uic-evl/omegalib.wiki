@@ -29,6 +29,7 @@ Method(s)| Description
 **Textures**| 
 `setDiffuseTexture(String texture)`, `String getDiffuseTexture()`| 
 `setNormalTexture(String texture)`, `String getNormalTexture()`| 
+**v5** `setTexture(String texture, int stage, String uniform)` | Attaches a texture to a custom texture stae, and sets a shader uniform to point to it.
 
 ### Material Programs
 The material class uses the shading program passed through the `setProgram` method. When no program is specified the fixed function pileine will be used. Using the fixed function is deprecated, and it not tested often in omegalib, so it is strongly suggested you always use a shading program with your materials.
