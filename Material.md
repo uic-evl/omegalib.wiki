@@ -1,5 +1,7 @@
 > **Last revision:** ver. 4.2 - 26 August 2013
 
+> **<font color="red">NOTE</font>**
+
 > `[[module cyclops | Python-Reference#module-cyclops]]`
 > extends `[[Uniforms]]`
 
