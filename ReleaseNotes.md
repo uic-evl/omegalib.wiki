@@ -27,7 +27,7 @@ Version 4.3 introduces shader-based widget rendering in omegaToolkit, and severa
 ### Major Changes
 **omega**
 - (**4.3.2**) Fixes to node transform update (caused update lags in nodes attached to cameras)
-- (**4.3.2**, backport from 5.0) Added multi-texture support in Material C++ and Python API
+- (**4.3.2, backport from 5.0**) Added multi-texture support in Material C++ and Python API
 
 **omegaToolkit**
 - Improved Container python API
