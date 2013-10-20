@@ -23,6 +23,9 @@ No API breaks are planned for this version, but due to changes in the dependency
 Version 4.3 introduces shader-based widget rendering in omegaToolkit, and several other minor fixes and improvements.
 
 ### Major Changes
+**omega**
+- (**4.3.2**) Fixes to node transform update (caused update lags in nodes attached to cameras)
+
 **omegaToolkit**
 - Improved Container python API
 - Widgets now render through shader (mostly done to simplify alpha modulation but could have other uses in the future)
