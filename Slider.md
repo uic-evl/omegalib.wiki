@@ -6,4 +6,5 @@
 Method(s)| Description
 |---|---|
 static `Slider create(Container parent)` | Creates a new Slider widget 
-'setTicks(int ticks)` | Sets the widget ticks
+`int getTicks()`, `setTicks(int ticks)` | Gets or sets the slider ticks
+`int getValue()`, `setValue(int value)` | Gets or sets the slider value
