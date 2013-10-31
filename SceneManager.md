@@ -1,9 +1,11 @@
-> **Last revision:** ver. 4.2-alpha6 - 28 August 2013
+> **Last revision:** ver. 5.0 - 31 October 2013
 
 > `[[module cyclops | Python-Reference#module-cyclops]]`
 > wraps [cyclops::SceneManager](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_scene_manager.html)
 
 Manages a cyclops scene and its associated resources. The scene manager can be accesed using the global `getSceneManager()` function.
+
+**NOTE** The physics engine methods are only supported in version 5.x and up.
 
 ### Methods
 Method(s)| Description
@@ -37,6 +39,9 @@ Method(s)| Description
 `getGlobalUniforms()`| Returns the global uniforms object. Can be used to set uniforms that will apply to all entities. See the `Uniforms` class.
 **Textures**| 
 `createTexture(name, pixels)`| Creates a texture with the specified name using the passed `PixelData` object. The texture can then be referenced in effect definitions.
+**Physics**
+`setPhysicsEnabled(bool enabled)`, `bool isPhysicsEnabled()` | Use to enable the physics engine or check its state. The physics engine is disabled by default.
+`setGravity([[Vector]]3 gravity)`, `[[Vector]]3 getGravity()` | Gets or sets the gravity force vector.
 
 ### Examples
 

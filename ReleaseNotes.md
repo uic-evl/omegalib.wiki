@@ -12,6 +12,12 @@ No API breaks are planned for this version, but due to changes in the dependency
 
 -------------------------------------------------------------------------------
 ## omegalib v5.0
+### Notes
+**breaking change** the cyclops shadow API has been deeply revised. Old apps using the shadow API will need to be modified (the old shadow system was quite buggy so I don't expect any application except for experiments making use of the old API)
+
+**function change** In cyclops newly added lights are enabled by default. 
+
+
 ### Major Changes
 **general**
 - OpenScenegraph is now built automatically instead of being downloaded as a binary dependency
