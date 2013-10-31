@@ -25,8 +25,10 @@ No API breaks are planned for this version, but due to changes in the dependency
 
 **cyclops**
 - Added multi-texture support in Material C++ and Python API
-- **NEW** Physics support (`RigidBody` API)
-- **NEW** SceneLayer API
+- Physics support (`RigidBody` API)
+- SceneLayer API
+- Single pass multiple shadow map support
+
 
 -------------------------------------------------------------------------------
 ## omegalib v4.3 (current developer version)
