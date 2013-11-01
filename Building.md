@@ -1,8 +1,8 @@
 # Building omegalib
 
-**Last revision:** ver. 4.1-alpha3 - 7 July 2013
+**Last revision:** ver. 5.0-alpha1 - 31 October 2013
 
-On most platforms, omegalib is distributed as a source-only project. Users are responsible for creating binaries for their operating system and architecture. The build process is kept as simple as possible and should require very little configuration effort by the user. Omegalib can build out-of-the-box and has no external dependencies, unless the user wants to activate advanced functionalities like vtk support and Python scripting.
+On most platforms, omegalib is distributed as a source-only project. Users are responsible for creating binaries for their operating system and architecture. The build process is kept as simple as possible and should require very little configuration effort by the user. Omegalib can build out-of-the-box and has no external dependencies, unless the user wants to activate advanced functionalities like vtk support and osgEarth.
 
 ## Operating system support
 This is the current supported status of omegalib:
@@ -113,6 +113,33 @@ setenv DYLD_LIBRARY_PATH <OMEGA_BUILD_DIR>/bin:<OMEGA_BUILD_DIR>/osgPlugins-3.0.
 ```
 
 ---------------------------------------------------------------------------------------------------
+## Installing modules
+Starting form version 5.0, omegalib features a fully modular design. This new design allows users to start with a very lightweight version of omegalib, and customize it with the modules they need. Modules are kept in separate repositories so each revision history is separate, and development by different users is easier. Modules can be installed at configuration time in CMake, either by clicking on the checkboxes for modules you want to install, or by listing the desired module names in the `MODULES` cmake variable.
+
+<p align="middle"><img src="http://omegalib.googlecode.com/svn/wiki/Building/omegalib-modules-cmake.png" width="900"/></p><p align="middle">
+*How to install omegalib modules using the CMake GUI*
+
+### How does omegalib install modules
+Omegalib does the following to perform module search and installation:
+- During the first cmake configuration, a **module list file** is downloaded from a specific github repository, called the **module hub**. The predefined module hub is http://github.com/omega-hub/hub, and it can be customized by setting the `OMEGA_HUB_URL` CMake variable. Changing the hub repository is useful if you want to maintan your own module list.
+- The module list file is simply a `CMakeLists.txt` file containing a list of available modules, the url of their github repository and a brief description.
+- CMake populates a list with checkable boxes for each module in the list
+- The user clicks on modules that should be installed, or lists their names in the `MODULES` CMake variable. The variable is particularly useful for command line configurations: for instance, typing `cmake [path-to-omega-source] -DMODULES="cyclops sprite omegaVtk"` will setup an omegalib build environment with the cyclops, sprite and omegaVtk modules (and all their dependencies)
+- CMake clones the github repositories of all the selected modules. The repositories get cloned in the `<omegaSource>/modules` directory. CMake then runs the `CMakeLists.txt` file for each module. This file is used to setup the builds of native C++ modules, specify install commands, and lists **module dependencies**. The module dependencies are used to install additional required modules.
+- The user does a cmake configure (possibly multiple times), until all the modules are downloaded and all the dependencies have been resolved. 
+- **the build environment is ready**
+
+Due to its new modular design, a few modules that were previously included in the omegalib core are now offered as separate modules. In particular these modules are **cyclops, omegaOsg, omegaVtk, rift, mvi, caveutil, cavevoc, sprite, pointCloud**.
+
+If you want to create a cmake build that contains all the modules previously offered with omegalib 4.x (and a few more), simply use this cmake command:
+```
+build> cmake <path-to-omega-source> -DMODULES="vr-bundle"
+```
+
+The `vr-bundle` module (you can see it here: https://github.com/omega-hub/vr-bundle/blob/master/CMakeLists.txt) is a simple, empty bundle module that just installs all the previously listed modules as its dependencies.
+
+
+---------------------------------------------------------------------------------------------------
 ## General troubleshooting
 
 ### Configuration errors
@@ -124,11 +151,10 @@ For a full reference on configuration files check the [ConfigReference] page.
 
 ---------------------------------------------------------------------------------------------------
 ## CMake options
-This section is a quick guide to some build options ofered in cmake.
-- `OMEGA_BUILD_OSG_LIB`: Enable to build the omegaOsg library and enable OpenSceneGraph support. You need an internet connection when generating a project with this option selected. Cmake will download a binary version of osg from the omegalib repository.
-- `OMEGA_BUILD_VTK_LIB`: Enable to build the omegaVtk library and enable vtk support. You will need a source+binary version of vtk installed. Refer to the vtk website to learn how to build vtk. Enabling this option and generating will in turn enable:
-- `VTK_ROOT`: use this to specify the path to the vtk build directory.
+This section is a quick guide to some build options offered in cmake.
 - `OMEGA_ENABLE_VLD`: WIndows only, enabled a memory leak detector for debug builds of the library. Will significantly slow down omegalib applications.
 - `OMEGA_USE_DISPLAY_EQUALIZER`: Enables Equalizer display system support. You should leave this turned on.
 - `OMEGA_USE_DISPLAY_GLUT`: Enables GLUT display system support. GLUT support is not really tested and may be broken. By default, omegalib uses the Equalizer display system even if you leave this option on, so you should not need to change it.
-- `OMEGA_USE_EXTERNAL_OSG`: **Advanced** specifies an external osg build instead of the internal one. Used for debugging.
+- `OMEGA-ENABLE-AUTO-UPDATE`: WIndows only, enables the omegalib auto-updater in orun
+- `OMEGA-HUB-URL`: The url of the github repository containing the module list
+- `MODULES`: A space-separated list of modules to install. Alternative to checking modules in the `MODULES_` section of the CMake configuration.
