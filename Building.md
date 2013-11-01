@@ -116,7 +116,7 @@ setenv DYLD_LIBRARY_PATH <OMEGA_BUILD_DIR>/bin:<OMEGA_BUILD_DIR>/osgPlugins-3.0.
 ## Installing modules
 Starting form version 5.0, omegalib features a fully modular design. This new design allows users to start with a very lightweight version of omegalib, and customize it with the modules they need. Modules are kept in separate repositories so each revision history is separate, and development by different users is easier. Modules can be installed at configuration time in CMake, either by clicking on the checkboxes for modules you want to install, or by listing the desired module names in the `MODULES` cmake variable.
 
-<p align="middle"><img src="http://omegalib.googlecode.com/svn/wiki/Building/omegalib-modules-cmake.png" width="900"/></p><p align="middle">
+<p align="middle"><img src="https://raw.github.com/wiki/uic-evl/omegalib/Building/omegalib-modules-cmake.png" width="900"/></p><p align="middle">
 *How to install omegalib modules using the CMake GUI*
 
 ### How does omegalib install modules
