@@ -6,11 +6,6 @@ Omegalib versions are identified by a major, minor and release number:
 - Releases are incremental updates to a specific version. All the features of an omegalib version are typically released in a few steps, to preview features, testing, or fixing bugs and regressions.
 
 -------------------------------------------------------------------------------
-# omegalib 5
-This version will introduce physics support in cyclops and will ship with updated versions of several internal libraries (OpenSceneGraph, osgWorks, FBX). 
-No API breaks are planned for this version, but due to changes in the dependency structure, a full, clean rebuild will be needed after updating to this version. This release notes will still list changes to external modules that are considered part of the core omegalib distribution: omegaOsg, omegaVtk and cyclops.
-
--------------------------------------------------------------------------------
 ## omegalib v5.1 (current developer version)
 ### Notes
 ### Major Changes
@@ -18,6 +13,9 @@ No API breaks are planned for this version, but due to changes in the dependency
 -------------------------------------------------------------------------------
 ## omegalib v5.0
 ### Notes
+This version will introduce physics support in cyclops and will ship with updated versions of several internal libraries (OpenSceneGraph, osgWorks, FBX). 
+No API breaks are planned for this version, but due to changes in the dependency structure, a full, clean rebuild will be needed after updating to this version. This release notes will still list changes to external modules that are considered part of the core omegalib distribution: omegaOsg, omegaVtk and cyclops.
+
 **breaking change** the cyclops shadow API has been deeply revised. Old apps using the shadow API will need to be modified (the old shadow system was quite buggy so I don't expect any application except for experiments making use of the old API)
 
 **function change** In cyclops newly added lights are enabled by default. 
