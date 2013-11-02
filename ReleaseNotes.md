@@ -9,6 +9,8 @@ Omegalib versions are identified by a major, minor and release number:
 ## omegalib v5.1 (current developer version)
 ### Notes
 ### Major Changes
+**cyclops**
+- Added a configurable post-processing framework based on osgEffectCompositor (https://github.com/xarray/osgRecipes)
 
 -------------------------------------------------------------------------------
 ## omegalib v5.0
