@@ -1,4 +1,4 @@
-> **Last revision:** ver. 5.0 - 31 October 2013
+> **Last revision:** ver. 5.1 - 5 November 2013
 
 > `[[module cyclops | Python-Reference#module-cyclops]]`
 
