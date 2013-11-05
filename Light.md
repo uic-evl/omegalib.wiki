@@ -1,3 +1,5 @@
+> **Last revision:** ver. 5.1 - 5 November 2013
+
 > `[[module cyclops | Python-Reference#module-cyclops]]`
 > extends `[[SceneNode]]`
 > wraps the [cyclops::Light](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_light.html)
@@ -12,14 +14,15 @@ Method(s)| Description
 `setColor(color)`| Sets the diffuse color for this light
 `setAmbient(color)`| Sets the ambient color for this light. Ambient color will be considered only for the main scene light (see `SceneManager.setMainLight`)
 `isEnabled()`, `setEnabled(value)`| Gets or sets the light enabled value
-`getSoftShadowJitter()`, `setSoftShadowJitter(value)`| Gets or sets soft shadow jitter value for this light. Used only for the main light when shadows are enabled
-`getSoftShadowWidth()`, `setSoftShadowWidth(value)`| Gets or sets soft shadow width value for this light. Used only for the main light when shadows are enabled
 `setAttenuation(consant, linear, quadratic)`, `getAttenuation()`| Sets or gets the light attenuation values. `getAttenuation()` returns the attenuation parameters as a `Vector3` object.
 `setLightType(type)`, `getLightType()`| Sets or gets the light type
 `setLightFunction(string)`, `getLightFunction()`| Sets or gets the light function
 `setLightDirection(value)`, `getLightDirection()`| Sets or gets the light direction for Spot or Directional light types
 `setSpotExponent(value)`, `getSpotExponent()`| Sets or gets the spot exponent for Spot lights
 `setSpotCutoff(value)`, `getSpotCutoff()`| Sets or gets the spot cutoff for Spot lights
+**Shadow Mapping** |
+`setShadow([[ShadowMap]] shadow)`, `[[ShadowMap]]` getShadowMap()` | Sets or gets the shadow map for this light
+`setShadowRefreshMode(ShadowRefreshMode srm)` | Sets the shadow refresh mode. Supported values are `ShadowRefreshMode.OnFrame`, `ShadowRefreshMode.OnLightChange`
 
 ### Light Types
 The `setLightType()` method accepts a value from the `LightType` enumeration. Supported values are:
