@@ -67,11 +67,12 @@ Cyclops is a utility library that sits on top of omegalib and OpenSceneGraph. It
 [[cyclops misc functions]]	|[[SceneManager]]		|[[ModelLoader]]
 [[ModelInfo]]			|[[Light]]			|[[ShadowSettings]]
 [[SkyBox]]			|[[ModelGeometry]]		|[[RigidBody]]
+|[[SceneLayer]]                 |[[LightingLayer]]              |[[CompositingLayer]] 
 | **Entities**			| 				|
 [[Entity]]			|[[SphereShape]]		|[[PlaneShape]]	
 [[BoxShape]]			|[[CylinderShape]]		|[[LineSet]]
 [[StaticObject]]		|[[AnimatedObject]]		|[[Text3D]]
 | **Materials and Shading**	| 				|
 [[ProgramAsset]]		|[[Uniform]]			|[[Uniforms]]
-[[Material]]			|				|
+[[Material]]			|[[ShadowMap]]			|
 

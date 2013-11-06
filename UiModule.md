@@ -7,6 +7,7 @@ Base class for graphical user interface support.
 Method(s)| Description
 |---|---|
 `instance()` **static**| Returns in instance of the `UiModule` class
-`createAndInitialize()` **static**| Creates and initializes an instance of the `UiModule` class
-`getWidgetFactory()` **static**| Returns an instance of the `WidgetFactory` class. `WidgetFactory` can be used to create widgets
-`getUi()` **static**| Returns the root ui container
+`createAndInitialize()` | Creates and initializes an instance of the `UiModule` class
+`getWidgetFactory()` | Returns an instance of the `WidgetFactory` class. `WidgetFactory` can be used to create widgets
+`getUi()` | Returns the root ui container
+`setCullingEnabled(bool enabled)`, `bool isCullingEnabled()` | Enabled or disables widget culling. When culling is enabled, 2D mode widgets are drawn only if they are within the viewport boundaries. Defaults to true.
