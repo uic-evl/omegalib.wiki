@@ -9,6 +9,14 @@ Omegalib versions are identified by a major, minor and release number:
 ## omegalib v5.1 (current developer version)
 ### Notes
 ### Major Changes
+- new module `webView`
+
+**omega**
+- fixes in Texture and PixelData resizing.
+
+**omegaToolkit**
+- Container culling
+
 
 -------------------------------------------------------------------------------
 ## omegalib v5.0
