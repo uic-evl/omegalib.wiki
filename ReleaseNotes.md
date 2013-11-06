@@ -10,6 +10,7 @@ Omegalib versions are identified by a major, minor and release number:
 ### Notes
 ### Major Changes
 - new module `webView`
+
 **cyclops**
 - Added a configurable post-processing framework based on osgEffectCompositor (https://github.com/xarray/osgRecipes)
 
