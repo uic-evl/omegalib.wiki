@@ -80,8 +80,7 @@ The basic instructions are the same as for the Windows guide. Under linux, you w
 - `mkdir omegalib`
 - `cd omegalib`
 - Download the omegalib source code:
-- `git clone https://github.com/febret/omegalib.git --recursive`
-- `git svn clone https://omegalib-apps.googlecode.com/svn/trunk apps --username<your-username>`
+- `git clone https://github.com/uic-evl/omegalib.git --recursive`
 - create a build directory
 - `mkdir build`
 - `cd build`
@@ -94,11 +93,6 @@ The basic instructions are the same as for the Windows guide. Under linux, you w
 - run `make`
 - if the build succeeds, get in the `build/bin` directory and you should find your libraries and compiled demo applications.
  
-### IMPORTANT: Solving missing `eq/eq.h` include
-On some linux distributions, the build may fail due to a missing `eq/eq.h` include. For some reason cmake won't compute project dependencies correctly and it will forget to build the Equalizer project before building omega. A quick solution to this problem is building equalizer manually: 
-
-run `make equalizer` and wait for equalizer to build, then run `make`.
-
 ### Running on Mac
 To run any omegalib app, you initially need to have X11 running. Go to /Applications/Utilities/ and run X11. If X11 is not running, you will get an error that the display cannot be initialized and see nothing!
 
