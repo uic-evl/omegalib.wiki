@@ -23,13 +23,14 @@ To stop an orun program, press esc, type `oexit()` or `:q` or press control-C (o
 ---|---|---
 **Core**			|					|
 [[Callbacks]]			|[[Application Control]]		|[[Data Access]]	
-|[[Event]]			|[[Color]]				|[[MissionControlClient]]	
+|[[Event]]			|[[Color]]				|[[MissionControlClient]]
+|[[PixelData]]			|[[Sound Management]]			|	
 **Scene**			|					|
 [[SceneNode]]			|[[Camera]]				|[[Actor]]
 [[CameraController]]		|					|
 **Other**			|					|
-[[Sound Management]]		|[[Diagnostics and Configuration]]	|[[DrawInterface]]
-[[Font]]			|[[PixelData]]				|[[DisplayConfig]]
+[[Stat]]			|[[Diagnostics and Configuration]]	|[[DrawInterface]]
+[[Font]]			|					|[[DisplayConfig]]
 [[DisplayTileConfig]]		|					|
 **Math**			|					|
 |[[Vector]](2D,3D)		|[[Quaternion]]		|[[Matrix]]
@@ -76,4 +77,3 @@ Cyclops is a utility library that sits on top of omegalib and OpenSceneGraph. It
 | **Materials and Shading**	| 				|
 [[ProgramAsset]]		|[[Uniform]]			|[[Uniforms]]
 [[Material]]			|[[ShadowMap]]			|
-
