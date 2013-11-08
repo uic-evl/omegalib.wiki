@@ -5,7 +5,7 @@ All omegalib applications (yes, even the ones you create) support a few predefin
 ## Predefined command line arguments
 The predefined command line syntax of an omegalib application is:
 ```python
-omegaApp [-c configFile] [-?] [-K] [-D path] [-L path] [-I <...>] [--mc <...>]
+omegaApp [-c configFile] [-?] [-K] [-D path] [-L path] [-I <...>] [--mc <...>] [-r]
 ```
 
 - `-c configFile`: is the configuration file to use with this application (default: same as the application name with a .cfg extention, or default.cfg if the previous is not found). The `-c` option can also be used to manually start slave instances (see section below).
@@ -16,6 +16,7 @@ omegaApp [-c configFile] [-?] [-K] [-D path] [-L path] [-I <...>] [--mc <...>]
 - `-I <tx>,<ty>,<tw>,<th>,<portPool>`: (version 3.7+) sets up multi-instance mode. See [the Multi-Instance Guide](MultiInstance) for more information.
 - `--m <default|client|@host[:port]|server|disable>`: (version 3.7+) sets the mission control mode. Read more in the section below.
 - `-d`: (version 4.1+) disables the Control+C handler (useful when debugging with gdb)
+- `-r`: generate a log file for each slave instance in a cluster configuration
 
 ### Manual Start of Slave Instances
 On cluster systems, omegalib tries to start slave instances using the `nodeLauncher` command template in the configuration file. Slave instances can also be started manually: they will wait for a connection from the master node and run once all slaves are connected. To launch an omegalib application in slave mode, use the configuration command line option in this format:
