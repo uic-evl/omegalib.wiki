@@ -14,7 +14,7 @@ omegaApp [-c configFile] [-?] [-K] [-D path] [-L path] [-I <...>] [--mc <...>] [
 - `-D path`: changes the default omegalib data path. The default data path is read from the `OMEGA_HOME` environment variable. If `OMEGA_HOME` does not exist, the default data path will point to the source directory of omegalib in the system. Entering `-` as the path will force omegalib to use the source directory as the data directory, even if the `OMEGA_HOME` environment variable is present. see [the filesystem page](Filesystem) for more information
 - `-L path`: changes the path of the application log file (default: same as the application name with a .log extention)
 - `-I <tx>,<ty>,<tw>,<th>,<portPool>`: (version 3.7+) sets up multi-instance mode. See [the Multi-Instance Guide](MultiInstance) for more information.
-- `--m <default|client|@host[:port]|server|disable>`: (version 3.7+) sets the mission control mode. Read more in the section below.
+- `--m <default|client|@host[:port]|server[@port]|disable>`: (version 3.7+) sets the mission control mode. Read more in the section below.
 - `-d`: (version 4.1+) disables the Control+C handler (useful when debugging with gdb)
 - `-r`: generate a log file for each slave instance in a cluster configuration
 
@@ -29,7 +29,7 @@ Where `configName` is the name of the configuration the master will use for this
 The `--mc` switch speciies the mission control mode for the application. Mission control allows applications to receive remote commands and create connections to each other to support collaborative applications. See the [Mission Control Wiki Page](MissionControl) for more information about Mission Control.
 The configuration of mission control is specified in the system configuration file (see [The `--mc` flag supports four modes:
 - `default`: this is the default mode (not entering the `--mc` switch is the same as entering `--mc default`). In this mode the application checks the `serverEnabled` variable in the system configuration, and if set to true opens a *mission control server* on the port specified in the system configuration (`port` variable), or using default port 22500.
-- `server`: same as default  but forces the creation of a server even if `serverEnabled` is set to false in the configuration file.
+- `server[@port]`: same as default  but forces the creation of a server even if `serverEnabled` is set to false in the configuration file. Optionally specify a port to use for the server. If left nspecified, will use the value from the configuration file.
 - `client`: this option sets up the application as a **mission control client**, and attempts connection to a server using the `serverHost` and `port` variables in the system configuration file. By default, it will try connecting to a local server on the default port
 - `@host[:port]`: sets up a mission control client and attempts connecting to a server at the specified host (and optional port if different from default)
 - `disable`: disables mission control
