@@ -16,6 +16,8 @@ Omegalib versions are identified by a major, minor and release number:
 
 **omega**
 - fixes in Texture and PixelData resizing.
+- Improved mission control, added configurable server port from the command line interface.
+- Added `Stat` class to Python interface, for custom performance statistics reporting.
 
 **omegaToolkit**
 - Container culling
