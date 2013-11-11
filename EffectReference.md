@@ -38,7 +38,7 @@ On the other hand, introducing the `Material` class is useful for the following 
 - For dynamically changing properties (i.e. a diffuse color or alpha value changing every frame). the Material API is much more efficient, since it does not require string parsing and can also skip some internal OpenSceneGraph logic.
 - Materials let users specify shader uniforms (see the cyclops `Uniforms` class, from which `Material` derives).
 
-The rest of this document will explain how to use effect definitions. For more information about the Material API, check the [CyclopsPythonReference Cyclops Python Reference Page](CyclopsPythonReference]).
+The rest of this document will explain how to use effect definitions. For more information about the Material API, check the [Cyclops Python Reference Page](Python-Reference#module-cyclops).
 	
 -------------------------------------------------------------------------------
 ## Common Effect Options
