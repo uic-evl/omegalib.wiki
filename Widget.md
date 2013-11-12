@@ -31,6 +31,8 @@ Method(s)| Description
 `setUpdateCommand(string cmdstring)` `string getUpdateCommand()`| Gets or specified an update command to be executed for each update cycle on the widget. Example: <code> widget.setUpdateCommand("print('widget updated')") </code>
 `bool isStereo()` `setStereo(bool value)`| Gets or sets stereo mode for the Widget. Some widgets (like `Image`) perform rendering differently when stereo mode is enabled. For instance, `Image` supports rendering of side-by-side stereo images.
 `requestLayoutRefresh()` | Forces a layout recalculation for this widget and parent containers
+`setDraggable(bool value)`, `bool isDraggable()` |
+`setPinned(bool value)`, `bool isPinned()` | When a widget is pinned, its position will remain fixed with respect to its container. Pinning widgets is useful to make container draggable only on a sub-section represented by the pinned widget.
 **Navigation**|
 `[[Widget]] getHorizontalNextWidget()`, `setHorizontalNextWidget([[Widget]] w)` | Gets or sets the widget that will be selected when the user presses the right arrow on this widget.
 `[[Widget]] getHorizontalPrevWidget()`, `setHorizontalPrevWidget([[Widget]] w)` | Gets or sets the widget that will be selected when the user presses the left arrow on this widget.
