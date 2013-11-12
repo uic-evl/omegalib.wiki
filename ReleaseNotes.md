@@ -8,6 +8,9 @@ Omegalib versions are identified by a major, minor and release number:
 -------------------------------------------------------------------------------
 ## omegalib v5.1 (current developer version)
 ### Notes
+
+**IMPORTANT - FreeImage library Update**: In this version the FreeImage library has been updated to solve issues with byte ordering on streamed images. To force a re-download and rebuild of FreeImage, delete `FreeImage.tar.gz` and the `FreeImage` directory in your build root.
+
 ### Major Changes
 - new module `webView`
 
