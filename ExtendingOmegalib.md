@@ -139,4 +139,5 @@ Inside a class declaration you can use the following macros:
 ## Publishing your module
 To make your module accessible to other developers you need to do two things: commit it to a new git repository (we suggest using GitHub to host your repository), and add it to the **master module list**. The default master module list is hosted in the https://github.com/omega-hub/hub repository (see https://github.com/omega-hub/hub/blob/master/CMakeLists.txt). You should fork this repository and modify its CMakeLists file to add your module. In your installation, you can tell CMake to use your fork of the master module list:
 <img src="https://raw.github.com/wiki/uic-evl/omegalib/Building/moduleHubUrl.png" width=640/>
+
 If you want to share your module with others, send a [pull request](https://help.github.com/articles/creating-a-pull-request) on the omega-hub repository.
