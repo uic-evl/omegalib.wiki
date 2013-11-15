@@ -1,37 +1,93 @@
-> **Last revision:** ver. 3.7 - 20 April 2012
+> **Last revision:** ver. 5.1 - 14 November 2013
 
-When needed you can build part of your program using C++ and turn that into a **python module** integrating the omegalib API. You can then import this module into python using `import moduleName` and use some of its exposed interfaces. This guide is divided into two parts: a guide on how to create a CMake configuration to build the module, and how to expose your custom C++ code to python.
+Starting form version 5.0, omegalib features a fully modular design. This new design allows users to start with a very lightweight version of omegalib, and customize it with the modules they need. Modules are kept in separate repositories so each revision history is separate, and development by different users is easier. When needed you can create your own modules in C++ or python, save them into a github repository and make them accessible to other omegalib users.
 
-To learn how to use the C++ omegalib API, check out the programming guides on the [Getting Started Page](GettingStarted).
+## How does omegalib install modules
+Omegalib does the following to perform module search and installation:
+- During the first cmake configuration, a **module list file** is downloaded from a specific github repository, called the **module hub**. The predefined module hub is http://github.com/omega-hub/hub, and it can be customized by setting the `OMEGA_HUB_URL` CMake variable. Changing the hub repository is useful if you want to maintan your own module list.
+- The module list file is simply a `CMakeLists.txt` file containing a list of available modules, the url of their github repository and a brief description.
+- CMake populates a list with checkable boxes for each module in the list
+- The user clicks on modules that should be installed, or lists their names in the `MODULES` CMake variable. The variable is particularly useful for command line configurations: for instance, typing `cmake [path-to-omega-source] -DMODULES="cyclops sprite omegaVtk"` will setup an omegalib build environment with the cyclops, sprite and omegaVtk modules (and all their dependencies)
+- CMake clones the github repositories of all the selected modules. The repositories get cloned in the `<omegaSource>/modules` directory. CMake then runs the `CMakeLists.txt` file for each module. This file is used to setup the builds of native C++ modules, specify install commands, and lists **module dependencies**. The module dependencies are used to install additional required modules.
+- The user does a cmake configure (possibly multiple times), until all the modules are downloaded and all the dependencies have been resolved. 
+- **the build environment is ready**
 
-## Python Module CMake configuration
+## Creating a module
+Omegalib modules can be created in C++ or python. This section will document steps common to both module types. Folowing sections will detail how to develop modules in each language.
 
-The following is an example of a CMakeLists.txt file that creates an omegalib python module:
+### Setting up a module development environment
+The first step in creating a module is choosing a name for it. Make sure the name is unique (not shared with other modules), and as explanatory as possible.
+
+You should create a directory in `<omegaSource>/modules` with your module name. All your module code and data will be in this directory.
+
+Each module directory should contain at least a file: `CMakeLists.txt`. For very simple modules with no dependencies, this file can be empty. This file can also contain a list of **dependencies**, modules needed my this module to work. Dependencies are specified using the `request_dependency(<moduleName>)` command. Note thas this makes it possible to create **bundle modules**: empty modules that contain only a CMakeLists file enumerating other modules. When users install a bundle module, all modules listed as dependencies will be installed automatically. This makes it practical to create pre-packaged distributions. See the vr-bundle module for an example of this (https://github.com/omega-hub/vr-bundle)
+
+## Python Modules
+In addition to the CMakeLists file, python modules should contain at least an `__init__.py` file. This file will be executed when users import the module using an `import moduleName` pyton statement. For simple modules, all you code can be placed in __init__.py. For more complex modules with multiple classes or scripts, __init__.py should in turn import each one of those modules.
+
+### example
+This is an example of a python module called `sphereMaker`, containing a single function `makeSphere` that can be used to, you guessed, create sphere objects. We assume this module depends on the `cyclop` module. The module directory (which should be `<omegaSoruce>/modules/sphereMaker`) will contain the following three files:
+
+**CMakeLists.txt**
+```
+# Tell omegalib this module depends on another module (cyclops). Cyclops will
+# be automatically installed when this module is enabled.
+request_dependency(cyclops)
+```
+
+**__init__.py**
 ```python
-	cmake_minimum_required(VERSION 2.8)
-	  
-	find_package(Omegalib REQUIRED)
-	include_directories(${OMEGA_INCLUDE_DIRS})
+# Just import the sphereMakerFunctions file, it will contain our actual function
+from sphereMakerFunctions import *
+```
 
-	# Set the module name here
-	set(MODULE_NAME templateModule)
+**sphereMakerFunctions.py**
+```python
+from cyclops import *
+from omega import *
+from euclid import *
+def makeSphere(x, y, z, color):
+	sp = SphereShape.create(1, 2)
+	sp.setPosition(x, y, z)
+	sp.setEffect("colored -e " + color) 
+	return sp
+```
 
-	# Set module name and source files here
-	add_library(${MODULE_NAME} SHARED 
-		templateModule.cpp)
+...and that's it!
 
-	# Set the module library dependencies here
-	target_link_libraries(${MODULE_NAME}
-		${OMEGA_LIB} 
-		${OMEGA_TOOLKIT_LIB} 
-		${CYCLOPS_LIB}) 
+Now, in an omegalib application script or interactive console you can type the following to create a red sphere:
+```python
+from sphereMaker import *
+makeSphere(0, 2, -2, 'red')
+```
 
-	#------------------------------------------------------------------------------
-	# DO NOT MODIFY ANYTHING BELOW THIS LINE
-	set_target_properties(${MODULE_NAME} PROPERTIES PREFIX "")
-	if(WIN32)
-		set_target_properties(${MODULE_NAME} PROPERTIES FOLDER modules SUFFIX ".pyd")
-	endif()
+## C++ Modules
+The following is an example of a CMakeLists.txt file that creates an omegalib C++ module:
+```
+request_dependency(cyclops)
+
+# The following line makes sure the cyclops module is installed.
+if(TARGET cyclops)
+        # Set the module name here
+        SET(MODULE_NAME templateModule)
+
+        # Set module name and source files here
+        add_library(${MODULE_NAME} MODULE 
+                templateModule.cpp)
+
+        # Set the module library dependencies here
+        target_link_libraries(${MODULE_NAME}
+                omega 
+                omegaToolkit 
+                cyclops)
+
+        #------------------------------------------------------------------------------
+        # DO NOT MODIFY ANYTHING BELOW AFTER THIS LINE
+        set_target_properties(${MODULE_NAME} PROPERTIES PREFIX "")
+        if(WIN32)
+                set_target_properties(${MODULE_NAME} PROPERTIES FOLDER modules SUFFIX ".pyd")
+        endif()
+endif()
 ```
 
 Assuming you have an omegalib installation on our machine, you can find it using the CMake command `find_package(Omegalib)`. The command will add a new variable to your cmake configuration asking for the path to the omegalib build dir. After setting that, you will have a set of standard variables defined (`OMEGA_INCLUDE_DIRS`, `OMEGA_LIB`, `OMEGA_TOOLKIT_LIB`, `CYCLOPS_LIB`) that you can use to set header files and libraries for your project). 
