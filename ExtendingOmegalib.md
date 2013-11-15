@@ -90,12 +90,7 @@ if(TARGET cyclops)
 endif()
 ```
 
-Assuming you have an omegalib installation on our machine, you can find it using the CMake command `find_package(Omegalib)`. The command will add a new variable to your cmake configuration asking for the path to the omegalib build dir. After setting that, you will have a set of standard variables defined (`OMEGA_INCLUDE_DIRS`, `OMEGA_LIB`, `OMEGA_TOOLKIT_LIB`, `CYCLOPS_LIB`) that you can use to set header files and libraries for your project). 
-
-After building, the project will output a .so or .pyd file (depending on the platform). You will be able to import this module into a python omegalib script launcher through orun.
-
-## Python Interface Declaration
-
+### Python Interface Declaration
 C++ classes and methods are exposed using a **module declaration** section in your source file. The module declaration lists all the classes and methods you want to expose, together with some minimal information about how they work. Here is an example of a module declaration:
 ```python
 	BOOST_PYTHON_MODULE(templateModule)
@@ -111,10 +106,8 @@ C++ classes and methods are exposed using a **module declaration** section in yo
 The module declaration uses a set of macros that internally use Boost::python to interface python and C++. The previous declaration creates a module named `templateModule`, containing a class `HelloModule` with a static and nonstatic method.
 
 ### Python Wrapper Reference
-
 Here is the set of macros that can be used to create a module declaration:
 #### Class and Module Declarations
-
 
 **Macro Name**| **Description**
 |---|---|
@@ -127,7 +120,6 @@ Here is the set of macros that can be used to create a module declaration:
 `PYAPI_REF_CLASS_WITH_CTOR(name, base)`| Creates a pass-by-reference class derived from another class `base` and supporting a default constructor
 
 #### Method Declarations
-
 Inside a class declaration you can use the following macros:
 
 **Macro Name**| **Description**
@@ -139,9 +131,11 @@ Inside a class declaration you can use the following macros:
 `PYAPI_PROPERTY(className, methodName)`| Declares a property: a public class field that can be read and written from python. Use sparingly.
 
 #### Other Declarations
-
-
 **Macro Name**| **Description**
 |---|---|
 `PYAPI_ENUM(fullEnumName, enumName)`| Wraps a C++ enumeration into a Python enumeration.
 `PYAPI_ENUM_VALUE(fullEnumName, enumName)`| Declares a value for the enumeration.
+
+## Publishing your module
+To make your module accessible to other developers you need to do two things: commit it to a new git repository (we suggest using GitHub to host your repository), and add it to the **master module list**. The default master module list is hosted in the https://github.com/omega-hub/hub repository (see https://github.com/omega-hub/hub/blob/master/CMakeLists.txt). You should fork this repository and modify its CMakeLists file to add your module. In your installation, you can tell CMake to use your fork of the master module list:
+<img src="https://raw.github.com/wiki/uic-evl/omegalib/Building/moduleHubUrl.png" width=640/>
