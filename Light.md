@@ -22,7 +22,7 @@ Method(s)| Description
 `setSpotCutoff(value)`, `getSpotCutoff()`| Sets or gets the spot cutoff for Spot lights
 **Shadow Mapping** |
 `setShadow([[ShadowMap]] shadow)`, `[[ShadowMap]]` getShadowMap()` | Sets or gets the shadow map for this light
-`setShadowRefreshMode(ShadowRefreshMode srm)` | Sets the shadow refresh mode. Supported values are `ShadowRefreshMode.OnFrame`, `ShadowRefreshMode.OnLightChange`
+`setShadowRefreshMode(ShadowRefreshMode srm)` | Sets the shadow refresh mode. Supported values are `ShadowRefreshMode.OnFrame`, `ShadowRefreshMode.OnLightMove`
 
 ### Light Types
 The `setLightType()` method accepts a value from the `LightType` enumeration. Supported values are:
