@@ -16,11 +16,13 @@ Omegalib versions are identified by a major, minor and release number:
 
 **cyclops**
 - Added a configurable post-processing framework based on osgEffectCompositor (https://github.com/xarray/osgRecipes)
+- Improved multi-shadow soft shadow support, fixed several bugs
 
 **omega**
 - fixes in Texture and PixelData resizing.
 - Improved mission control, added configurable server port from the command line interface.
 - Added `Stat` class to Python interface, for custom performance statistics reporting.
+- Improved Keyboard + mouse navigation
 
 **omegaToolkit**
 - Container culling
