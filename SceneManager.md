@@ -41,7 +41,7 @@ Method(s)| Description
 `getGlobalUniforms()`| Returns the global uniforms object. Can be used to set uniforms that will apply to all entities. See the `Uniforms` class.
 **Textures**| 
 `createTexture(name, pixels)`| Creates a texture with the specified name using the passed `PixelData` object. The texture can then be referenced in effect definitions.
-**Physics**
+**Physics**|
 `setPhysicsEnabled(bool enabled)`, `bool isPhysicsEnabled()` | Use to enable the physics engine or check its state. The physics engine is disabled by default.
 `setGravity([[Vector]]3 gravity)`, `[[Vector]]3 getGravity()` | Gets or sets the gravity force vector.
 
