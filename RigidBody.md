@@ -10,14 +10,13 @@ Method(s)| Description
 `setEnabled(bool value)`, `bool isEnabled()` | Enables or disables physics simulation on this rigid body. Simulation is disabled by default.
 `initialize(RigidBodyType type, float mass)` | Initializes this rigibdoby using the specified type and mass. More about `RigidBodyType` in following section.
 `sync()` | Updates the rigid body transformation with the transformation coming from the owner entity. Useful after initializing a rigid body to place it to where the owner entity is, or to move around user-controlled rigid bodies.
-
-`applyForce([[Vector]]3 force, [[Vector]]3 relPos)` | 
-`applyCentralForce([[Vector]]3 force)` | 
-`applyImpulse([[Vector]]3 impulse, [[Vector]]3 relPos)` |
-`applyCentralImpulse([[Vector]]3 impulse)` |
-`setLinearVelocity([[Vector]]3 linearVelocity)` |
-`setAngularVelocity([[Vector]]3 angularVelocity)` |
-`setUserControlled(bool value)`, `bool isUserControlled()` | If `isUserControlled()` is `True`, owner entity's transformation will not be automatically updated based on rigid body's transformation
+`applyForce([[Vector]]3 force, [[Vector]]3 relPos)` |  
+`applyCentralForce([[Vector]]3 force)` |  
+`applyImpulse([[Vector]]3 impulse, [[Vector]]3 relPos)` |  
+`applyCentralImpulse([[Vector]]3 impulse)` |  
+`setLinearVelocity([[Vector]]3 linearVelocity)` |  
+`setAngularVelocity([[Vector]]3 angularVelocity)` |  
+`setUserControlled(bool value)`, `bool isUserControlled()` | If `isUserControlled()` is `True`, owner entity's transformation will not be automatically updated based on rigid body's transformation.
 
 ### The `RigidBodyType` Enumeration
 Currently supported `RigidBodyType` include `RigidBodyType.Box`, `RigidBodyType.Sphere` and `RigidBodyType. Plane`
