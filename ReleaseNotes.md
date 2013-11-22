@@ -11,6 +11,8 @@ Omegalib versions are identified by a major, minor and release number:
 
 **IMPORTANT - FreeImage library Update**: In this version the FreeImage library has been updated to solve issues with byte ordering on streamed images. To force a re-download and rebuild of FreeImage, delete `FreeImage.tar.gz` and the `FreeImage` directory in your build root.
 
+**IMPORTANT - OSG Update**: The internal version of osg has been slightly modified to support the render queue debug overlay. If you are updating your source from 5.0, You will need to force a rebuild of osg (for instance doing `make -B osg -j' in your build directory)
+
 ### Major Changes
 - new module `webView`
 - improved module dependency resolver
