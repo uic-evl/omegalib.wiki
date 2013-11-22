@@ -28,6 +28,8 @@ Omegalib versions are identified by a major, minor and release number:
 **omegaToolkit**
 - Container culling
 
+**omegaOsg**
+- added Render Queue debug overlay
 
 -------------------------------------------------------------------------------
 ## omegalib v5.0
