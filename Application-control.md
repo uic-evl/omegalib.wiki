@@ -1,6 +1,6 @@
 > ``[[module omega | Python-Reference#module-omega]]``
 
-> **Last revision:** ver. 4.2-alpha3 - 21 August 2013
+> **Last revision:** ver. 5.1 - 29 November 2013
 
 These functions control execution and can be used to start stop and clean scripts, and to execute deferred code.
 
@@ -51,6 +51,9 @@ Stops the current script, cleans the engine and get everything back to its initi
 ### `ocleanrun(script)`
 
 Like orun, but performs a cleanup first. Useful for runtime switching to a different application.
+
+### `String ogetexecpath()`
+(**v5.1**) Returns the path to the current omegalib executable.
 
 ### `[[MissionControlClient]] getMissionControlClient()`
 Returns a [[MissionControlClient]] instance if this application is running a mission control client. Returns None otherwise. Applications can start a mission control client when launched with the `--mc client` or `--mc @host:port` options specified. See the [[MissionControl]] and [[CommandLine]] pages for more information.
