@@ -30,6 +30,7 @@ Version 5.1 adds a lot of improvements to the cyclops engine, and extends portho
 
 **omegaToolkit**
 - Container culling
+- Interaction support for scaled widgets
 
 **omegaOsg**
 - added Render Queue debug overlay
