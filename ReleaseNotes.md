@@ -27,6 +27,7 @@ Version 5.1 adds a lot of improvements to the cyclops engine, and extends portho
 - Improved mission control, added configurable server port from the command line interface.
 - Added `Stat` class to Python interface, for custom performance statistics reporting.
 - Improved Keyboard + mouse navigation
+- (**5.1.1**) Ray-to-pointer converter support, refactored `DisplayConfigBuilder` to simplify customization of display geometries.
 
 **omegaToolkit**
 - Container culling
