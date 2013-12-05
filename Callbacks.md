@@ -62,7 +62,7 @@ Example:
 	setDrawFunction(onDraw)
 ```
 
-### `unregisterFrameCallbacks()`
+### `unregisterFrameCallbacks()` (**v5.1.1**)
 Unregisters all the update, draw and event functions added so far.
 
 
