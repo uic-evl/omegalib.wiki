@@ -61,7 +61,10 @@ Example:
 		
 	setDrawFunction(onDraw)
 ```
-	
+
+### `unregisterFrameCallbacks()`
+Unregisters all the update, draw and event functions added so far.
+
 
 ### `addSelectionListener(node, cmd)`
 
