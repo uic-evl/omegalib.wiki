@@ -6,7 +6,12 @@ Omegalib versions are identified by a major, minor and release number:
 - Releases are incremental updates to a specific version. All the features of an omegalib version are typically released in a few steps, to preview features, testing, or fixing bugs and regressions.
 
 -------------------------------------------------------------------------------
-## omegalib v5.1 (current developer version)
+## omegalib v5.2 (current developer version)
+### Notes
+### Major Changes
+
+-------------------------------------------------------------------------------
+## omegalib v5.1 
 ### Notes
 Version 5.1 adds a lot of improvements to the cyclops engine, and extends porthole to support multiple interfaces, complex python callbacks and javascript callbacks.
 
