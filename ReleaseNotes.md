@@ -9,6 +9,8 @@ Omegalib versions are identified by a major, minor and release number:
 ## omegalib v5.2 (current developer version)
 ### Notes
 ### Major Changes
+**omega**
+- Tracked object auto-hide timeout.
 
 -------------------------------------------------------------------------------
 ## omegalib v5.1 
