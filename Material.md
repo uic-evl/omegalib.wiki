@@ -1,6 +1,6 @@
-> **Last revision:** ver. 5.0 - 20 October 2013
+> **Last revision:** ver. 5.1 - 10 December 2013
 
-> **<font color="red">NOTE:</font>** Methods marked as **v5** are available only to omegalib version 5.x and above.
+> **<font color="red">NOTE:</font>** Methods marked as **v5.x** are available only to omegalib version 5.x and above.
 
 > `[[module cyclops | Python-Reference#module-cyclops]]`
 > extends `[[Uniforms]]`
@@ -29,7 +29,8 @@ Method(s)| Description
 **Textures**| 
 `setDiffuseTexture(String texture)`, `String getDiffuseTexture()`| 
 `setNormalTexture(String texture)`, `String getNormalTexture()`| 
-**v5** `setTexture(String texture, int stage, String uniform)` | Attaches a texture to a custom texture stae, and sets a shader uniform to point to it. See [This Example for Python Multitexturing](https://github.com/omega-hub/cyclops/blob/master/examples/python/multitexture.py)
+**v5.0** `setTexture(String texture, int stage, String uniform)` | Attaches a texture to a custom texture stae, and sets a shader uniform to point to it. See [This Example for Python Multitexturing](https://github.com/omega-hub/cyclops/blob/master/examples/python/multitexture.py)
+**v5.2** `setCamera([[Camera]] cam)`, `[[Camera}} getCamera()` | Sets or gets the camera that will draw this material. If no camera is specified all cameras will draw this material.
 
 ### Material Programs
 The material class uses the shading program passed through the `setProgram` method. When no program is specified the fixed function pileine will be used. Using the fixed function is deprecated, and it not tested often in omegalib, so it is strongly suggested you always use a shading program with your materials.
