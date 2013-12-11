@@ -62,7 +62,7 @@ Gets the far clip plane for the default camera
 
 ## Examples
 ### Secondary Cameras
-**NOTE**: This xample makes use of the cyclops module. Make sure you have it installed to use this.
+**NOTE**: This example makes use of the cyclops module. Make sure you have it installed to use this.
 ```python
 box = BoxShape.create(0.8, 0.8, 0.8)
 box.setPosition(Vector3(0, 2, -3))
