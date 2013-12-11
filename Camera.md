@@ -2,7 +2,7 @@
 > extends `[[SceneNode]]`
 > wraps [omega::Camera](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_1_1_camera.html)
 
-> **Last revision:** ver. 4.2-alpha4 - 26 Aug 2013
+> **Last revision:** ver. 5.2 - 10 December 2013
 
 
 Controls the applications camera (accessed through `getDefaultCamera()` or additional cameras in the application.
@@ -29,6 +29,7 @@ Method(s)| Description
 `[[Vector]]2 getViewSize()` `setViewSize(float x, float y)` | experimental
 | `bool isSceneEnabled()` `setSceneEnabled(bool enabled)` | When set to true, will draw all 3D scene render passes for this camera. Set to true by default.
 | `bool isOverlayEnabled()` `setOverlayEnabled(bool enabled)` | When set to true, will draw all 2D overlay render passes for this camera. Set to true by default.
+| (**5.2**) `[[CameraOutput]] getOutput([int contextId]) | Returns the camera output (optionally specifying the output context when rendering on multiple contexts.
 
 ### Global functions
 These global functions are used to manage cameras.
