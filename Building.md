@@ -101,7 +101,7 @@ If you want to run omegalib applications from any directory, you will need to se
 
 ```
 setenv PATH $PATH:<OMEGA_BUILD_DIR>/bin
-setenv DYLD_LIBRARY_PATH <OMEGA_BUILD_DIR>/bin:<OMEGA_BUILD_DIR>/osg:<OMEGA_BUILD_DIR>/osg/osgPlugins-3.3.0
+setenv DYLD_LIBRARY_PATH <OMEGA_BUILD_DIR>/bin:<OMEGA_BUILD_DIR>/bin/osg:<OMEGA_BUILD_DIR>/bin/osg/osgPlugins-3.3.0
 ```
 
 ---------------------------------------------------------------------------------------------------
