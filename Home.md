@@ -37,4 +37,4 @@ This page offers extended information on how to develop applications for omegali
 
 ## Special Topics
 - [[How to run python scripts in CAVE2|CAVE2HowTo]]
-- [[How to run osgearth as a module inside omegalib|How-to-run-osgearth-as-a-module-in-omegalib]]
+- [[How to run osgearth as an omegalib module|How-to-run-osgearth-as-an-omegalib-module]]
