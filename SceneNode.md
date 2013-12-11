@@ -1,7 +1,7 @@
 > ``[[module omega | Python-Reference#module-omega]]``
 > wraps [omega::SceneNode](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_1_1_scene_node.html) 
 
-> **Last revision:** ver. 4.2.3 - 19 September 2013
+> **Last revision:** ver. 5.1 - 10 December 2013
 
 
 Base class for nodes in the scene graph
@@ -56,6 +56,10 @@ Method(s)| Description
 `followTrackable(int trackabeId)`| Starts following the motion-captured trackable `trackableId`
 `setFollowOffset([[Vector]]3 offset, [[Quaternion]] orientationOffset)`| Sets the tracking position and orientation offset applied to this object, with respect to the motion captured trackable
 `unfollow()`| Stops following a motion-captured trackable
+**Flags** (**v5.1**)
+`setFlag(uint bit)` | Sets a custom flag bit on the node.
+`unsetFlag(uint bit)` | Unsets a custom flag bit on the node.
+`bool isFlagSet(uint bit)` | Checks if a custom flag is set on the node.
 
 ### Global functions
 The following is a list of useful global functions related to scene node management
