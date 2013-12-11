@@ -56,7 +56,7 @@ Method(s)| Description
 `followTrackable(int trackabeId)`| Starts following the motion-captured trackable `trackableId`
 `setFollowOffset([[Vector]]3 offset, [[Quaternion]] orientationOffset)`| Sets the tracking position and orientation offset applied to this object, with respect to the motion captured trackable
 `unfollow()`| Stops following a motion-captured trackable
-**Flags** (**v5.1**)
+**Flags** (**v5.1**) |
 `setFlag(uint bit)` | Sets a custom flag bit on the node.
 `unsetFlag(uint bit)` | Unsets a custom flag bit on the node.
 `bool isFlagSet(uint bit)` | Checks if a custom flag is set on the node.
