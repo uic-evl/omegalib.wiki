@@ -7,6 +7,29 @@
 
 Contains visual properties for an entity. Visual properties set through a material are applied after an effect definition, and override properties specified in the effect. See [the effect and material reference page](EffectReference) for more information.
 
+### Constants
+Constant | Description
+`CameraDrawExplicitMaterials` | Use this flag on cameras that should only draw materials explicitly attached to them. 
+
+#### Example: material explicit draw
+```
+# Assume the following: 
+# - m1, m2 are materials
+# - e is an entity
+# - c1, c2 are cameras
+e.addMaterial(m1)
+e.addMaterial(m2)
+
+# c2 will draw entity e only using material m2
+m2.setCamera(c2)
+c2.setFlag(Material.CameraDrawExplicitMaterials)
+
+# Since no material is explicitly associated with c1, c1 will NOT
+# draw this entity.
+# If the following line is commented, c1 will draw the entity using m1.
+c1.setFlag(Material.CameraDrawExplicitMaterials)
+```
+
 ### Methods
 Method(s)| Description
 |---|---|
@@ -65,5 +88,4 @@ mat.setDiffuseTexture('cyclops/test/omega-transparent.png')
 # Use a gray diffuse color to make the texture 50% darker.
 mat.setColor(Color(0.5, 0.5, 0.5), Color(1,1,1,1))
 ```
-
 
