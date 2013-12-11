@@ -48,7 +48,6 @@ Method(s)| Description
 `bool isBoundingBoxVisible()`, `setBoundingBoxVisible(bool value)`| 
 `bool isSelected()`, `setSelected(bool value)`| 
 `isSelectable()`, `setSelectable(bool value)`| 
-`string getTag()`, `setTag(string tag)`| Gets or sets the string tag for the node
 **Camera**|
 `[[Camera]] getFacingCamera()`, `setFacingCamera([[Camera]] camera)`| Gets or sets the camera this node should be always facing (billboard mode)
 `bool isFacingCameraFixedY()`, `setFacingCameraFixedY(bool value)` | When set to True, Y axis for nodes facing camera will be fixed to the world Y axis. When set to false, the Y axis will follow the camera Y axis (This is the default mode).
@@ -56,10 +55,11 @@ Method(s)| Description
 `followTrackable(int trackabeId)`| Starts following the motion-captured trackable `trackableId`
 `setFollowOffset([[Vector]]3 offset, [[Quaternion]] orientationOffset)`| Sets the tracking position and orientation offset applied to this object, with respect to the motion captured trackable
 `unfollow()`| Stops following a motion-captured trackable
-**Flags** (**v5.1**) |
-`setFlag(uint bit)` | Sets a custom flag bit on the node.
-`unsetFlag(uint bit)` | Unsets a custom flag bit on the node.
-`bool isFlagSet(uint bit)` | Checks if a custom flag is set on the node.
+**User Data** |
+`string getTag()`, `setTag(string tag)`| Gets or sets the string tag for the node
+(**v5.1**) `setFlag(uint bit)` | Sets a custom flag bit on the node.
+(**v5.1**) `unsetFlag(uint bit)` | Unsets a custom flag bit on the node.
+(**v5.1**) `bool isFlagSet(uint bit)` | Checks if a custom flag is set on the node.
 
 ### Global functions
 The following is a list of useful global functions related to scene node management
