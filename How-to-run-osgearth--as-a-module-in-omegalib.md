@@ -1,4 +1,4 @@
-# Prerequisites
+## Prerequisites
 You will need [HomeBrew](http://mxcl.github.io/homebrew/).
 
 After HomeBrew is installed, run:
@@ -6,7 +6,7 @@ After HomeBrew is installed, run:
 brew install boost pcre
 ```
 
-# Enabling and building osgEarth
+## Enabling and building osgEarth
 Assuming you run getOmega and you have the following directory structure:
 ```shell
 /<path_to>/omegalib/core       <- This is where you cloned from github (source)
