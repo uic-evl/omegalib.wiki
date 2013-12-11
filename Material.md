@@ -29,12 +29,13 @@ Method(s)| Description
 **Textures**| 
 `setDiffuseTexture(String texture)`, `String getDiffuseTexture()`| 
 `setNormalTexture(String texture)`, `String getNormalTexture()`| 
-**v5.0** `setTexture(String texture, int stage, String uniform)` | Attaches a texture to a custom texture stae, and sets a shader uniform to point to it. See [This Example for Python Multitexturing](https://github.com/omega-hub/cyclops/blob/master/examples/python/multitexture.py)
+**v5.0** `setTexture(String texture, int stage, String uniform)` | Attaches a texture to a custom texture state, and sets a shader uniform to point to it. See [This Example for Python Multitexturing](https://github.com/omega-hub/cyclops/blob/master/examples/python/multitexture.py)
 **v5.2** `setCamera([[Camera]] cam)`, `[[Camera}} getCamera()` | Sets or gets the camera that will draw this material. If no camera is specified all cameras will draw this material.
 
+
 ### Constants
-|---|---|
 Constant | Description
+|---|---|
 `CameraDrawExplicitMaterials` | Use this flag on cameras that should only draw materials explicitly attached to them. 
 
 #### Example: material explicit draw
