@@ -45,6 +45,7 @@ Finds a camera by id. Each camera created by an application has a unique id. Whe
 
 #### `[[Camera]] getOrCreateCamera(string name)`
 Finds a camera by name, or creates it if no camera with the specified name exists.
+**NOTE:** For new cameras, overlay rendering will be disabled by default, since this is typically the desired behavior. To control scene and/or overlay rendering for the camera, use the camera `setOverlayEnabled` and `setSceneEnabled` methods.
 
 #### `setTileCamera(string tileName, string cameraName)`
 Sets the camera attached to the specified tile (by name). The tile names can be obtained using the `getTiles()` function. If a camera with the specified name does not exist, it will be created.
