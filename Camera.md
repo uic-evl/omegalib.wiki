@@ -29,7 +29,7 @@ Method(s)| Description
 `[[Vector]]2 getViewSize()` `setViewSize(float x, float y)` | experimental
 | `bool isSceneEnabled()` `setSceneEnabled(bool enabled)` | When set to true, will draw all 3D scene render passes for this camera. Set to true by default.
 | `bool isOverlayEnabled()` `setOverlayEnabled(bool enabled)` | When set to true, will draw all 2D overlay render passes for this camera. Set to true by default.
-| (**5.2**) `[[CameraOutput]] getOutput([int contextId]) | Returns the camera output (optionally specifying the output context when rendering on multiple contexts.
+| (**5.2**) `[[CameraOutput]] getOutput([int contextId])` | Returns the camera output (optionally specifying the output context when rendering on multiple contexts.
 
 ### Global functions
 These global functions are used to manage cameras.
