@@ -7,29 +7,6 @@
 
 Contains visual properties for an entity. Visual properties set through a material are applied after an effect definition, and override properties specified in the effect. See [the effect and material reference page](EffectReference) for more information.
 
-### Constants
-Constant | Description
-`CameraDrawExplicitMaterials` | Use this flag on cameras that should only draw materials explicitly attached to them. 
-
-#### Example: material explicit draw
-```
-# Assume the following: 
-# - m1, m2 are materials
-# - e is an entity
-# - c1, c2 are cameras
-e.addMaterial(m1)
-e.addMaterial(m2)
-
-# c2 will draw entity e only using material m2
-m2.setCamera(c2)
-c2.setFlag(Material.CameraDrawExplicitMaterials)
-
-# Since no material is explicitly associated with c1, c1 will NOT
-# draw this entity.
-# If the following line is commented, c1 will draw the entity using m1.
-c1.setFlag(Material.CameraDrawExplicitMaterials)
-```
-
 ### Methods
 Method(s)| Description
 |---|---|
@@ -54,6 +31,30 @@ Method(s)| Description
 `setNormalTexture(String texture)`, `String getNormalTexture()`| 
 **v5.0** `setTexture(String texture, int stage, String uniform)` | Attaches a texture to a custom texture stae, and sets a shader uniform to point to it. See [This Example for Python Multitexturing](https://github.com/omega-hub/cyclops/blob/master/examples/python/multitexture.py)
 **v5.2** `setCamera([[Camera]] cam)`, `[[Camera}} getCamera()` | Sets or gets the camera that will draw this material. If no camera is specified all cameras will draw this material.
+
+### Constants
+|---|---|
+Constant | Description
+`CameraDrawExplicitMaterials` | Use this flag on cameras that should only draw materials explicitly attached to them. 
+
+#### Example: material explicit draw
+```
+# Assume the following: 
+# - m1, m2 are materials
+# - e is an entity
+# - c1, c2 are cameras
+e.addMaterial(m1)
+e.addMaterial(m2)
+
+# c2 will draw entity e only using material m2
+m2.setCamera(c2)
+c2.setFlag(Material.CameraDrawExplicitMaterials)
+
+# Since no material is explicitly associated with c1, c1 will NOT
+# draw this entity.
+# If the following line is commented, c1 will draw the entity using m1.
+c1.setFlag(Material.CameraDrawExplicitMaterials)
+```
 
 ### Material Programs
 The material class uses the shading program passed through the `setProgram` method. When no program is specified the fixed function pileine will be used. Using the fixed function is deprecated, and it not tested often in omegalib, so it is strongly suggested you always use a shading program with your materials.
