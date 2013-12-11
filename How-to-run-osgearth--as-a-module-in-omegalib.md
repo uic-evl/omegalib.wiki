@@ -1,6 +1,6 @@
 # Prerequisites
 You will need [HomeBrew](http://mxcl.github.io/homebrew/).
-
+After HomeBrew is installed, run:
 ```shell
 brew install boost pcre
 ```
