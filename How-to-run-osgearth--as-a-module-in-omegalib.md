@@ -1,4 +1,11 @@
 ## Prerequisites
+### Windows
+No prerequisites.
+
+### Linux
+You will need boost and pcre. Depending on your distribution and preference, install them from source or binaries.
+
+### Mac OSX
 You will need [HomeBrew](http://mxcl.github.io/homebrew/).
 
 After HomeBrew is installed, run:
