@@ -7,8 +7,10 @@ brew install boost pcre
 
 # Enabling and building osgEarth
 Assuming you run getOmega and you have the following directory structure:
+```shell
 /..../omegalib/core <- This is where you cloned from github (source)
 /..../omegalib/build <- This is where omegalib got build
+```
 
 ```shell
 cd /..../omegalib/build
