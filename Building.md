@@ -100,10 +100,8 @@ To run any omegalib app, you initially need to have X11 running. Go to /Applicat
 If you want to run omegalib applications from any directory, you will need to set some environment variables. What follows is an example of environment variables you should set on your system, where `<OMEGA_BUILD_DIR>` should be substituted to the path of your omegalib build directory.
 
 ```
-setenv PATH <OMEGA_BUILD_DIR>/bin:/usr/bin/qmake:/usr/local/bin:.
-setenv OSG_LIBRARY_PATH <OMEGA_BUILD_DIR>/bin/osgPlugins-3.0.1:<OMEGA_BUILD_DIR>/bin
-setenv PYTHONPATH <OMEGA_BUILD_DIR>
-setenv DYLD_LIBRARY_PATH <OMEGA_BUILD_DIR>/bin:<OMEGA_BUILD_DIR>/osgPlugins-3.0.1
+setenv PATH $PATH:<OMEGA_BUILD_DIR>/bin
+setenv DYLD_LIBRARY_PATH <OMEGA_BUILD_DIR>/bin:<OMEGA_BUILD_DIR>/osg:<OMEGA_BUILD_DIR>/osg/osgPlugins-3.3.0
 ```
 
 ---------------------------------------------------------------------------------------------------
