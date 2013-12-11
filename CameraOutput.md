@@ -7,4 +7,4 @@
 Method(s)| Description
 |---|---|
 `setEnabled(bool enabled)`, `bool isEnabled()` |
-`setReadbackTarget([[PixelData]] color, (*optional) [[PixelData]] depth)` |
+`setReadbackTarget([[PixelData]] color, [ [[PixelData]] depth ])` |
