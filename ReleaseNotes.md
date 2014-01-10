@@ -13,6 +13,10 @@ Omegalib versions are identified by a major, minor and release number:
 - Tracked object auto-hide timeout.
 - Improved secondary camera output, and added methods to python API to customize secondary cameras
 
+**cyclops**
+- Added per-camera materials.
+- Added per-camera layers.
+
 -------------------------------------------------------------------------------
 ## omegalib v5.1 
 ### Notes
