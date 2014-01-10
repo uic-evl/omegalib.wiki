@@ -16,4 +16,4 @@ Method(s)| Description
 ### Constants
 Constant | Description
 |---|---|
-`CameraDrawExplicitLayer` | Use this flag on cameras that should only draw layers explicitly attached to them. 
+`CameraDrawExplicitLayers` | Use this flag on cameras that should only draw layers explicitly attached to them. 
