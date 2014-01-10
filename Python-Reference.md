@@ -77,3 +77,8 @@ Cyclops is a utility library that sits on top of omegalib and OpenSceneGraph. It
 | **Materials and Shading**	| 				|
 [[ProgramAsset]]		|[[Uniform]]			|[[Uniforms]]
 [[Material]]			|[[ShadowMap]]			|
+
+
+#### Additional cyclops modules
+Cyclops extension modules, like any other omegalib module, can be installed through cmake based on user's needs. Some cyclops extension modules offer basic functionality, and are installed by default when you install cyclops. Here is a list of them with links to their info pages:
+- The sprite module: create efficient 3D sprites (https://github.com/omega-hub/sprite)
