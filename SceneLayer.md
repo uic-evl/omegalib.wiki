@@ -10,7 +10,7 @@ SceneSayer derived classes are used to set various visual properties of containe
 Method(s)| Description
 |---|---|
 `addLayer([[SceneLayer]] child)` | Adds a layer as a child of this scene layer.
-`removeLayer([[SceneLyayer]] child)` | Removed a child of this layer.
+`removeLayer([[SceneLayer]] child)` | Removed a child of this layer.
 `setCamera([[Camera]] cam)`, `[[Camera]] getCamera()` | Sets or gets the camera that will draw this layer. If no camera is specified all cameras will draw this layer.
 
 ### Constants
