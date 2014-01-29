@@ -17,6 +17,9 @@ Omegalib versions are identified by a major, minor and release number:
 - Added per-camera materials.
 - Added per-camera layers.
 
+**omegaVtk**
+- Vtk python scripting now works on all platforms (Windows/Linux/OSX)
+
 -------------------------------------------------------------------------------
 ## omegalib v5.1 
 ### Notes
