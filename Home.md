@@ -32,7 +32,7 @@ Modules are optional components that extend omegalib functionality. Enabled modu
 - [[Sound: Adding sounds to your application and setting up a sound server for desktop development|Sound Guide]]
 
 ## Reference
-- **[[Omegalib Python Reference]]**
+- **[[Omegalib Python Reference|Python-Reference]]**
 - [**Omegalib C++ Reference**](http://omegalib.googlecode.com/svn/refdocs/trunk/html/index.html)
 - [[Configuration file reference|ConfigReference]]
 - [[Quick Commands Reference (3.0)|QuickCommands]]
