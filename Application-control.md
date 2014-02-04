@@ -1,6 +1,6 @@
 > ``[[module omega | Python-Reference#module-omega]]``
 
-> **Last revision:** ver. 5.1 - 29 November 2013
+> **Last revision:** ver. 5.2-alpha3 - 3 February 2014
 
 These functions control execution and can be used to start stop and clean scripts, and to execute deferred code.
 
@@ -36,6 +36,9 @@ Example:
 		img = loadImage("local-image.jpg")
 ```
 
+
+### `olaunch(string commands)`
+Spawns a new process which executed the specified command. The command can be the name of another executable or operating system command. 
 
 ### `orun(string scriptPath)`
 
