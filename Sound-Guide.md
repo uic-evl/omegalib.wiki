@@ -1,4 +1,6 @@
-> **Last revision:** ver. 4.2 - 21 August 2013
+> **Last revision:** ver. 5.2-alpha3 - 4 February 2013
+
+**DEPRECATION NOTE**: On windows, you can use the [scsound module](https://github.com/omega-hub/scsound) to easily setup and enable omegalib sounds support. Just enable the scsound module in the omegalib cmake configuration.
 
 This page introduces the Omicron SoundAPI which is integrated into Omegalib to provide audio feedback for applications. Some of the features of the SoundAPI are:
 
