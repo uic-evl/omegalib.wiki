@@ -12,6 +12,7 @@ Omegalib versions are identified by a major, minor and release number:
 **omega**
 - Tracked object auto-hide timeout.
 - Improved secondary camera output, and added methods to python API to customize secondary cameras
+- added the 'olaunch' python command, to spawn new processes from a script. 
 
 **cyclops**
 - Added per-camera materials.
