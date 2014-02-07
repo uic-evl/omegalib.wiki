@@ -1,7 +1,7 @@
 ## `class Event`
 > **Last revision:** ver. 4.2-alpha6 - 26 August 2013
 
-> ``[[module omega | Python-Reference#module-omega]]``
+> [[module omega | Python-Reference#module-omega]]
 > wraps [omicron::Event](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomicron_1_1_event.html)
 
 Encapsulates information about input events.
@@ -11,7 +11,7 @@ This class is used within the context of an event handler function, registered t
 ### Methods
 Method(s)| Description
 |---|---|
-`isKeyDown(int key)`, `isKeyUp(int key)`| Check if a key has been prssed / depressed in this event. Use this for keyboard-generated events. `key` should be a keyboard scan-code. Convert between characters and scan-codes using the python `ord` function: `isKeyDown(ord('A'))`
+`isKeyDown(int key)`, `isKeyUp(int key)`| Check if a key has been pressed / depressed in this event. Use this for keyboard-generated events. `key` should be a keyboard scan-code. Convert between characters and scan-codes using the python `ord` function: `isKeyDown(ord('A'))`
 `isButtonDown(button)`, `isButtonUp(button)`| 
 `bool isFlagSet(button)`| Check is a button or key is marked as pressed in this event.
 `getAxis(index)`| Gets the value for the specified axis (if available) Non available axes return 0 by default.
@@ -23,10 +23,10 @@ Method(s)| Description
 `setProcessed()`| Marks this event as processed. When an event is marked as processed, it will not be sent to engine modules with priority lower than the module that marked the event as processed. Python scripts always run with normal priority, so setting an event as processed will not forward it to modules with `Low` or `Lowest` priority. To see what modules are active in your application and what is their priority, type `printModules()` in the console.
 
 ### Global Functions
-#### `[[Event]] getEvent()`
+#### `Event getEvent()`
 Returns the event currenty being processed. Should be used only inside an event handler function.
 
-#### `getRayFromEvent([[Event]] evt)`
+#### `getRayFromEvent(Event evt)`
 Returns a 3D ray from events that support ray generation.
 `Pointer`, `Wand` and `Mocap` events all support the generation of 3D rays into the scene. A typical use of rays is object picking. (see `querySceneRay`)
 The function returns a tuple containing three values:
@@ -37,9 +37,9 @@ The function returns a tuple containing three values:
 #### `getRayFromPoint(float x, float y)`
 Returns a ray from a 2D point on the screen plane. This method works for tiled displays as long as they provide a planar mapping of the display geometry (`PlanarDisplayConfig` and `CylindricalDisplayConfig` work. `CustomDisplayConfig` does not).
 The function returns a tuple containing three values:
-- A boolean, se tto true when ray generation was sucessfull
-- A `Vector3` containing the ray origin
-- A `Vector3`containing the ray direction
+- A boolean, set to true when ray generation was successful
+- A [[Vector]]3 containing the ray origin
+- A [[Vector]]3 containing the ray direction
 
 ### Event types
 The method `getType()` returns a value from the `EventType` enumeration. The `EventType` enumeration contains the following values: `Select`, `Toggle`, `ChangeValue`, `Update`, `Move`, `Down`, `Up`, `Trace`, `Connect`, `Untrace`, `Disconnect`, `Click`, `Zoom`, `Split`, `Rotate`, `Null`
