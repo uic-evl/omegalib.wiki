@@ -12,7 +12,7 @@ Method(s)| Description
 **Visual Properties**| 
 `bool isCullingActive()`, `setCullingActive(bool value)` | Enables or disables frustum culling for this entity. If culling is enabled (the default state), this entity will be culled when its bounding box does not intersect the camera frustum.
 `bool hasEffect()`| Returns true if an effect is set for the entity
-`[[Material]] getMaterial()`, `[[Material]] getMaterialByIndex(int index)`| Retrieves a material layer for this entity. `getMaterial()` returns material layer 0 by default
+[[`Material`]] `getMaterial()`, `[[Material]] getMaterialByIndex(int index)`| Retrieves a material layer for this entity. `getMaterial()` returns material layer 0 by default
 `int getMaterialCount()`| Returns the number of material layers for this entity.
 `clearMaterials()`| Remosed all the material layers for this entity.
 `addMaterial([[Material]] m)`| Adds a material layer to this entity. The Entity visuals will be automatically updated.
