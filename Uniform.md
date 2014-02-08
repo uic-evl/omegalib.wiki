@@ -1,4 +1,4 @@
-> `[[module cyclops | Python-Reference#module-cyclops]]`
+> [[module cyclops | Python-Reference#module-cyclops]]
 
 Represents a shader uniform value.
 
@@ -6,12 +6,12 @@ Represents a shader uniform value.
 Method(s)| Description
 |---|---|
 `**static** Uniform create(string name, UniformType type, int elements)`| Creates a new uniform
-`getType()`| Returns the uniform type.
-`setInt(value)`, `getInt()`| 
-`setFloat(value)`, `getFloat()`| 
-`setVector2f(value)`, `getVector2f()`| 
-`setVector3f(value)`, `getVector3f()`| 
-`setColor(value)`, `getColor()`| 
+`UniformType getType()`| Returns the uniform type.
+`setInt(int value)`, `int getInt()`| 
+`setFloat(float value)`, `float getFloat()`| 
+`setVector2f(Vector2 value)`, `Vector2 getVector2f()`| 
+`setVector3f(Vector3 value)`, `Vector3 getVector3f()`| 
+`setColor(Color value)`, `Color getColor()`| 
 
 ### Uniform Types
 Currently supported uniform types are listed in the `UniformType` enumeration:

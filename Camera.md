@@ -1,5 +1,5 @@
-> ``[[module omega | Python-Reference#module-omega]]``
-> extends `[[SceneNode]]`
+> [[module omega | Python-Reference#module-omega]]
+> extends [[SceneNode]]
 > wraps [omega::Camera](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_1_1_camera.html)
 
 > **Last revision:** ver. 5.2 - 10 December 2013
@@ -11,25 +11,25 @@ Controls the applications camera (accessed through `getDefaultCamera()` or addit
 Method(s)| Description
 |---|---|
 `setEnabled(bool enabled)` `bool isEnabled()` | When set to disabled, the camera will not draw new frames.
-`setPitchYawRoll([[Vector]]3 value)`| Sets the camera orientation as yaw, pitch roll in radians. `value` is a `Vector3`. For example, to rotate 45 degrees around the global Y axis: ` camera.setPitchYawRoll([[Vector]]3(0, radians(45), 0)) `
-`[[Vector]]3 getHeadOffset()`, `setHeadOffset([[Vector]]3 value)`| 
-`setEyeSeparation(float value)`, `float getEyeSeparation()`| Gets or sets the eye separation for stereo rendering
-`setHeadOrientation([[Quaternion]] value)`, `[[Quaternion]] getHeadOrientation()`| 
-`focusOn([[SceneNode]] node)`| Moves and orients the camera to center the node in the field of view.
+`setPitchYawRoll(Vector3 value)`| Sets the camera orientation as yaw, pitch roll in radians. `value` is a [[Vector]]3. For example, to rotate 45 degrees around the global Y axis: ` camera.setPitchYawRoll(Vector3(0, radians(45), 0)) `
+`Vector3 getHeadOffset()`, `setHeadOffset(Vector3 value)`| Gets or sets the relative offset of the observer head, relative to the camera position. The head offset in conjunction with the head orientation and eye separation to compute the camera projection frustum. The head offset is a [[Vector]]3. 
+`setEyeSeparation(float value)`, `float getEyeSeparation()`| Gets or sets the eye separation for stereo rendering.
+`setHeadOrientation(Quaternion value)`, `Quaternion getHeadOrientation()`| Gets or sets the head orientation relative to the camera orientation. The orientation value is a [[Quaternion]].
+`focusOn(SceneNode node)`| Moves and orients the camera to center the specified [[SceneNode]] in the field of view.
 `int getCameraId()` | Gets the unique id of this camera. 
 `float getNearZ()` `float getFarZ()` `setNearFarZ(float near, float far)` | Gets or sets the near and far Z clipping planes for this camera.
 **Tracking and Navigation** |
 `bool isTrackingEnabled()`, `setTrackingEnabled(bool value)`| 
 `int getTrackerSourceId()`, `setTrackerSourceId(int value)`| 
 `setControllerEnabled(bool value)`, `bool isControllerEnabled()`| 
-`[[CameraController]] getController()` | Gets the controller used to handle this camera navigation.
+`CameraController getController()` | Gets the [[CameraController]] used to handle this camera navigation.
 **View Management** |
-`[[DisplayTileConfig]] getCustomTileConfig()` | Gets the custom rendering configuration for this camera. Cameras usually render using the tile configuration of the physical tile they are rendering to. Setting this display tile configuration to enabled will cause the camera to render using these custom settings instead.
-`[[Vector]]2 getViewPosition()` `setViewPosition(float x, float y)` | experimental
-`[[Vector]]2 getViewSize()` `setViewSize(float x, float y)` | experimental
+`DisplayTileConfig getCustomTileConfig()` | Gets the custom rendering configuration for this camera (see [[DisplayTileConfig]]). Cameras usually render using the tile configuration of the physical tile they are rendering to. Setting this display tile configuration to enabled will cause the camera to render using these custom settings instead.
+`Vector2 getViewPosition()` `setViewPosition(float x, float y)` | experimental
+`Vector2 getViewSize()` `setViewSize(float x, float y)` | experimental
 | `bool isSceneEnabled()` `setSceneEnabled(bool enabled)` | When set to true, will draw all 3D scene render passes for this camera. Set to true by default.
 | `bool isOverlayEnabled()` `setOverlayEnabled(bool enabled)` | When set to true, will draw all 2D overlay render passes for this camera. Set to true by default.
-| (**5.2**) `[[CameraOutput]] getOutput([int contextId])` | Returns the camera output (optionally specifying the output context when rendering on multiple contexts.
+| (**5.2**) `CameraOutput getOutput([int contextId])` | Returns the camera output (see [[CameraOutput]]), optionally specifying the output context when rendering on multiple contexts.
 
 ### Global functions
 These global functions are used to manage cameras.

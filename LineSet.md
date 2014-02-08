@@ -1,5 +1,5 @@
-> `[[module cyclops | Python-Reference#module-cyclops]]`
-> extends `[[Entity]]`
+> [[module cyclops | Python-Reference#module-cyclops]]
+> extends [[Entity]]
 > wraps [cyclops::LineSet](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_line_set.html)
 
 Defines a container of 3D line primitives. Lines are drawn as cylinders. Using this class instead of the CylinderShape class is better if:
@@ -9,7 +9,7 @@ Defines a container of 3D line primitives. Lines are drawn as cylinders. Using t
 ### Methods
 Method(s)| Description
 |---|---|
-static `create()` | Creates a new LineSet object
+static `LineSet create()` | Creates a new LineSet object
 `Line addLine()`| Creates a new line
 `removeLine(Line line)`| Removes the specified line
 
@@ -17,8 +17,8 @@ static `create()` | Creates a new LineSet object
 
 Method(s)| Description
 |---|---|
-`setStart([[Vector]]3 position)`| Sets the start position of the line
-`setEnd([[Vector]]3 position)`| Sets the end position of the line
+`setStart(Vector3 position)`| Sets the start position of the line. See [[Vector]]3.
+`setEnd(Vector3 position)`| Sets the end position of the line. See [[Vector]]3.
 `float getThickness()` `setThickness(float value)`| Gets or sets the line thickness
 
 

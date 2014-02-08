@@ -1,5 +1,5 @@
-> `[[module cyclops | Python-Reference#module-cyclops]]`
-> extends `[[Entity]]`
+> [[module cyclops | Python-Reference#module-cyclops]]
+> extends [[Entity]]
 > wraps [cyclops::SphereShape](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_sphere_shape.html)
 
 Represents a sphere shape, with a specific radius.
@@ -7,7 +7,7 @@ Represents a sphere shape, with a specific radius.
 ### Methods
 Method(s)| Description
 |---|---|
-`create(radius, subdivisions)` **static**| Returns true if an effect is set for the entity
+`SphereShape create(float radius, int subdivisions)` **static**| Returns true if an effect is set for the entity
 
 ### Examples
 

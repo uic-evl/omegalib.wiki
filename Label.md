@@ -1,13 +1,13 @@
-> `[[module omegaToolkit | Python-Reference#module-omegatoolkit]]`
-> extends `[[Widget]]`
+> [[module omegaToolkit | Python-Reference#module-omegatoolkit]]
+> extends [[Widget]]
 > wraps [omegaTookit::ui::Label](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1ui_1_1_label.html)
 
 ### Methods
 Method(s)| Description
 |---|---|
-static `Label create(Container parent)` | Creates a new Label widget 
-`getText()`, `setText(name)`| Gets or sets the label for the label
-`setColor(color)`| Sets the label color. Exaample: `label.setColor(Color('white'))`
+static `Label create(Container parent)` | Creates a new Label widget, inside the specified [[Container]].
+`string getText()`, `setText(string name)`| Gets or sets the label for the label
+`setColor(Color color)`| Sets the label color (see [[Color]]). Example: `label.setColor(Color('white'))`
 `setFont(fontName)`| Sets the label font using a `<font> <size>` string. Example: `label.setFont('fonts/arial.ttf 20')`
 
 ### Styles

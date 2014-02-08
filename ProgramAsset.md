@@ -1,4 +1,4 @@
-> `[[module cyclops | Python-Reference#module-cyclops]]`
+> [[module cyclops | Python-Reference#module-cyclops]]
 > wraps [cyclops::ProgramAsset](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_program_asset.html)
 
 Represents a Gpu program source and its associated binary code.
@@ -6,17 +6,17 @@ Represents a Gpu program source and its associated binary code.
 ### Methods
 Property| Description
 |---|---|
-`name`| 
-`vertexShaderName`| 
-`fragmentShaderName`| 
-`geometryShaderName`| 
-`embedded`| 
-`vertexShaderSource`| 
-`fragmentShaderSource`| 
-`geometryShaderSource`| 
-`geometryOutVertices`| 
-`geometryInput`| The primitive type of input elements to the geometry shader. Use the `PrimitiveType` enumeration
-`geometryOutput`| The primitive type of output elements to the geometry shader. Use the `PrimitiveType` enumeration
+`string name`| 
+`string vertexShaderName`| 
+`string fragmentShaderName`| 
+`string geometryShaderName`| 
+`bool embedded`| 
+`string vertexShaderSource`| 
+`string fragmentShaderSource`| 
+`string geometryShaderSource`| 
+`int geometryOutVertices`| 
+`PrimitiveType geometryInput`| The primitive type of input elements to the geometry shader. Use the `PrimitiveType` enumeration
+`PrimitiveType geometryOutput`| The primitive type of output elements to the geometry shader. Use the `PrimitiveType` enumeration
 
 ### Notes
 

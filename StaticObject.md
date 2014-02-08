@@ -1,5 +1,5 @@
-> `[[module cyclops | Python-Reference#module-cyclops]]`
-> extends `[[Entity]]`
+> [[module cyclops | Python-Reference#module-cyclops]]
+> extends [[Entity]]
 > wraps [cyclops::StaticObject](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_static_object.html)
 
 Represents an instance of a loaded 3D model.
@@ -7,7 +7,7 @@ Represents an instance of a loaded 3D model.
 ### Methods
 Method(s)| Description
 |---|---|
-static `create(modelName)` | Creates an object using a loaded model with the specified name
+static `StaticObject create(string modelName)` | Creates an object using a loaded model with the specified name
 
 ### Examples
 

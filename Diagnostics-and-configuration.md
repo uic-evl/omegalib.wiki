@@ -1,4 +1,4 @@
-> ``[[module omega | Python-Reference#module-omega]]``
+> [[module omega | Python-Reference#module-omega]]
 
 > **Last revision:** ver. 4.2-alpha5 - 26 August 2013
 
@@ -21,25 +21,20 @@ Reads a button setting `name` from setting section `section`. The section is sea
 If the setting is not found, the function return the specified default value. This function is useful to configure system-dependent button names in an application.
 
 ### `printChildren(node, depth)`
+Prints the tree of children of `node` up to the specified depth.
 
-Prints the tree of children of `node` up to the specified depth
-
-### `[[DisplayConfig]] getDisplayConfig()`
-returns the display configuration object.
+### `DisplayConfig getDisplayConfig()`
+returns the display configuration object. See [[DisplayConfig]]
 
 ### `listTiles()`
-
-Return a list of the names of all the tiles used by the current configuration
+Return a list of the names of all the tiles used by the current configuration.
 
 ### `toggleStereo()`
-
 Switches between mono and stereo rendering mode on systems with stereo rendering support.
 
 
 ### `printObjCounts()`
-
-Prints a list and count of currently allocated refcounted objects
+Prints a list and count of currently allocated refcounted objects.
 
 ### `printModules()`
-
-Lists the modules currently active in the application
+Lists the modules currently active in the application.

@@ -1,9 +1,9 @@
-> ``[[module omega | Python-Reference#module-omega]]``
+> [[module omega | Python-Reference#module-omega]]
 > wraps [omega::DisplayConfig](http://omegalib.googlecode.com/svn/refdocs/trunk/html/structomega_1_1_display_config.html) 
 
 > **Last revision:** ver. 4.2-alpha5 - 26 Aug 2013
 
-Represents the currently active display configuration. The configuration can be accessed through the global function `[[DisplayConfig]] getDisplayConfig()`
+Represents the currently active display configuration. The configuration can be accessed through the global function `DisplayConfig getDisplayConfig()`
 
 | Property | Description |
 |---|---|

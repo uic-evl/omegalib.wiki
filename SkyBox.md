@@ -1,12 +1,12 @@
-> `[[module cyclops | Python-Reference#module-cyclops]]`
+> [[module cyclops | Python-Reference#module-cyclops]]
 > wraps [cyclops::Skybox](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_skybox.html)
 
-Defines a sky box for the scene, using a cube map texture
+Defines a sky box for the scene, using a cube map texture.
 
 ### Methods
 Method(s)| Description
 |---|---|
-`loadCubeMap(path, extension)`| loads a cube map using a set of six textures contained in the specified path
+`loadCubeMap(string path, string extension)`| loads a cube map using a set of six textures contained in the specified path.
 
 ### Examples
 

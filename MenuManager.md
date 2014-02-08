@@ -1,4 +1,4 @@
-> `[[module omegaToolkit | Python-Reference#module-omegatoolkit]]`
+> [[module omegaToolkit | Python-Reference#module-omegatoolkit]]
 > wraps the [omegaTookit::ui::MenuManager](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1ui_1_1_menu_manager.html)
 
 Offers a simple to use menu system to control applications.
@@ -6,9 +6,9 @@ Offers a simple to use menu system to control applications.
 ### Methods
 Method(s)| Description
 |---|---|
-static `createAndInitialize()` | Creates a new instance of the MenManager and initializes it
-`createMenu(name)`| Creates a new menu and returns it
-`setMainMenu(menu)`, `getMainMenu()`| Gets or Sets the main menu (it will be opened when a system-specific key or button will be pressed
+static `MenuManager createAndInitialize()` | Creates a new instance of the MenManager and initializes it
+`Menu createMenu(name)`| Creates a new menu and returns it. See [[Menu]].
+`setMainMenu(Menu menu)`, `Menu getMainMenu()`| Gets or Sets the main menu (it will be opened when a system-specific key or button will be pressed). See [[Menu]]
 
 ### Examples
 

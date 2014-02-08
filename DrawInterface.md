@@ -1,4 +1,4 @@
-> ``[[module omega | Python-Reference#module-omega]]``
+> [[module omega | Python-Reference#module-omega]]
 > wraps [omega::DrawInterface](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_1_1_draw_interface.html)
 > **EXPERIMENTAL**
 

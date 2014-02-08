@@ -2,16 +2,16 @@
 
 > **<font color="red">NOTE:</font>** Methods marked as **v5.x** are available only to omegalib version 5.x and above.
 
-> `[[module cyclops | Python-Reference#module-cyclops]]`
-> extends `[[Uniforms]]`
+> [[module cyclops | Python-Reference#module-cyclops]]
+> extends [[Uniforms]]
 
 Contains visual properties for an entity. Visual properties set through a material are applied after an effect definition, and override properties specified in the effect. See [the effect and material reference page](EffectReference) for more information.
 
 ### Methods
 Method(s)| Description
 |---|---|
-`[[Material]] create()` **static**| creates a new material object
-`setColor([[Color]] diffuse, [[Color]] emissive)`| Sets the diffuse and emissive colors for this material. After calling `setColor`, the passed colors will **override** any color definition specified in the entity effect.
+`Material create()` **static**| creates a new material object.
+`setColor(Color diffuse, Color emissive)`| Sets the diffuse and emissive colors for this material. After calling `setColor`, the passed colors will **override** any color definition specified in the entity effect. See [[Color]].
 `reset()`| Resets all material properties to their default values. Colors and transparency will switch back to their default values (that is, whatever is specified in the entity effect. Uniforms attached to the material will not be deleted by this call. To delete uniforms, call `removeAllUniforms`.
 `parse(string definiton)`| 
 `setProgram(string program)`| Sets the shading program to be used by this material. See the Material Programs section below for a list of default programs. An empty string switches to the fixed-function pipeline for this material.
@@ -30,7 +30,7 @@ Method(s)| Description
 `setDiffuseTexture(String texture)`, `String getDiffuseTexture()`| 
 `setNormalTexture(String texture)`, `String getNormalTexture()`| 
 **v5.0** `setTexture(String texture, int stage, String uniform)` | Attaches a texture to a custom texture state, and sets a shader uniform to point to it. See [This Example for Python Multitexturing](https://github.com/omega-hub/cyclops/blob/master/examples/python/multitexture.py)
-**v5.2** `setCamera([[Camera]] cam)`, `[[Camera]] getCamera()` | Sets or gets the camera that will draw this material. If no camera is specified all cameras will draw this material.
+**v5.2** `setCamera(Camera cam)`, `Camera getCamera()` | Sets or gets the [[Camera]] that will draw this material. If no camera is specified all cameras will draw this material.
 
 ### Constants
 Constant | Description

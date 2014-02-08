@@ -1,12 +1,12 @@
 > **Last revision:** ver. 5.2-alpha1 - 10 December 2013
 
-> ``[[module omega | Python-Reference#module-omega]]``
+> [[module omega | Python-Reference#module-omega]]
 > wraps [omega::PixelData](http://omegalib.googlecode.com/svn/refdocs/trunk/html/structomega_1_1_pixel_data.html)
  
 ### Methods
 Method(s)| Description
 |---|---|
-**static** `[[PixelData]] create(int width, int height, Format fmt)` | Creates a new pixel data object. For format, see bottom of this page.
+**static** `PixelData create(int width, int height, Format fmt)` | Creates a new pixel data object. For format, see bottom of this page.
 `getWidth()`, `getHeight()`| Returns the width and height in pixels of the specified image
 `beginPixelAccess()` | Starts reading / writing pixels. The pixel access methods are available only after this call.
 `endPixelAccess()` | Stops reading / writing pixels.

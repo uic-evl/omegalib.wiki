@@ -1,4 +1,4 @@
-> ``[[module omega | Python-Reference#module-omega]]``
+> [[module omega | Python-Reference#module-omega]]
 
 > **Last revision:** ver. 4.1-alpha6 - 19 Jul 2013
 
@@ -7,7 +7,7 @@ Implements a mission control client. Mission control is a protocol used to commu
 ### Methods
 Method(s)| Description
 |---|---|
-| static `[[MissionControlClient]] create()` | Creates a new mission control client.
+| static `MissionControlClient create()` | Creates a new mission control client.
 | `connect(string host, int port)` | Connects to a mission control server on the specified host and port. The default port used by mission control servers is 22500.
 | `dispose()` | Shuts down the client
 | `setName(string name)`, `string getName()` | Sets or gets this connection's name. The connection name may be used in log information to identify the client.

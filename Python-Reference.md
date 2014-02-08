@@ -46,7 +46,7 @@ omegaToolkit is a utility module for omegalib. It exposes some non-core function
 ||||
 ---|---|---
 | **General**			| 				|
-[[omegaToolkit Functions]]	|[[ToolkitUtils]]		|[[PortholeService]]
+[[ToolkitUtils]]	|		|
 [[ImageBroadcastModule]]	|				|
 | **GUI**			| 				|
 [[Container3dSettings]]		|[[UiModule]]			|[[WidgetFactory]]

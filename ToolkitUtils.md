@@ -1,4 +1,4 @@
-> `[[module omegaToolkit | Python-Reference#module-omegatoolkit]]`
+> [[module omegaToolkit | Python-Reference#module-omegatoolkit]]
 > wraps [omegaTookit::ToolkitUtils](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1_toolkit_utils.html) 
 
 Offers some generic utility static functions.
@@ -8,7 +8,7 @@ Method(s)| Description
 |---|---|
 static `createInteractor(setting)` | Creates an interactor object from a setting object
 static `setupInteractor(settingName)` | Creates an interactor object from a setting name
-static `getKinectDepthCameraImage()` | If a kinect service is running, this method returns a depth camera image as a `PixelData` object. Returns `None` if no kinect service is active
+static `getKinectDepthCameraImage()` | If a kinect service is running, this method returns a depth camera image as a [[PixelData]] object. Returns `None` if no kinect service is active
 
 ### Examples
 

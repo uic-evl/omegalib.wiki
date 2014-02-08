@@ -1,2 +1,2 @@
-> `[[module omegaToolkit | Python-Reference#module-omegatoolkit]]`
+> [[module omegaToolkit | Python-Reference#module-omegatoolkit]]
 

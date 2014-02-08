@@ -1,7 +1,7 @@
 > **Last revision:** ver. 4.3.1 - 15 October 2013
 
-> `[[module omegaToolkit | Python-Reference#module-omegatoolkit]]`
-> extends `[[Widget]]`
+> [[module omegaToolkit | Python-Reference#module-omegatoolkit]]
+> extends [[Widget]]
 > wraps the [omegaTookit::ui::Container](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1ui_1_1_container.html)
 
 Base class for GUI container elements
@@ -10,13 +10,13 @@ Base class for GUI container elements
 Method(s)| Description
 |---|---|
 static `Container create(Layout layout, Container parent)` | Creates a new container widget with the specified layout
-`get3dSettings()`| Returns the container 3d settings for the container
-`setPixelOutputEnabled(bool)` `isPixelOutputEnabled()`| Sets pixel output for the container. When enabled, the container will render to a pixel buffer instead of the screen
-`getPixels()`| Returns the pixel data from the container when pixel output is enabled. Returned object is of `PixelData` type
-`addChild(Widget child)`| Adds a child to this container
-`removeChild(Widget child)`| Removes a child from this container
-`getChildByIndex(int)`| Returns a child by index. Returns `None` if index is invalid.
-`getChildByName()`| Returns a child by name. Returns `None` if name is invalid.
+`Container3Settings get3dSettings()`| Returns the container 3d settings for the container. See [[Container3dSettings]].
+`setPixelOutputEnabled(bool)` `bool isPixelOutputEnabled()`| Sets pixel output for the container. When enabled, the container will render to a pixel buffer instead of the screen
+`PixelData getPixels()`| Returns the pixel data from the container when pixel output is enabled. See [[PixelData]].
+`addChild(Widget child)`| Adds a child [[Widget]] to this container
+`removeChild(Widget child)`| Removes a child [[Widget]] from this container
+`Widget getChildByIndex(int)`| Returns a child [[Widget]] by index. Returns `None` if index is invalid.
+`Widget getChildByName()`| Returns a child [[Widget]] by name. Returns `None` if name is invalid.
 `int getNumChildren()` | Returns the number of children of this container
 `bool isClippingEnabled()`, `setClippingEnabled(bool enabled)` | Gets or sets container clipping mode. If cliping is enabled, children widgets outside of the container bounds are not drawn.
 **Layout**| 

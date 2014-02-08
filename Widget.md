@@ -1,6 +1,6 @@
 > **Last revision:** ver. 5.1 - 2 December 2013
 
-> `[[module omegaToolkit | Python-Reference#module-omegatoolkit]]`
+> [[module omegaToolkit | Python-Reference#module-omegatoolkit]]
 > wraps [omegaTookit::ui::Widget](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1ui_1_1_widget.html)
  
 Base class for GUI elements
@@ -9,8 +9,8 @@ Base class for GUI elements
 Method(s)| Description
 |---|---|
 `setVisible(bool visible)`, `bool isVisible()`| Gets or sets the visibility for the widget
-`setPosition([[Vector]]2 position)`, `[[Vector]]2 getPosition()`| Gets or sets the widget position in pixels
-`[[Vector]]2 getSize()`, `'setSize([[Vector]]2 size)`| Gets or sets the size of the widget in pixels
+`setPosition(Vector2 position)`, `Vector2 getPosition()`| Gets or sets the widget position in pixels (see [[Vector]]2).
+`Vector2 getSize()`, `'setSize(Vector2 size)`| Gets or sets the size of the widget in pixels (see [[Vector]]2).
 `float getScale()`, `setScale(float scale)` | Sets the widget scale. Scale controls the visual appearance of a widget without changing its actual size or forcing a layout refresh of the widget container. Scale is indicated as a proportion of the current widget size.
 `float getRotation()`, `setRotation(float degrees)` | Gets or sets a widget rotation in degrees
 `int getWidth()`, `'setWidth(int value)`| Gets or sets the widget width
@@ -20,13 +20,13 @@ Method(s)| Description
 `setStyle(style)`| Sets one or more widget styles as `key: value` pairs
 `setStyleValue(style, value)`| Sets the value for a single style key
 `setFillEnabled(bool value)`|
-`setFillColor([[Color]] color)`|
+`setFillColor(Color color)`| Sets the foll [[Color]] for the widget area.
 `refresh()`| Forces a widget refresh
-`hitTest([[Vector]]2 position)`| Checks if the specified pixel position lies within the widget area
+`hitTest(Vector2 position)`| Checks if the specified pixel position lies within the widget area. (see [[Vector]]2).
 `setUIEventCommand(string command)`| Sets the command to be invoked when events happen in the widget area (like clicks or value changes)
-`WidgetLayer getLayer()`, `setLayer(WidgetLayer value)`| Gets or sets the layer for the widget. Layers influence the drawing order of widgets within the same container
-`[[Vector]]2 transformPoint([[Vector]]2 point)`| Transforms a point from global pixel coordinates to local pixel coordinates in the widget space. 
-`setCenter([[Vector]]2 point)`, `[[Vector]]2 getCenter()`| Gets or Sets the widget position by it center
+`WidgetLayer getLayer()`, `setLayer(WidgetLayer value)`| Gets or sets the [[WidgetLayer]] for the widget. Layers influence the drawing order of widgets within the same container
+`Vector2 transformPoint([[Vector]]2 point)`| Transforms a point from global pixel coordinates to local pixel coordinates in the widget space. (see [[Vector]]2).
+`setCenter(Vector2 point)`, `Vector2 getCenter()`| Gets or Sets the widget position by it center. (see [[Vector]]2).
 `setAlpha(float value)` `float getAlpha()`| Gets or sets the transparency of the widget. Blendng must be enabled through `setBlendMode`
 `setBlendMode(WidgetBlendMode value)` `WidgetBlendMode setBlendMode()`| Gets or sets the blend mode for the widget
 `setUpdateCommand(string cmdstring)` `string getUpdateCommand()`| Gets or specified an update command to be executed for each update cycle on the widget. Example: <code> widget.setUpdateCommand("print('widget updated')") </code>
@@ -35,10 +35,10 @@ Method(s)| Description
 `setDraggable(bool value)`, `bool isDraggable()` |
 `setPinned(bool value)`, `bool isPinned()` | When a widget is pinned, its position will remain fixed with respect to its container. Pinning widgets is useful to make container draggable only on a sub-section represented by the pinned widget.
 **Navigation**|
-`[[Widget]] getHorizontalNextWidget()`, `setHorizontalNextWidget([[Widget]] w)` | Gets or sets the widget that will be selected when the user presses the right arrow on this widget.
-`[[Widget]] getHorizontalPrevWidget()`, `setHorizontalPrevWidget([[Widget]] w)` | Gets or sets the widget that will be selected when the user presses the left arrow on this widget.
-`[[Widget]] getVerticalNextWidget()`, `setVerticalNextWidget([[Widget]] w)` | Gets or sets the widget that will be selected when the user presses the down arrow on this widget.
-`[[Widget]] getVerticalPrevWidget()`, `setVerticalPrevWidget([[Widget]] w)` | Gets or sets the widget that will be selected when the user presses the up arrow on this widget.
+`Widget getHorizontalNextWidget()`, `setHorizontalNextWidget(Widget w)` | Gets or sets the widget that will be selected when the user presses the right arrow on this widget.
+`Widget getHorizontalPrevWidget()`, `setHorizontalPrevWidget(Widget w)` | Gets or sets the widget that will be selected when the user presses the left arrow on this widget.
+`Widget getVerticalNextWidget()`, `setVerticalNextWidget(Widget w)` | Gets or sets the widget that will be selected when the user presses the down arrow on this widget.
+`Widget getVerticalPrevWidget()`, `setVerticalPrevWidget(Widget w)` | Gets or sets the widget that will be selected when the user presses the up arrow on this widget.
 `bool isNavigationEnabled()`, `setNavigationEnabled(bool enabled)` | Enables key-based widget navigation on this widget, or checks its state.
 
 ### Widget layers
