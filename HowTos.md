@@ -171,6 +171,13 @@ Given a `Vector3f trackerPosition`, you can convert it to the world reference fr
 This is likely due to your obj model using **per-vertex colors**. The OpenSceneGraph obj loader does not like per-vertex colors. The typical solution is to use per-face colors instead. An easy way to do this is to open your mesh in a tool like MeshLab and use Filters > Color Creation and Processing > Vertex Colors to Face Colors
 When saving the new obj **make sure you disable colors** in the vertex attributes section.
 
+### "My model takes a long time to load: the log shows 'Optimizing Model'"
+> **Added:** ver. 5.2 - 18 Feb 2014
+
+Model optimization may take a long time for complex or large models. You have two solutions:
+- Disable model optimizations setting the `optimize` property of [[ModelInfo]] to `False`. This may have an impact in rendering performance for the model
+- Pre-optimize the model using the OpenSceneGraph osgconv tool.
+
 ### "When I load and obj file with textures, the object looks textured but the texture moved in weird ways"
 > **Added:** ver. 4.3 - 02 October 2013
 
@@ -191,6 +198,15 @@ For example, to enable depth partitioning and create two partitions, one for nea
 	queueCommand(`:depthpart on 1000`)
 ```
 
+---------------------------------------------------------------------------------------------------
+# OSX
+Omegalib has been tested with OSX versions 10.7 and 10.9 (Mavericks). In Mavericks, you may need to do some troubleshooting on multi monitor setups (see following section)
+
+## Troubleshooting
+### "In Mavericks, when running on multiple displays my omegalib window disappears at startup."
+> **Added:** ver. 5.2 - 18 February 2013
+This is due to an unresolved bug in both XQuartz and Mavericks. Only known solution currently is to *disable the creation of one Space per display in system settings*.
+See this bug report for more information: https://discussions.apple.com/message/23487884#23487884
 
 
 ---------------------------------------------------------------------------------------------------
