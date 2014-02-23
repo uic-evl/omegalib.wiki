@@ -13,10 +13,14 @@ Omegalib versions are identified by a major, minor and release number:
 - Tracked object auto-hide timeout.
 - Improved secondary camera output, and added methods to python API to customize secondary cameras
 - added the ``olaunch`` python command, to spawn new processes from a script. 
+- fixes to external project support on OSX
+- added mcsend python script
+- various minor bug fixes
 
 **cyclops**
 - Added per-camera materials.
 - Added per-camera layers.
+- fixes to Entity getPiece 
 
 **omegaVtk**
 - Vtk python scripting now works on all platforms (Windows/Linux/OSX)
