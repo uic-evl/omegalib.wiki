@@ -6,7 +6,10 @@ Omegalib versions are identified by a major, minor and release number:
 - Releases are incremental updates to a specific version. All the features of an omegalib version are typically released in a few steps, to preview features, testing, or fixing bugs and regressions.
 
 -------------------------------------------------------------------------------
-## omegalib v5.2 (current developer version)
+**NOTE:** for versions after 5.2, release notes will appear in the **Releases** github tab
+
+-------------------------------------------------------------------------------
+## omegalib v5.2
 ### Notes
 ### Major Changes
 **omega**
