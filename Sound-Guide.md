@@ -127,14 +127,16 @@ systemConfig = "system/desktop-sound.cfg";
 2. Configure the sound parameters in 'desktop-sound.cfg': 
   ```
 // Approx. line 100
-// If you are running a sound server on the same machine as Omegalib, the only change you may have to make is disabling the asset cache if you are not running a local asset cache server
+// If you are running a sound server on the same machine as Omegalib, the only change
+// you may have to make is disabling the asset cache if you are not running a local asset cache server
 sound:
 {
 	soundServerIP = "127.0.0.1";
 	soundServerPort = 57120;
 	soundServerVolume = 0;
 
-	assetCacheEnabled = false;
+	assetCacheEnabled = false; (default: true)
+	assetCachePort = 22500; (default: 22500)
 
 	volumeScale = 0.5;
 
@@ -338,4 +340,3 @@ unavailable':
 If your application launches and locks up at 'Connected: setting cache': 
  * Try opening your system/desktop.cfg (or system/desktop-sound.cfg) and adding the line
 *assetCacheEnabled = false;* to the "sound:" section of the config
-
