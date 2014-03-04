@@ -31,7 +31,7 @@ Required:
   ```
   // This specifies the base directory of all sounds
   // Note: make sure the path ends with a '/'
-  var soundPath = "/Users/evldemo/sounds"; 
+  var soundPath = "/Users/evldemo/sounds/"; 
   ```
 
 4. Create a batch script to run the server
