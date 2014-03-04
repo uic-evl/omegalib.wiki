@@ -44,7 +44,17 @@ Required:
   REM Path to SuperCollider configuration script
   sclang.exe "C:/SoundServer/cave2_osc_desktop.scd"
   ```
-5. Run SoundServer.bat to start the sound server!
+5. Run SoundServer.bat to start the sound server! You should see the following message in the terminal:
+  ```
+
+
+
+ +++++ !!! CAVE2 (DESKTOP DEVELOPMENT) AUDIO SERVER IS LOADED !!! +++++
+
+
+
+  The file path 'C:/SoundServer/sounds/' will be pre-pended to all loaded sounds.
+  ```
 
 ### Installing SuperCollider on OSX for CAVE2 Desktop Development
 
@@ -65,16 +75,29 @@ Required:
   ```
 4. Add cave2_osc_desktop.scd to SuperCollider's startup file:
    - Go to "/Users/userName/Library/Application Support/SuperCollider/"
-   - Edit the startup.scd file (you may need to create it)
+   - Add the following to startup.scd file (you may need to create it)
 
-startup.scd:
-```
-//boot server on application load
-s.boot;
+  ```
+  //boot server on application load
+  s.boot;
 
-//load audio server on load 
-s.doWhenBooted({thisProcess.interpreter.executeFile("/Users/userName/SoundServer/cave2_osc_desktop.scd")});
-```
+  //load audio server on load 
+  s.doWhenBooted({thisProcess.interpreter.executeFile("/Users/userName/SoundServer/cave2_osc_desktop.scd")});
+  ```
+
+5. Run SuperCollider. You should see the following message in SuperCollider's terminal window:
+
+  ```
+
+
+
+ +++++ !!! CAVE2 (DESKTOP DEVELOPMENT) AUDIO SERVER IS LOADED !!! +++++
+
+
+
+  The file path '/Users/userName/sounds/' will be pre-pended to all loaded sounds.
+  ```
+
 ### Setting up the Asset Cache Server to automatically transfer sound files
 
 Omicron's AssetCacheService allows the transfer of assets from an Omicron/Omegalib application to a target machine running an AssetCacheServer - in this case to the CAVE2 sound server. If you are running a local sound server for desktop development, it may be easier to copy the files manually to you sound server directory as this currently requires building Omicron from source.
