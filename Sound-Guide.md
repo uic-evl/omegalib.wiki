@@ -1,4 +1,4 @@
-> **Last revision:** ver. 5.2-alpha3 - 4 February 2013
+> **Last revision:** ver. 5.2-alpha3 - 4 March 2014
 
 **DEPRECATION NOTE**: On windows, you can use the [scsound module](https://github.com/omega-hub/scsound) to easily setup and enable omegalib sounds support. Just enable the scsound module in the omegalib cmake configuration.
 
@@ -28,29 +28,53 @@ Required:
 3. Configure the sound server:
    - Line 18 of 'cave2_osc_desktop.scd' specifies the root directory sounds will be placed
    - This is the default for CAVE2. Change this to "C:/SoundServer/sounds/"
-```
-// This specifies the base directory of all sounds
-// Note: make sure the path ends with a '/'
-var soundPath = "/Users/evldemo/sounds"; 
-```
+  ```
+  // This specifies the base directory of all sounds
+  // Note: make sure the path ends with a '/'
+  var soundPath = "/Users/evldemo/sounds"; 
+  ```
 
 4. Create a batch script to run the server
    - Create a file called 'SoundServer.bat', open in a text editor, and type the following:
-```
-@echo Off
-REM Path to local SuperCollider Install
-cd "C:\Program Files (x86)\SuperCollider-3.6.3"
-
-REM Path to SuperCollider configuration script
-sclang.exe "C:/SoundServer/cave2_osc_desktop.scd"
-```
+  ```
+  @echo Off
+  REM Path to local SuperCollider Install
+  cd "C:\Program Files (x86)\SuperCollider-3.6.3"
+  
+  REM Path to SuperCollider configuration script
+  sclang.exe "C:/SoundServer/cave2_osc_desktop.scd"
+  ```
 5. Run SoundServer.bat to start the sound server!
 
 ### Installing SuperCollider on OSX for CAVE2 Desktop Development
 
-1. Magic
-2. Done
+Required:
+ * SuperCollider ([[http://supercollider.sourceforge.net/downloads/]])
+ * CAVE2 Desktop Development Configuration ([[https://github.com/uic-evl/cave2-audio-server/blob/master/cave2_osc_desktop.scd]])
 
+1. Download the required files and install SuperCollider.
+   - For 'cave2_osc_desktop.scd', click 'view raw' to download.
+2. Create a directory to be the sound server root (such as /Users/userName/SoundServer/) and place 'cave2_osc_desktop.scd' in that directory.
+3. Configure the sound server:
+   - Line 18 of 'cave2_osc_desktop.scd' specifies the root directory sounds will be placed
+   - This is the default for CAVE2. Change this to "/Users/userName/sounds/"
+  ```
+  // This specifies the base directory of all sounds
+  // Note: make sure the path ends with a '/'
+  var soundPath = "/Users/userName/sounds/"; 
+  ```
+4. Add cave2_osc_desktop.scd to SuperCollider's startup file:
+   - Go to "/Users/userName/Library/Application Support/SuperCollider/"
+   - Edit the startup.scd file (you may need to create it)
+
+startup.scd:
+```
+//boot server on application load
+s.boot;
+
+//load audio server on load 
+s.doWhenBooted({thisProcess.interpreter.executeFile("/Users/userName/SoundServer/cave2_osc_desktop.scd")});
+```
 ### Setting up the Asset Cache Server to automatically transfer sound files
 
 Omicron's AssetCacheService allows the transfer of assets from an Omicron/Omegalib application to a target machine running an AssetCacheServer - in this case to the CAVE2 sound server. If you are running a local sound server for desktop development, it may be easier to copy the files manually to you sound server directory as this currently requires building Omicron from source.
@@ -62,7 +86,7 @@ If you are connecting to the CAVE2 audio server, this setup has been done for yo
 ### Configuring Omegalib to connect to a CAVE2 Sound Server
 
 1. Open default.cfg in your Omegalib install and uncomment a sound enabled configuration (like desktop-sound.cfg)
-```
+  ```
 config:
 {
 //systemConfig = "system/desktop.cfg";
@@ -75,10 +99,10 @@ systemConfig = "system/desktop-sound.cfg";
 //systemConfig = "system/test-wand-emulation.cfg";
 //systemConfig = "system/test-tracker.cfg";
 };
-```
+  ```
 
 2. Configure the sound parameters in 'desktop-sound.cfg': 
-```
+  ```
 // Approx. line 100
 // If you are running a sound server on the same machine as Omegalib, you should not have to make any changes.
 sound:
@@ -100,7 +124,7 @@ sound:
 	menuSoundMix = 0.0;	// 0.0 to 1.0
 	menuSoundReverb = 0.0;	// 0.0 to 1.0
 };
-```
+  ```
 
 ### Adding sounds to an Omegalib Application
  * Full documentation: [Omicron SoundAPI Reference](https://github.com/uic-evl/omicron/wiki/SoundAPIReference)
