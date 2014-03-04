@@ -127,15 +127,17 @@ systemConfig = "system/desktop-sound.cfg";
 2. Configure the sound parameters in 'desktop-sound.cfg': 
   ```
 // Approx. line 100
-// If you are running a sound server on the same machine as Omegalib, you should not have to make any changes.
+// If you are running a sound server on the same machine as Omegalib, the only change you may have to make is disabling the asset cache if you are not running a local asset cache server
 sound:
 {
 	soundServerIP = "127.0.0.1";
 	soundServerPort = 57120;
 	soundServerVolume = 0;
-	
+
+	assetCacheEnabled = false;
+
 	volumeScale = 0.5;
-	
+
 	// Remember these paths are appended to the root sound directory specified by the sound server
 	showMenuSound = "menu_sounds/menu_load.wav";
 	hideMenuSound = "menu_sounds/menu_closed.wav";
