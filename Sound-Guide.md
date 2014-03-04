@@ -27,7 +27,7 @@ Required:
 2. Create a directory to be the sound server root (such as C:\SoundServer) and place 'cave2_osc_desktop.scd' in that directory.
 3. Configure the sound server:
    - Line 18 of 'cave2_osc_desktop.scd' specifies the root directory sounds will be placed
-   - This is the default for CAVE2. Change this to "C:/SoundServer/sounds/"
+   - Below is the default for CAVE2. Change this to "C:/SoundServer/sounds/"
   ```
   // This specifies the base directory of all sounds
   // Note: make sure the path ends with a '/'
@@ -67,11 +67,11 @@ Required:
 2. Create a directory to be the sound server root (such as /Users/userName/SoundServer/) and place 'cave2_osc_desktop.scd' in that directory.
 3. Configure the sound server:
    - Line 18 of 'cave2_osc_desktop.scd' specifies the root directory sounds will be placed
-   - This is the default for CAVE2. Change this to "/Users/userName/sounds/"
+   - Below is the default for CAVE2. Change this to "/Users/userName/sounds/"
   ```
   // This specifies the base directory of all sounds
   // Note: make sure the path ends with a '/'
-  var soundPath = "/Users/userName/sounds/"; 
+  var soundPath = "/Users/evldemo/sounds/"; 
   ```
 4. Add cave2_osc_desktop.scd to SuperCollider's startup file:
    - Go to "/Users/userName/Library/Application Support/SuperCollider/"
