@@ -15,3 +15,4 @@ static `Button create(Container parent)` | Creates a new button widget inside th
 `bool isRadio()`, `bool setRadio(value)`| Gets or sets the radio button mode for this button. When multiple radio buttons exist in the same container, only one of them can be checked.
 `setIcon(PixelData icon)`, `PixelData getIcon()`| Gets or sets the button icon (as a [[PixelData]] object)
 `Image getImage()`| Gets a reference to the internal [[Image]] widget used to display the button icon
+`Label getLabel()` | gets the internal [[Label]] Widget used to display the button label.
