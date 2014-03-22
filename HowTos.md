@@ -260,3 +260,12 @@ For example:
 After the first build, it is possible to speed up successive builds by unloading projects in the 3rdparty folder. These dependencies need to be built only once per configuration, so they can be disabled after the first build. This way, the build system won't have to go through them to check if they are up to date. 
 <p align="middle"><img src="http://omegalib.googlecode.com/svn/wiki/UnloadProjects.png" width="300"/></p><p align="middle">
 *^To unload third party projects, right-click on the 3rdparty folder and select "Unload Projects in Solution Folder"^*
+
+
+# Visual Studio 2013
+## FAQ
+### "Can I compile omegalib with Visual Studio 2013?"
+> **Added:** ver. 5.3 - 21 March 2014
+
+Short answer: No
+Long Answer: some parts of omegalib do compile with Visual Studio 2013, but most modules do not. If you want to use Visual Studio 2013, the best way to go is to generate a Visual Studio 2010 project and open in in VS2013, being careful of saying no to the prompt that asks if we want to convert projects to use the vs2013 toolset. After saving the solution, the solution file (but not the toolset) will be converted to Visual Studio 2013, so you will be able to use it like a normal VS2013 solution. The only caveat is that you need to have the visual studio 2012 toolset installed for this to work. Installing VS2012 express should be enough. You can also probably just install the Windows 7.0 SDK (http://www.microsoft.com/en-us/download/details.aspx?id=3138), which contains the full vs2010 c++ compiler suite, but this solution has not been tested.
