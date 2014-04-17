@@ -4,6 +4,15 @@
 
 These functions control execution and can be used to start stop and clean scripts, and to execute deferred code.
 
+### (v5.3) `setClearColor(Color c)`
+Sets the color used to clear the frame buffer. See [Color]
+
+### (v5.3) `clearColor(bool enabled)`
+Enables or disables color buffer clearing at the beginning of each frame
+
+### (v5.3) `clearDepth(bool enabled)`
+Enables or disables depth buffer clearing at the beginning of each frame
+
 ### `oexit()`
 
 Exits the application
