@@ -1,6 +1,6 @@
 > [[module omega | Python-Reference#module-omega]]
 
-> **Last revision:** ver. 5.2-alpha3 - 3 February 2014
+> **Last revision:** ver. 5.3-alpha3 - 17 April 2014
 
 These functions control execution and can be used to start stop and clean scripts, and to execute deferred code.
 
