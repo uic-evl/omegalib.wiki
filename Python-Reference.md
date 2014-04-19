@@ -15,6 +15,8 @@ You have two ways to start a script using orun:
 
 To stop an orun program, press esc, type `oexit()` or `:q` or press control-C (on linux) at the orun console, or run `orun -K` on another terminal.
 
+**v5.3** orun also support the -x option to specify a script command that should run right after the script is loaded. This is useful to load customization modules or to specify arguments for the script.
+
 ## omegalib Python Reference
 ### module `omega`
 `omega` contains all the core functionality of omegalib like scene graph management and event handling. It also offers a few utility functions to manage verious aspects of an omegalib application. omega is always imported by default in omegalib applications, so you do not need to write any `import` statement to access its classes and functions.
