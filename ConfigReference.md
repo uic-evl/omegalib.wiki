@@ -47,7 +47,7 @@ The display configuration section describes the display system geometry, resourc
 - `"Equalizer"`: Uses Equalizer to manage the display system.
 - `verbose` (bool, default `false`) - when set to true, the Display system will output additional diagnostic messages during startup and shutdown.
 - `geometry` (String, required) - sets the geometry class of this display system (Supported values in omegalib 3.0 and higher are `Planar`, `Cylindrical`, and `Custom`)
-- `numTiles`
+- `numTiles` (int array) - two values specifying the number of tiles in the system in the format [columns, rows]. I.e. `numTiles = [3, 2];` is used to describe a system with three columns and two rows of tiles.
 - `referenceTile`
 - `referenceOffset`
 - `tileSize`
