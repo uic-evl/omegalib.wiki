@@ -62,12 +62,25 @@ The display configuration section describes the display system geometry, resourc
 - `fullscreen` (bool) - enable fullscreen for all tiles. When set to true also disables window borders.
 - `borderless` (bool) - Disable window borders for all tiles (unless specified in tile configuration)
 - `disableConfigGenerator`
-- `nodeLauncher`
-- `nodeKiller`
+- `nodeLauncher` (string) - the comand used to launch slave instances in a cluster configuration. See sectionbelow for more information.
+- `nodeKiller` (string) the command used to kill slave instances in a cluster configuration. See section below for more information.
 - `basePort`
 - `launcherInterval`
 - `enableSwapSync` (bool) - when set to `true` all tiles in a cluster configuration will swap-sync
 - `tiles` (section) - This configuration section contains one or more node configuration entries
+
+#### Node launcher and Node killer commands
+The `nodeLauncher` and `nodeKiller` commands are used to respectively start and stop slave instances of omegalib in a cluster configuration. For instance, for a linux cluster config (assuming you can password-less ssh into the remote nodes from the head node), you probably want to use these lines:
+```
+nodeLauncher = "ssh -n %h cd %d; %c";
+nodeKiller = "ssh -n %h killall %c";
+```
+
+Note that the following substitutions are performed on those strings:
+%h -> host name
+%d -> executable directory
+%c -> executable name
+
 
 #### Node Configuration
 The `display` `tiles` section contains the configuration of all the tiles in the display system. tiles are grouped by node. Each node represents a machine that is physically connected to a set of tiles in the display system.
