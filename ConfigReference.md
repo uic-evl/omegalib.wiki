@@ -77,9 +77,9 @@ nodeKiller = "ssh -n %h killall %c";
 ```
 
 Note that the following substitutions are performed on those strings:
-%h -> host name
-%d -> executable directory
-%c -> executable name
+- %h -> host name
+- %d -> executable directory
+- %c -> executable name
 
 
 #### Node Configuration
