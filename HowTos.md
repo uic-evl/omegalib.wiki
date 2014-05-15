@@ -198,6 +198,50 @@ For example, to enable depth partitioning and create two partitions, one for nea
 	queueCommand(`:depthpart on 1000`)
 ```
 
+### 'How do I add the system menu to a C++ application?'
+Original question from David Barnes:
+>Python scripts seem to be able to get a system menu that has things like stereo on/off, navigation speed scale, volume control etc. How do I create this system menu from a C++ class?
+
+Standalone C++ application are by default as streamlined as possible, so they do not initialize a menu system or include the standard system menu that you see in python applications. But you can load the system menu manually if you need it.
+
+The system menu in implemented in a python script (`default_init.py`: https://github.com/uic-evl/omegalib/blob/master/default_init.py), and uses the `omegaToolkit` widget library to create the menu.
+
+To run this script from a C++ omegalib application do the following:
+
+**Link the omegaToolkit library to your executable:** add omegaToolkit to the `target_link_libraries` command in the executable CMakeLists.txt:
+
+**The following code is an example minimal C++ app with a system menu:** If you run this it will only display the system menu. You can take the code in the `initialize` method to load the system menu in your own application. 
+```
+#include <omega.h>
+#include <omegaToolkit.h>
+
+using namespace omega;
+
+class MenuApplication: public EngineModule
+{
+public:
+    virtual void initialize()
+    {
+        // Initialize the omegaToolkit python API
+        omegaToolkitPythonApiInit();
+        
+        PythonInterpreter* pi = SystemManager::instance()->getScriptInterpreter();
+        
+        // Run the system menu script
+        pi->runFile("default_init.py", 0);
+        
+        // Call the function from the script that will setup the menu.
+        pi->eval("_onAppStart()");
+    }
+};
+
+int main(int argc, char** argv)
+{
+	Application<MenuApplication> app("menuapp");
+    return omain(app, argc, argv);
+}
+```
+
 ---------------------------------------------------------------------------------------------------
 # OSX
 Omegalib has been tested with OSX versions 10.7 and 10.9 (Mavericks). In Mavericks, you may need to do some troubleshooting on multi monitor setups (see following section)
