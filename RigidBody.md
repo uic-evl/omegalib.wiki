@@ -17,6 +17,7 @@ Method(s)| Description
 `setLinearVelocity([[Vector]]3 linearVelocity)` |  Sets the rigid body linear velocity as a [[Vector]]3.
 `setAngularVelocity([[Vector]]3 angularVelocity)` |  Sets the rigid body angular velocity as a [[Vector]]3.
 `setUserControlled(bool value)`, `bool isUserControlled()` | If `isUserControlled()` is `True`, owner entity's transformation will not be automatically updated based on rigid body's transformation.
+`setFriction(float friction)`, `float getFriction()` | Sets or gets friction for this object.
 
 ### The `RigidBodyType` Enumeration
 Currently supported `RigidBodyType` include `RigidBodyType.Box`, `RigidBodyType.Sphere` and `RigidBodyType. Plane`
