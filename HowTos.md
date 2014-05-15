@@ -202,7 +202,7 @@ For example, to enable depth partitioning and create two partitions, one for nea
 Original question from David Barnes:
 >Python scripts seem to be able to get a system menu that has things like stereo on/off, navigation speed scale, volume control etc. How do I create this system menu from a C++ class?
 
-Standalone C++ application are by default as streamlined as possible, so they do not initialize a menu system or include the standard system menu that you see in python applications. But you can load the system menu manually if you need it.
+Standalone C++ application are by default as streamlined as possible, so they do not include a widget library or the standard system menu that you see in python applications. But you can load the system menu manually if you need it.
 
 The system menu in implemented in a python script (`default_init.py`: https://github.com/uic-evl/omegalib/blob/master/default_init.py), and uses the `omegaToolkit` widget library to create the menu.
 
