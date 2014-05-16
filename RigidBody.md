@@ -18,6 +18,7 @@ Method(s)| Description
 `setAngularVelocity([[Vector]]3 angularVelocity)` |  Sets the rigid body angular velocity as a [[Vector]]3.
 `setUserControlled(bool value)`, `bool isUserControlled()` | If `isUserControlled()` is `True`, owner entity's transformation will not be automatically updated based on rigid body's transformation.
 `setFriction(float friction)`, `float getFriction()` | Sets or gets friction for this object.
+`setRollingFriction(float friction)`, `float getRollingFriction()` | Sets or gets the rolling friction for this object. Rolling friction prevents rounded shapes, such as spheres, cylinders and capsules from rolling forever.
 
 ### The `RigidBodyType` Enumeration
 Currently supported `RigidBodyType` include `RigidBodyType.Box`, `RigidBodyType.Sphere` and `RigidBodyType. Plane`
