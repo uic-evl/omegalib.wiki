@@ -7,7 +7,15 @@ Binary releases are ready-to-use snapshots of fairly stable versions of omegalib
 
 The latest binary release is **version 5.2**
 - [Download Zip](https://github.com/febret/omegalib-windows/archive/master.zip) 
-- [Go to Binary Release GitHub Repository](https://github.com/febret/omegalib-windows)
+
+Past releases
+- **v5.2** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v5.2.zip)
+- **v5.1.1** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v5.1.1.zip)
+- **v5.0** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v5.0.zip)
+- **v4.3.1** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v4.3.1.zip)
+- **v4.2.4** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v4.2.4.zip)
+- **v4.1.1** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v4.1.1.zip)
+- **v4.0.6** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v4.0.6.zip)
 
 ### Note on Windows 8
 omegalib will work fine on Windows 8 systems without enabling compatibility mode. If you get a `0xc000007b` startup error when you launch orun, you may have to install an old version of the .Net framework (2.x) on your machine.
