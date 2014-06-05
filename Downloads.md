@@ -5,7 +5,7 @@ Currently, precompiled versions of omegalib are available for windows only. You 
 ### Binary Releases
 Binary releases are ready-to-use snapshots of fairly stable versions of omegalib that have been released in the past. They can be used to quickly evaluate omegalib on a system, but they are released sparingly. If you want the full feature set o fomegalib in an up-to-date version, [[build from source | Building]].
 
-The latest binary release is **version 5.2**
+The latest binary release is **version 5.3**
 - [Download Zip](https://github.com/febret/omegalib-windows/archive/master.zip) 
 
 Past releases
