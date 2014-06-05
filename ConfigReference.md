@@ -109,9 +109,9 @@ Example:
 - `center`
 - `yaw`
 - `pitch`
-- `position`
+- `position` (2 ints) - The position of this tile window on the node display, in pixels.
 - `resolution`
-- `offset`
+- `offset` (2 ints) - Offset of this tile content with respect to the global canvas, in pixels. Used in multi-tile configurations to draw 2D content in the right position.
 - `offscreen` (Boolean) - Render this tile offscreen.
 - `cameraName`
 - `disableMouse` (Boolean) - When set to true, disables mouse event generation for this tile.
