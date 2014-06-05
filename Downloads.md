@@ -2,13 +2,20 @@
 
 Currently, precompiled versions of omegalib are available for windows only. You can compile your own version of omegalib on linux or osx following the instructions in [[Building | Building]]
 	
-### Releases
-For each release you can read release notes in the [[ReleaseNotes | ReleaseNotes]] page.
-The current developer version is the most up to date, but the binaries **may not** contain all the features listed in the release notes page (some of them may still be on the source repository only).
+### Binary Releases
+Binary releases are ready-to-use snapshots of fairly stable versions of omegalib that have been released in the past. They can be used to quickly evaluate omegalib on a system, but they are released sparingly. If you want the full feature set o fomegalib in an up-to-date version, [[build from source | Building]].
 
-The current release is **version 5.2**
+The latest binary release is **version 5.3**
 - [Download Zip](https://github.com/febret/omegalib-windows/archive/master.zip) 
-- [Go to GitHub Repository](https://github.com/febret/omegalib-windows)
+
+Past releases
+- **v5.2** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v5.2.zip)
+- **v5.1.1** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v5.1.1.zip)
+- **v5.0** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v5.0.zip)
+- **v4.3.1** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v4.3.1.zip)
+- **v4.2.4** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v4.2.4.zip)
+- **v4.1.1** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v4.1.1.zip)
+- **v4.0.6** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v4.0.6.zip)
 
 ### Note on Windows 8
 omegalib will work fine on Windows 8 systems without enabling compatibility mode. If you get a `0xc000007b` startup error when you launch orun, you may have to install an old version of the .Net framework (2.x) on your machine.
