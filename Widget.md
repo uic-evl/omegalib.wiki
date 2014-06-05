@@ -1,4 +1,4 @@
-> **Last revision:** ver. 5.1 - 2 December 2013
+> **Last revision:** ver. 6.0 - 28 May 2014
 
 > [[module omegaToolkit | Python-Reference#module-omegatoolkit]]
 > wraps [omegaTookit::ui::Widget](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1ui_1_1_widget.html)
@@ -17,7 +17,9 @@ Method(s)| Description
 `int getHeight()`, `'setHeight(int value)`| Gets or sets the widget height
 |`setAutosize(bool value)`, `bool getAutosize()` | Enables / disables autosize mode.
 `setName(stirng name)`, `string getName()`| Gets or sets the widget name
-`setStyle(style)`| Sets one or more widget styles as `key: value` pairs
+`setStyle(string style)`| Sets one or more widget styles as `key: value` pairs
+(**v6.0**) `setActiveStyle(string style)` `string getActiveStyle()`| Gets or sets the style used when the widget is active.
+(**v6.0**) `setInactiveStyle(string style)` `string getInactiveStyle()`| Gets or sets the style used when the widget is inactive.
 `setStyleValue(style, value)`| Sets the value for a single style key
 `setFillEnabled(bool value)`|
 `setFillColor(Color color)`| Sets the foll [[Color]] for the widget area.
@@ -25,7 +27,7 @@ Method(s)| Description
 `hitTest(Vector2 position)`| Checks if the specified pixel position lies within the widget area. (see [[Vector]]2).
 `setUIEventCommand(string command)`| Sets the command to be invoked when events happen in the widget area (like clicks or value changes)
 `WidgetLayer getLayer()`, `setLayer(WidgetLayer value)`| Gets or sets the [[WidgetLayer]] for the widget. Layers influence the drawing order of widgets within the same container
-`Vector2 transformPoint([[Vector]]2 point)`| Transforms a point from global pixel coordinates to local pixel coordinates in the widget space. (see [[Vector]]2).
+`Vector2 transformPoint(Vector2 point)`| Transforms a point from global pixel coordinates to local pixel coordinates in the widget space. (see [[Vector]]2).
 `setCenter(Vector2 point)`, `Vector2 getCenter()`| Gets or Sets the widget position by it center. (see [[Vector]]2).
 `setAlpha(float value)` `float getAlpha()`| Gets or sets the transparency of the widget. Blendng must be enabled through `setBlendMode`
 `setBlendMode(WidgetBlendMode value)` `WidgetBlendMode setBlendMode()`| Gets or sets the blend mode for the widget
