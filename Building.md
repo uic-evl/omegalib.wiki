@@ -36,7 +36,7 @@ This section explains how to build omegalib on Windows. The basic procedure and 
 
 **SUGGESTION:** Keep both directories under a single 'root' folder. For example you can have something like this
 - `omegalib`: your root folder
-- `core`: the source code directory, cloned from https://github.com/febret/omegalib.git 
+- `source`: the source code directory, cloned from https://github.com/febret/omegalib.git 
 - `build`: the build and binaries directory
   
 ### Step 2: building
@@ -85,8 +85,8 @@ The basic instructions are the same as for the Windows guide. Under linux, you w
 - `mkdir build`
 - `cd build`
 - run cmake using one of the following commands:
-- `cmake -i ../core`
-- `ccmake ../core`
+- `cmake -i ../source`
+- `ccmake ../source`
 - `cmake-gui`.
 - (The commands will respectively run an interactive shell version of cmake, a curses based version, and a gui version similar to the windows one)
 - Follow the same steps as the one in windows to generate a makefile
