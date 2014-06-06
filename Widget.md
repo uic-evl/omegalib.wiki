@@ -60,6 +60,8 @@ The methods `setStyle` and `setStyleValue` accept the following style keys:
 - `fill`: sets the widget fill color. Example: <code> widget.setStyleValue('fill', '#ff0000') </code>
 - `border`: sets the border style for all borders. widget fill color. Border style is a border width followed by a borer color. Example: <code> widget.setStyleValue('border', '2 #ffff00') </code>
 - `border-top`, `border-bottom`, `border-left`, `border-right`: sets each border side style separately
+- (**v6.0**) `alpha`: sets this widget transparency (between 0 and 1). same as the `setAlpha` method.
+- (**v6.0**) `scale` sets this widget scale. same as the `setScale` method.
 
 ### Examples
 #### Custom Widget Navigation
