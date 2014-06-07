@@ -1,4 +1,4 @@
-> **Last revision:** ver. 4.2 - 1 August 2013
+> **Last revision:** ver. 6.0 - 6 June 2014
 
 Omegalib applications use configuration files to learn about the the hardware they run on. Configuration files describe the capabilities and geometry of the display system, supported input devices, and network configurations for clustered systems. The omegalib distribution contains several configration files to test applications out of the box (i.e. to run them windowed on a standard PC). Programmers and system administrators can learn about configuration files to customize omegalib applications for other display and input systems.
 
@@ -116,6 +116,8 @@ Example:
 - `cameraName`
 - `disableMouse` (Boolean) - When set to true, disables mouse event generation for this tile.
 - `borderless` (Boolean) - Disable window borders for this tile.
+- (**v6.0**) `isInGrid` (Boolean) - indicates wheter this tile is part of the tile grid. The tile grid is used to address tiles by a 2D index, for instance when specifying the application workspace bounds using the `-I` command line option or using the `isHostInTileSection` and `setTilesEnabled` functions. Configuration generators like `ConfigCylindrical` and `ConfigPlanar` take care of this setting automatically. You need to specify it manually, together with `gridX` and `gridY` only for custom configuration (`geometry = "ConfigCustom"`)
+- (**v6.0**) `gridX`, `gridY` (integer) the grid x, y indices for this tile. See `isInGrid` description.
 
 Example:
 ```python
