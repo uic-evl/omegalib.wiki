@@ -61,7 +61,7 @@ The display configuration section describes the display system geometry, resourc
 - `invertStereo` (bool, default `false`) - when set to true and stereo is enabled, invert left and right eyes. This setting overrides the equivalent per-tile setting.
 - `fullscreen` (bool) - enable fullscreen for all tiles. When set to true also disables window borders.
 - `borderless` (bool) - Disable window borders for all tiles (unless specified in tile configuration)
-- `disableConfigGenerator`
+- `disableConfigGenerator` (Boolean)  - when set to true, the Equalizer display configuration file will not be regenerated. Useful when debugging configurations, or to tweak Equalizer parameters in experimental configurations.
 - `nodeLauncher` (string) - the comand used to launch slave instances in a cluster configuration. See sectionbelow for more information.
 - `nodeKiller` (string) the command used to kill slave instances in a cluster configuration. See section below for more information.
 - `basePort`
