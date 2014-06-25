@@ -14,7 +14,7 @@ omegaApp [-c configFile] [-?] [-K] [-D path] [-L path] [-I <...>] [--mc <...>] [
 - `-D path`: changes the default omegalib data path. The default data path is read from the `OMEGA_HOME` environment variable. If `OMEGA_HOME` does not exist, the default data path will point to the source directory of omegalib in the system. Entering `-` as the path will force omegalib to use the source directory as the data directory, even if the `OMEGA_HOME` environment variable is present. see [the filesystem page](Filesystem) for more information
 - `-L path`: changes the path of the application log file (default: same as the application name with a .log extention)
 - `-I <tx>,<ty>,<tw>,<th>[,<id>]`: (version 3.7+) sets up multi-instance mode. See [the Multi-Instance Guide](MultiInstance) for more information.
-- `--m <default|client|@host[:port]|server[@port]|disable>`: (version 3.7+) sets the mission control mode. Read more in the section below.
+- `--mc <default|client|@host[:port]|server[@port]|disable>`: (version 3.7+) sets the mission control mode. Read more in the section below.
 - `-d`: (version 4.1+) disables the Control+C handler (useful when debugging with gdb)
 - `-r`: generate a log file for each slave instance in a cluster configuration
 
