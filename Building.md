@@ -1,24 +1,22 @@
 # Building omegalib
-
-**Last revision:** ver. 5.0-alpha1 - 31 October 2013
+> **Last revision:** ver. 6.0-alpha2 - 27 June 2014
 
 On most platforms, omegalib is distributed as a source-only project. Users are responsible for creating binaries for their operating system and architecture. The build process is kept as simple as possible and should require very little configuration effort by the user. Omegalib can build out-of-the-box and has no external dependencies, unless the user wants to activate advanced functionalities like vtk support and osgEarth.
 
 ## Operating system support
 This is the current supported status of omegalib:
-- **Windows XP/Vista/7:** VS2010 32bit builds and is regularly tested. VS2008 32bit deprecated and may not work. 64bit builds should work but are not tested regularly.
+- **Windows XP/Vista/7:** VS2012, VS2010 32bit builds and is regularly tested. VS2008 32bit deprecated and may not work. 64bit builds should work but are not tested regularly.
 - **Linux:** 64bit builds and is regularly tested (SUSE). 32bit tested and running on Ubuntu.
 - **OSX, Intel:** Works only on Mac OSX 10.7 and higher
 
 ## Building on Windows
-
 This section explains how to build omegalib on Windows. The basic procedure and requirements are similar for all supported operating systems, so you can use this as a general guideline.
-### Requirements
 
-- An Git client (I suggest TortoiseGit: https://code.google.com/p/tortoisegit/)
-- Visual Studio 2010 (Visual C++ 2010 Express edition works too, [Download it here](http://www.microsoft.com/visualstudio/en-us/products/2010-editions/visual-cpp-express))
+### Requirements
+- [A Git environment](http://msysgit.github.io/)
+- Visual Studio 2012 (Express Edition works fine), [Download it here](http://www.microsoft.com/en-us/download/details.aspx?id=34673)
 - CMake [Download it here](http://www.cmake.org/cmake/resources/software.html)
-- (Optional) Vtk [Download here](http://www.vtk.org/VTK/resources/software.html). You need this only if you want to build **omegaVtk** and add vtk support.
+
 
   
 ### Step 1: Download and configure the build
