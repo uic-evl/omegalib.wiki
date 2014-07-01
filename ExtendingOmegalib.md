@@ -1,4 +1,4 @@
-> **Last revision:** ver. 5.1 - 14 November 2013
+> **Last revision:** ver. 6.0 - 1 July 2014
 
 Starting form version 5.0, omegalib features a fully modular design. This new design allows users to start with a very lightweight version of omegalib, and customize it with the modules they need. Modules are kept in separate repositories so each revision history is separate, and development by different users is easier. When needed you can create your own modules in C++ or python, save them into a github repository and make them accessible to other omegalib users.
 
@@ -128,7 +128,9 @@ Inside a class declaration you can use the following macros:
 `PYAPI_GETTER(className, methodName)`| Declares a getter for the class. The getter returns a user defined return-by-value type (see `PYAPI_BASE_CLASS`) or one built-in complex value type, like `Vector3`, `Quaternion`, etc.
 `PYAPI_REF_GETTER(className, methodName)`| Declares a reference getter for the class. The getter returns a user defined return-by-reference type (see `PYAPI_REF_BASE_CLASS`) or one built-in reference type, like `SceneNode`, `Light`, etc.
 `PYAPI_STATIC_REF_GETTER(className, methodName)`| Declares a **static** reference getter, that is, a reference getter that can be accessed using the class name directly (`b = Class.staticMethod()`)
-`PYAPI_PROPERTY(className, methodName)`| Declares a property: a public class field that can be read and written from python. Use sparingly.
+`PYAPI_PROPERTY(className, propName)`| Declares a property: a public class field that can be read and written from python. The property can be one basic type (int, float, string). 
+(**v6.0**) `PYAPI_REF_PROPERTY(className, propName)` | Declared a property to read/write a reference type field.
+(**v6.0**) `PYAPI_VAL_PROPERTY(className, propName)` | Declared a property to read/write a structure value type field, like `Vector`, `Quaternion`, etc.
 
 #### Other Declarations
 **Macro Name**| **Description**
