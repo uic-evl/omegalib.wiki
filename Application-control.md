@@ -89,3 +89,6 @@ Enables or disables rendering for the specified tile region. Tiles need to be pa
 
 ### `bool isEventDispatchEnabled()`, `setEventDispatchEnabled(bool value)`
 **TODO**
+
+### (v6.0) `addQuickCommand(string cmd, string call, int args, string description)`, `removeQuickCommand(cmd)`
+
