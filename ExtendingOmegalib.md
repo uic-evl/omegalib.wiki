@@ -130,7 +130,7 @@ Inside a class declaration you can use the following macros:
 `PYAPI_STATIC_REF_GETTER(className, methodName)`| Declares a **static** reference getter, that is, a reference getter that can be accessed using the class name directly (`b = Class.staticMethod()`)
 `PYAPI_PROPERTY(className, propName)`| Declares a property: a public class field that can be read and written from python. The property can be one basic type (int, float, string). 
 (**v6.0**) `PYAPI_REF_PROPERTY(className, propName)` | Declared a property to read/write a reference type field.
-(**v6.0**) `PYAPI_VAL_PROPERTY(className, propName)` | Declared a property to read/write a structure value type field, like `Vector`, `Quaternion`, etc.
+(**v6.0**) `PYAPI_VALUE_PROPERTY(className, propName)` | Declared a property to read/write a structure value type field, like `Vector`, `Quaternion`, etc.
 
 #### Other Declarations
 **Macro Name**| **Description**
