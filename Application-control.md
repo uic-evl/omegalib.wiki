@@ -96,14 +96,14 @@ Enables or disables rendering for the specified tile region. Tiles need to be pa
 Quick commands can be used as shortcuts to longer scripts. A quick command is defined by a short command string, a call string, number of arguments and optional description. The call string can contain tokens in the form `%n%` that will be substituted by arguments passed to the quick command. The last argument to a quick command will be formed by joining all remaining tokens in the quick command call, allowing to pass long string containing spaces.
 
 #### Basic example
-```
-> addQuickCommand('add', 'print("%1% + %2% = {0}".format(%1% + %2%))', 2, 'adds two numbers')
+```python
+> addQuickCommand('add', 'print("%1% + %2% = {0}".format(%1% + %2%))', 2, 'adds numbers')
 > :add 1 2
 1 + 2 = 3
 ```
 
 #### String joining
-```
+```python
 > addQuickCommand('s', 'print("%1% - %2% - %3%")', 3, '')
 > :s arg1 arg2 remainder argments here
 arg1 - arg2 - remainder argments here
