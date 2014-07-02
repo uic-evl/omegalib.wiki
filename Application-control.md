@@ -91,7 +91,8 @@ Enables or disables rendering for the specified tile region. Tiles need to be pa
 **TODO**
 
 ### Quick Commands
-> **requires v6.0
+> **requires v6.0**
+
 Quick commands can be used as shortcuts to longer scripts.
 Method(s)| Description
 |---|---| 
