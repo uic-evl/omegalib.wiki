@@ -90,5 +90,9 @@ Enables or disables rendering for the specified tile region. Tiles need to be pa
 ### `bool isEventDispatchEnabled()`, `setEventDispatchEnabled(bool value)`
 **TODO**
 
-### (v6.0) `addQuickCommand(string cmd, string call, int args, string description)`
-### (v6.0) `removeQuickCommand(cmd)`
+### (v6.0) Quick Command
+Quick commands can be used as shortcuts to longer scripts.
+Method(s)| Description
+|---|---| 
+`addQuickCommand(string cmd, string call, int args, string description)` | Adds a new quick command with name `cmd` executing code `call` with the specified number of arguments and description
+`removeQuickCommand(cmd)` | Removes quick command `cmd`
