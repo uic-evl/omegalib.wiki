@@ -97,7 +97,7 @@ Quick commands can be used as shortcuts to longer scripts. A quick command is de
 
 #### Basic example
 ```python
-> addQuickCommand('add', 'print("%1% + %2% = {0}".format(%1% + %2%))', 2, 'adds numbers')
+> addQuickCommand('add', 'print("%1% + %2% = {0}".format(%1% + %2%))', 2, 'addition')
 > :add 1 2
 1 + 2 = 3
 ```
