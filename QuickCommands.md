@@ -4,9 +4,8 @@ In addition to running python code, the omegalib interactive console supports **
 All omegalib modules (classes derived from `EngineModule`) can expose quick commands.
 If you are running a python script from orun you will have some default quick commands available: for a list see the [Python Reference Page](Python-Reference).
 
-## Quick Commands vs Python Functions
-
-**TODO**
+## User-defined quick commands
+Users can add quick commands from python. Quick commands defined this way are similar to shell aliases that can be created in linux. for more information read the [[Quick command reference | Application-control#quick-commands]]
 
 ## Using quick commands from a script
 
