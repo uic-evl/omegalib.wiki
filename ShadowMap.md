@@ -8,7 +8,7 @@ Method(s)| Description
 `setTextureSize(int width, int height)` | Sets the size of the shadow map texture in pixels
 `setSoft(bool soft)`, `bool isSoft()` | Gets or sets the soft shadow mode for this shadow.
 `setSoftShadowParameters(float jitterScale, float softnessWidth)` | Sets the soft shadow parameters for this shadow. Only used by soft shadows.
-
+`setDirty()` | Forces a shadow map refresh. Used for manual refresh maps. See [[Light]].setShadowRefreshMode
 
 ### Examples
 #### Shadow map creation
