@@ -112,9 +112,9 @@ Here is the set of macros that can be used to create a module declaration:
 **Macro Name**| **Description**
 |---|---|
 `BOOST_PYTHON_MODULE(name)`| Starts the module declaration block. Each library can have only one module declaration bloc. The module name **MUST** match the name of the output module file (for instance, in the previous example the module output should be `templateModule.pyd`)
-`PYAPI_BASE_CLASS(name)`| Starts a base class declaration. This class will have **pass by value** semantics (i.e. `a = b` will make a copy of bject `b`)
+`PYAPI_BASE_CLASS(name)`| Starts a base class declaration. This class will have **pass by value** semantics (i.e. `a = b` will make a copy of object `b`)
 `PYAPI_BASE_CLASS_WITH_CTOR(name)`| Like `PYAPI_BASE_CLASS` but the class has a default constructor, so objects can be constructed with `a = Class()`.
-`PYAPI_REF_BASE_CLASS(name)`| Starts a base class declaration. This class will have **pass by reference** semantics (i.e. `a = b` will incrase the reference count of b, but both variable will refer to the same object)
+`PYAPI_REF_BASE_CLASS(name)`| Starts a base class declaration. This class will have **pass by reference** semantics (i.e. `a = b` will increase the reference count of b, but both variable will refer to the same object). This declaration can be used to expose C++ classes derived from 'ReferenceType'.
 `PYAPI_REF_BASE_CLASS_WITH_CTOR(name)`| Like `PYAPI_REF_BASE_CLASS` but the class has a default constructor, so objects can be constructed with `a = Class()`.
 `PYAPI_REF_CLASS(name, base)`| Creates a pass-by-reference class derived from another class `base`.
 `PYAPI_REF_CLASS_WITH_CTOR(name, base)`| Creates a pass-by-reference class derived from another class `base` and supporting a default constructor
