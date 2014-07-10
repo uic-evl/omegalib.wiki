@@ -9,7 +9,7 @@ This page offers extended information on how to develop applications for omegali
 - [[Using the Command Line | CommandLine]]
 - [[Setting Up a Standalone Omegalib C++ Application|NewApplication]]
 - [[OpenGL C++ Programming in Omegalib|BasicOpenGL]]
-- [[Mixing Python and C++ with custom modules | ExtendingOmegalib]]
+- [[Extending omegalib with C++, python and mixed modules | Omegalib-modules]]
  
 ## Modules
 Modules are optional components that extend omegalib functionality. Enabled modules are automatically downloaded and compiled. A full list of modules can be found in the [**Omegalib hub**](https://github.com/omega-hub). The following are guides for some commonly used omegalib modules.
