@@ -68,6 +68,7 @@ The display configuration section describes the display system geometry, resourc
 - `launcherInterval`
 - `enableSwapSync` (bool) - when set to `true` all tiles in a cluster configuration will swap-sync
 - `tiles` (section) - This configuration section contains one or more node configuration entries
+- (**v6.0**) `canvasRect` (int array) - the pixel position and size of the startup viewport.
 
 #### Node launcher and Node killer commands
 The `nodeLauncher` and `nodeKiller` commands are used to respectively start and stop slave instances of omegalib in a cluster configuration. For instance, for a linux cluster config (assuming you can password-less ssh into the remote nodes from the head node), you probably want to use these lines:
