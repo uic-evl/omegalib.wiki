@@ -28,11 +28,12 @@ Where `configName` is the name of the configuration the master will use for this
 
 ### Mission Control Mode
 The `--mc` switch speciies the mission control mode for the application. Mission control allows applications to receive remote commands and create connections to each other to support collaborative applications. See the [Mission Control Wiki Page](MissionControl) for more information about Mission Control. The `--mc` flag supports four modes:
-    - `default`: this is the default mode (not entering the `--mc` switch is the same as entering `--mc default`). In this mode the application checks the `serverEnabled` variable in the system configuration, and if set to true opens a *mission control server* on the port specified in the system configuration (`port` variable), or using default port 22500.
-    - `server[@port]`: same as default  but forces the creation of a server even if `serverEnabled` is set to false in the configuration file. (**v5.1+**) Optionally specify a port to use for the server. If left nspecified, will use the value from the configuration file.
-    - `client`: this option sets up the application as a **mission control client**, and attempts connection to a server using the `serverHost` and `port` variables in the system configuration file. By default, it will try connecting to a local server on the default port
-    - `@host[:port]`: sets up a mission control client and attempts connecting to a server at the specified host (and optional port if different from default)
-    - `disable`: disables mission control
+
+- `default`: this is the default mode (not entering the `--mc` switch is the same as entering `--mc default`). In this mode the application checks the `serverEnabled` variable in the system configuration, and if set to true opens a *mission control server* on the port specified in the system configuration (`port` variable), or using default port 22500.
+- `server[@port]`: same as default  but forces the creation of a server even if `serverEnabled` is set to false in the configuration file. (**v5.1+**) Optionally specify a port to use for the server. If left nspecified, will use the value from the configuration file.
+- `client`: this option sets up the application as a **mission control client**, and attempts connection to a server using the `serverHost` and `port` variables in the system configuration file. By default, it will try connecting to a local server on the default port
+- `@host[:port]`: sets up a mission control client and attempts connecting to a server at the specified host (and optional port if different from default)
+- `disable`: disables mission control
 
 ## Custom command line arguments
 You can create additional command line arguments for your application, right before calling `omain`:
