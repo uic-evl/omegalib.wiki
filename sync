@@ -1,0 +1,4 @@
+git pull origin
+git commit -a -m"Updated Wiki"
+git push origin
+
