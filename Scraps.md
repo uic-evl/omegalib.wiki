@@ -18,7 +18,7 @@ if(a):
     print(b)
 ```
 
-In C++ this would be
+In C++ this would be:
 ```
 void main()
 {
