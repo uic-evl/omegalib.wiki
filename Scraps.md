@@ -5,17 +5,25 @@ omegalib core library or any of the modules.
 ## Bigger title
 This is probably too big?
 
-### Random things
-Is this a better one?
+### MVI: Workspace Transition Scripting
+Workspace activation command, AppControlOverlay shortcut scripting so users can
+control workspace assignment through keys (for now using arrow keys)
 
-#### Subsection
-this says things realted to a smaller topic. Like a code sample:
-```
-if(codeSample)
-{
-    printf("This is a code sample!");
-}
-```
+`property Workspace.onActivated = <string cmd>`: Command that will be executed
+when this workspace becomes active.
+
+`AppControlOverlay.setShortcut(EventFlags button, string target, [string command])`:
+Adds a button shortcut to the app control overlay. Only buttons supported currenly
+are the arrow buttons (`Left`, `Right`, `Up`, `Down`). `target` can be a workspace
+name **or** if no workspace with that name is found, an image file to be used as
+the icon for that shortcut. When button is pressed, if a workspace has been 
+specified, that workspace will be requested for activation. If an optional string
+command has been specified, that command will be executed after workspace activation. 
+The command can be used to change the overlay state after workspace activation, i.e.
+to modify shortcuts depending on current workspace state.
+
+
+
 
 
 
