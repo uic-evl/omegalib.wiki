@@ -1,4 +1,4 @@
-This page cntains random notes of current work.
+This page contains random notes of current work.
 
 ### Random things
 Blah
@@ -13,12 +13,18 @@ Method(s)| Description
 
 ```
 This is an example containing some code.
-if(a)
+if(a):
     b = c + d
     print(b)
-	{
-		
-	}
+```
+
+In C++ this would be
+```
+void main()
+{
+    int b = c + d;
+    printf("%s", b);
+}
 ```
 
 ### `StatType` 
