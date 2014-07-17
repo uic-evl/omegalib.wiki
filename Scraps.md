@@ -2,8 +2,7 @@ This page is mostly for internal use and contains misc notes for omegalib
 features and modifications. Information here may refer to changes in the 
 omegalib core library or any of the modules.
 
-## Bigger title
-This is probably too big?
+## Works In Progress
 
 ### MVI: Workspace Transition Scripting
 Workspace activation command, AppControlOverlay shortcut scripting so users can
@@ -22,6 +21,7 @@ command has been specified, that command will be executed after workspace activa
 The command can be used to change the overlay state after workspace activation, i.e.
 to modify shortcuts depending on current workspace state.
 
+## Wishlist
 
 
 
