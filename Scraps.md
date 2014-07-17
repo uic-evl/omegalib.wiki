@@ -2,6 +2,7 @@ This page cntains random notes of current work
 
 ### Random things
 Blah
+
 Method(s)| Description
 |---|---|
 **static** `Stat create(string name, StatType type)` | creates a new statistic counter
