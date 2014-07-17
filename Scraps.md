@@ -1,4 +1,5 @@
-This page cntains random notes of current work
+This page cntains random notes of current work.
+
 
 ### Random things
 Blah
