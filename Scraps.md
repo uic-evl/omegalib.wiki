@@ -24,6 +24,8 @@ to modify shortcuts depending on current workspace state.
 ## Wishlist
 
 
+## Closed
+
 
 
 
