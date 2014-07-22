@@ -22,7 +22,7 @@ command has been specified, that command will be executed after workspace activa
 The command can be used to change the overlay state after workspace activation, i.e.
 to modify shortcuts depending on current workspace state.
 
-!(architecture.png)
+![test](architecture.png)
 
 ## Wishlist
 
