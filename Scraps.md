@@ -8,10 +8,10 @@ omegalib core library or any of the modules.
 Workspace activation command, AppControlOverlay shortcut scripting so users can
 control workspace assignment through keys (for now using arrow keys)
 
-`property Workspace.onActivated = <string cmd>`: Command that will be executed
+- `property Workspace.onActivated = <string cmd>`: Command that will be executed
 when this workspace becomes active.
 
-`AppControlOverlay.setShortcut(EventFlags button, string target, [string command])`:
+- `AppControlOverlay.setShortcut(EventFlags button, string target, [string command])`:
 Adds a button shortcut to the app control overlay. Only buttons supported currenly
 are the arrow buttons (`Left`, `Right`, `Up`, `Down`). `target` can be a workspace
 name **or** if no workspace with that name is found, an image file to be used as
