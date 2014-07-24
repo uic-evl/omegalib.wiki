@@ -31,8 +31,9 @@ activation requests are always successful. If connected to an app controller,
 workspace manager inform controller of allocation
 
 1. step 1
-2. step 2
-3. step 3
+1. step 2
+1. step 3
+1. step 4
 
 
 ## Wishlist
