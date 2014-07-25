@@ -5,19 +5,63 @@ omegalib core library or any of the modules.
 ## Works In Progress
 
 --------------------------------------------------------------------------------
-### MIV: Workspace and Canvas Allocation
-- **need** `Rect Rect::subtract(Rect r)` to compute convext rect subtraction.
+### MVI: Workspace and Canvas Allocation
+- **need** `Rect Rect::subtract(Rect r)` to compute convex rect subtraction.
 - **need** `eq::SystemWindow.bringToFront()` with OS-dependent implementations
 - WorkspaceManager immediately executed workspace activation requests. Workspace
 activation requests are always successful. If connected to an app controller,
 workspace manager inform controller of allocation.
 - Current workspace allocator will also take care of initializing porthole for 
-input capture & doing input redicrection from web interface input events.
-- rename `WorkspaceAllocator`
+input capture & doing input redirection from web interface input events.
+- rename `WorkspaceAllocator` to `AppManager` 
+- rename `WorkspaceManager` to `WorkspaceLibrary`
+- remove activation methods from `Workspace`
+- rename `AppControlOverlay` to `AppController`
+
 
 ####General workflow
+1. `AppController`: Application is **a.** moved/resized or **b.** set to 
+predefined workspace. In both cases, I obtain a new canvas rect `r`. In **b.** 
+queue workspace `onActivated` command for execution. 
+2. At beginning of movement in **a** or upon workspace activation in **b** also 
+bring application canvas to front, calling: `DisplayConfig.bringToFront()`. Method sets 
+internal flag `bringToFront` request which windows use next frame, and gets reset
+upon window update.
+3. call `AppController.setAppCanvas(Rect r)`. Call sets local canvas rect and, if 
+connected to an app manager through mission control, send command. 
+`AppManager.onAppCanvasChange(cli-name, x, y, w, h)`. 
 
 
+**on server**
+inside `AppManager.onAppCanvasChange(cli-name, x, y, w, h)`:
+1. set cli-name to max z level, update stored workspace rect.
+2. call `AppManager.computeApplicationCanvases()` which will generate canvas rect
+for all applications using the non-overlapping algorithm. Apps whose canvas has been
+modified get marked.
+3. call `AppManager.updateAppCanvases()`, which iterates apps and for each app 
+whose canvas has been modified sends a command: `getDisplayConfig().setCanvasRect()` 
+(we probably don't need to call an intermediate method on AppManager, so don't do
+it for now)
+
+#### AppManager design
+```
+class AppManager
+{
+    struct AppInstance
+    {
+        String id;
+        Rect targetCanvas;
+        Rect currentCanvas;
+        int z;
+    }
+    Dictionary<String (cli name),  Ref<AppInstance> myAppInstanceDictionary;
+    unsigned int myCurrentTopZ;
+}
+```
+
+
+--------------------------------------------------------------------------------
+### MVI: porthole input management
 
 
 ## Wishlist
