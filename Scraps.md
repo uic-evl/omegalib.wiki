@@ -43,8 +43,6 @@ whose canvas has been modified sends a command: `getDisplayConfig().setCanvasRec
 (we probably don't need to call an intermediate method on AppManager, so don't do
 it for now)
 
-<img src="architecture.png"/>
-
 #### AppManager design
 ```
 class AppManager
