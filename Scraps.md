@@ -6,8 +6,8 @@ omegalib core library or any of the modules.
 
 --------------------------------------------------------------------------------
 ### MVI: Workspace and Canvas Allocation
-- **need** `Rect Rect::subtract(Rect r)` to compute convex rect subtraction.
-- **need** `eq::SystemWindow.bringToFront()` with OS-dependent implementations
+- :white_check_mark: **need** `Rect Rect::subtract(Rect r)` to compute convex rect subtraction.
+- :white_check_mark: **need** `eq::SystemWindow.bringToFront()` with OS-dependent implementations
 - WorkspaceManager immediately executed workspace activation requests. Workspace
 activation requests are always successful. If connected to an app controller,
 workspace manager inform controller of allocation.
