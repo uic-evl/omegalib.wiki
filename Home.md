@@ -3,6 +3,7 @@ This page offers extended information on how to develop applications for omegali
 - [[Troubleshooting Builds and FAQ | HowTos]]
 - [Support Forum](https://groups.google.com/forum/#!forum/omegalib)
 - [[Release Notes | ReleaseNotes]]
+- [[Development Notes | Scraps]]
 
 ## Getting Started
 - [[Building omegalib | Building]]
