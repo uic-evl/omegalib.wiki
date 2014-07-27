@@ -13,21 +13,21 @@ activation requests are always successful. If connected to an app controller,
 workspace manager inform controller of allocation.
 - Current workspace allocator will also take care of initializing porthole for 
 input capture & doing input redirection from web interface input events.
-- rename `WorkspaceAllocator` to `AppManager` 
-- rename `WorkspaceManager` to `WorkspaceLibrary`
-- remove activation methods from `Workspace`
-- rename `AppControlOverlay` to `AppController`
+- :white_check_mark: rename `WorkspaceAllocator` to `AppManager` 
+- :white_check_mark: rename `WorkspaceManager` to `WorkspaceLibrary`
+- :white_check_mark: remove activation methods from `Workspace`
+- :white_check_mark: rename `AppControlOverlay` to `AppController`
 
 
 ####General workflow
-1. `AppController`: Application is **a.** moved/resized or **b.** set to 
+1. :white_check_mark: `AppController`: Application is **a.** moved/resized or **b.** set to 
 predefined workspace. In both cases, I obtain a new canvas rect `r`. In **b.** 
 queue workspace `onActivated` command for execution. 
-2. At beginning of movement in **a** or upon workspace activation in **b** also 
+2. :white_check_mark: At beginning of movement in **a** or upon workspace activation in **b** also 
 bring application canvas to front, calling: `DisplayConfig.bringToFront()`. Method sets 
 internal flag `bringToFront` request which windows use next frame, and gets reset
 upon window update.
-3. call `AppController.setAppCanvas(Rect r)`. Call sets local canvas rect and, if 
+3. :white_check_mark: call `AppController.setAppCanvas(Rect r)`. Call sets local canvas rect and, if 
 connected to an app manager through mission control, send command. 
 `AppManager.onAppCanvasChange(cli-name, x, y, w, h)`. 
 
