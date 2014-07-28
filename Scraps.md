@@ -20,6 +20,7 @@ input capture & doing input redirection from web interface input events.
 
 
 ####General workflow
+
 1. :white_check_mark: `AppController`: Application is **a.** moved/resized or **b.** set to 
 predefined workspace. In both cases, I obtain a new canvas rect `r`. In **b.** 
 queue workspace `onActivated` command for execution. 
