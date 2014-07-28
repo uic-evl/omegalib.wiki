@@ -24,7 +24,7 @@ input capture & doing input redirection from web interface input events.
 predefined workspace. In both cases, I obtain a new canvas rect `r`. In **b.** 
 queue workspace `onActivated` command for execution. 
 2. :white_check_mark: At beginning of movement in **a** or upon workspace activation in **b** also 
-bring application canvas to front, calling: `DisplayConfig.bringToFront()`. Method sets 
+bring application canvas to front, calling: `DisplayConfidg.bringToFront()`. Method sets 
 internal flag `bringToFront` request which windows use next frame, and gets reset
 upon window update.
 3. :white_check_mark: call `AppController.setAppCanvas(Rect r)`. Call sets local canvas rect and, if 
@@ -38,12 +38,13 @@ inside `AppManager.onAppCanvasChange(cli-name, x, y, w, h)`:
 2. call `AppManager.computeApplicationCanvases()` which will generate canvas rect
 for all applications using the non-overlapping algorithm. Apps whose canvas has been
 modified get marked.
-3. call `AppManager.updateAppCanvases()`, which iterates apps and for each app 
+3. :white_check_mark: call `AppManager.updateAppCanvases()`, which iterates apps and for each app 
 whose canvas has been modified sends a command: `getDisplayConfig().setCanvasRect()` 
 (we probably don't need to call an intermediate method on AppManager, so don't do
 it for now)
 
 #### AppManager design
+:white_check_mark:
 ```
 class AppManager
 {
