@@ -35,6 +35,7 @@ connected to an app manager through mission control, send command.
 
 **on server**
 inside `AppManager.onAppCanvasChange(cli-name, x, y, w, h)`:
+
 1. set cli-name to max z level, update stored workspace rect.
 2. call `AppManager.computeApplicationCanvases()` which will generate canvas rect
 for all applications using the non-overlapping algorithm. Apps whose canvas has been
