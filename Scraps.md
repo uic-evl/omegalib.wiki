@@ -4,7 +4,6 @@ omegalib core library or any of the modules.
 
 ## Works In Progress
 
---------------------------------------------------------------------------------
 ### MVI: Workspace and Canvas Allocation
 - :white_check_mark: **need** `Rect Rect::subtract(Rect r)` to compute convex rect subtraction.
 - :white_check_mark: **need** `eq::SystemWindow.bringToFront()` with OS-dependent implementations
@@ -61,16 +60,11 @@ class AppManager
 }
 ```
 
-
 --------------------------------------------------------------------------------
 ### MVI: porthole input management
 
 
---------------------------------------------------------------------------------
---------------------------------------------------------------------------------
 ## Wishlist
-
---------------------------------------------------------------------------------
 ### Reduce orun memory use
 make it possible to start app without loading unwanted modules, in particular
 cyclops. 
