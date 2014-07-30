@@ -20,7 +20,6 @@ input capture & doing input redirection from web interface input events.
 
 
 ####General workflow
-
 1. :white_check_mark: `AppController`: Application is **a.** moved/resized or **b.** set to 
 predefined workspace. In both cases, I obtain a new canvas rect `r`. In **b.** 
 queue workspace `onActivated` command for execution. 
@@ -67,10 +66,27 @@ class AppManager
 ### MVI: porthole input management
 
 
+--------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 ## Wishlist
 
+--------------------------------------------------------------------------------
+### Reduce orun memory use
+make it possible to start app without loading unwanted modules, in particular
+cyclops. 
+**possible solutions**
+1. delay loading cyclops and only calling `cyclopsPythonApiInit` if cyclops 
+functionality is desired (Windows only?)
+2. turning cyclops into a normal python module and forcing users to explicitly load it.
 
-## Closed
+
+Solution 2. seems better. To avoid naming conflicts on linux, library should be
+named `cyclops_loader.pyd/.so`
+Cyclops loader is a small wrapper that links the real cyclops library and in the
+module initialization code calls `cyclopsPythonApiInit`.
+To keep backwards compatibility with apps expecting cyclops to be auto-loaded,
+just add `import cyclops_loader` to system config `initCommand` or (better) 
+to `default_init.py`
 
 
 
