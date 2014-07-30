@@ -2,9 +2,9 @@ This page is mostly for internal use and contains misc notes for omegalib
 features and modifications. Information here may refer to changes in the 
 omegalib core library or any of the modules.
 
-## Works In Progress
+## Works In Progress ##
 
-### MVI: Workspace and Canvas Allocation
+### MVI: Workspace and Canvas Allocation ###
 - :white_check_mark: **need** `Rect Rect::subtract(Rect r)` to compute convex rect subtraction.
 - :white_check_mark: **need** `eq::SystemWindow.bringToFront()` with OS-dependent implementations
 - WorkspaceManager immediately executed workspace activation requests. Workspace
@@ -18,7 +18,7 @@ input capture & doing input redirection from web interface input events.
 - :white_check_mark: rename `AppControlOverlay` to `AppController`
 
 
-####General workflow
+#### General workflow ####
 1. :white_check_mark: `AppController`: Application is **a.** moved/resized or **b.** set to 
 predefined workspace. In both cases, I obtain a new canvas rect `r`. In **b.** 
 queue workspace `onActivated` command for execution. 
@@ -43,7 +43,7 @@ whose canvas has been modified sends a command: `getDisplayConfig().setCanvasRec
 (we probably don't need to call an intermediate method on AppManager, so don't do
 it for now)
 
-#### AppManager design
+#### AppManager design ###
 :white_check_mark:
 ```
 class AppManager
@@ -61,11 +61,11 @@ class AppManager
 ```
 
 --------------------------------------------------------------------------------
-### MVI: porthole input management
+### MVI: porthole input management ###
 
 
-## Wishlist
-### Reduce orun memory use
+## Wishlist ##
+### Reduce orun memory use ###
 make it possible to start app without loading unwanted modules, in particular
 cyclops. 
 **possible solutions**
