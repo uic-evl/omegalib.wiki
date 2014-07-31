@@ -45,8 +45,6 @@ Implement in `omegaToolkit`
 - `orientationThreshold(Vector3 v, float thresh)`
 - `positionThreshold(Vector3 v)` 
 
-See [[issues/101]]
-
 --------------------------------------------------------------------------------
 ### PointCloud: LOD issues ###
 pointCloud vis seems to break for larger point clouds
