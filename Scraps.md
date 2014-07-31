@@ -4,6 +4,76 @@ omegalib core library or any of the modules.
 
 ## Works In Progress ##
 
+--------------------------------------------------------------------------------
+### MVI: hybrid input management ###
+Pointer data is needed for
+- window management when the wand is not acquired by any application.
+- 2D ui input within an application when pointer is over some desired ui container.
+
+Pointer from mocap events: three ways of outputting pointer data:
+
+#### Put in Mocap event extra data ####
+**CON**: user code will not have direct access to wand buttons. No real 
+advantages over want extra data embedding.
+
+#### Put in Wand event extra data ####
+**CON** some client-side processing needed if we want to use pointer data as 
+normal pointer events.
+
+Client side: `WandRayService`
+
+
+#### Put in new Pointer event ####
+Need to generate this from Wand events, so service may be either extension of
+`WandService` or it has to execute after it.
+
+**PRO**: all code using pointer events will be compatible right away
+**CON**: more data to transmit. If application only wants to use wand version
+of event, it needs to explicitly filter out pointer events with same source id.
+There may be issues with backwards compatibility
+
+--------------------------------------------------------------------------------
+### Tracked stereo auto-disable ###
+Given tracked glasses position disable/enable stereo and tracking.
+If glassed are pointing up (i,e rotated on one's head) disable stereo
+If glasses are lower that 1.5 meters (held or on a desk) disable stereo and tracking
+
+#### Implementation ####
+Implement in `omegaToolkit`
+`CameraStereoSwitcher` engine module. Options:
+- `Camera target`
+- `orientationThreshold(Vector3 v, float thresh)`
+- `positionThreshold(Vector3 v)` 
+
+See [issues/101]
+
+--------------------------------------------------------------------------------
+### PointCloud: LOD issues ###
+pointCloud vis seems to break for larger point clouds
+- use example dataset and identify break parameters (pc size, batch size, ...)
+
+
+## Wishlist ##
+### Reduce orun memory use ###
+make it possible to start app without loading unwanted modules, in particular
+cyclops. 
+**possible solutions**
+1. delay loading cyclops and only calling `cyclopsPythonApiInit` if cyclops 
+functionality is desired (Windows only?)
+2. turning cyclops into a normal python module and forcing users to explicitly load it.
+
+
+Solution 2. seems better. To avoid naming conflicts on linux, library should be
+named `cyclops_loader.pyd/.so`
+Cyclops loader is a small wrapper that links the real cyclops library and in the
+module initialization code calls `cyclopsPythonApiInit`.
+To keep backwards compatibility with apps expecting cyclops to be auto-loaded,
+just add `import cyclops_loader` to system config `initCommand` or (better) 
+to `default_init.py`
+
+
+
+## Closed ##
 ### MVI: Workspace and Canvas Allocation ###
 - :white_check_mark: **need** `Rect Rect::subtract(Rect r)` to compute convex rect subtraction.
 - :white_check_mark: **need** `eq::SystemWindow.bringToFront()` with OS-dependent implementations
@@ -58,44 +128,5 @@ class AppManager
     unsigned int myCurrentTopZ;
 }
 ```
-
---------------------------------------------------------------------------------
-### MVI: hybrid input management ###
-Pointer from mocap events: three ways of outputting pointer data:
-
-**Put in Mocap event extra data**
-dsd
-
-**Put in Mocap event extra data**
-sadas
-
-**Put in Mocap event extra data**
-asdas
-
---------------------------------------------------------------------------------
-### PointCloud: LOD issues ###
-pointCloud vis seems to break for larger point clouds
-- use example dataset and identify break parameters (pc size, batch size, ...)
-
-
-## Wishlist ##
-### Reduce orun memory use ###
-make it possible to start app without loading unwanted modules, in particular
-cyclops. 
-**possible solutions**
-1. delay loading cyclops and only calling `cyclopsPythonApiInit` if cyclops 
-functionality is desired (Windows only?)
-2. turning cyclops into a normal python module and forcing users to explicitly load it.
-
-
-Solution 2. seems better. To avoid naming conflicts on linux, library should be
-named `cyclops_loader.pyd/.so`
-Cyclops loader is a small wrapper that links the real cyclops library and in the
-module initialization code calls `cyclopsPythonApiInit`.
-To keep backwards compatibility with apps expecting cyclops to be auto-loaded,
-just add `import cyclops_loader` to system config `initCommand` or (better) 
-to `default_init.py`
-
-
 
 
