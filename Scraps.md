@@ -30,7 +30,6 @@ upon window update.
 connected to an app manager through mission control, send command. 
 `AppManager.onAppCanvasChange(cli-name, x, y, w, h)`. 
 
-
 **on server**
 inside `AppManager.onAppCanvasChange(cli-name, x, y, w, h)`:
 
@@ -43,7 +42,7 @@ whose canvas has been modified sends a command: `getDisplayConfig().setCanvasRec
 (we probably don't need to call an intermediate method on AppManager, so don't do
 it for now)
 
-#### AppManager design ###
+#### AppManager design ####
 :white_check_mark:
 ```
 class AppManager
@@ -61,7 +60,22 @@ class AppManager
 ```
 
 --------------------------------------------------------------------------------
-### MVI: porthole input management ###
+### MVI: hybrid input management ###
+Pointer from mocap events: three ways of outputting pointer data:
+
+**Put in Mocap event extra data**
+dsd
+
+**Put in Mocap event extra data**
+sadas
+
+**Put in Mocap event extra data**
+asdas
+
+--------------------------------------------------------------------------------
+### PointCloud: LOD issues ###
+pointCloud vis seems to break for larger point clouds
+- use example dataset and identify break parameters (pc size, batch size, ...)
 
 
 ## Wishlist ##
