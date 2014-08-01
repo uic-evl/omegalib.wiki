@@ -42,7 +42,7 @@ and contains normalizer 2D pos data.
     - send event to specified app.
 
 
-#### Wishlist ####    
+#### Wishlist ####
 appmanager might also include an olauncher daemon, so everything runs
 within a single process. In this case, appmanager would connect to oinputserver
 on other machine to receive input events.
