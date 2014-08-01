@@ -5,32 +5,61 @@ omegalib core library or any of the modules.
 ## Works In Progress ##
 
 --------------------------------------------------------------------------------
-### MVI: hybrid input management ###
+### MVI: app manager ###
+App has 1 associated device. Associated device **does not** control canvas. all others do.
+Applications receive events from both associated and non-associated devices. Associated
+devices get processed normally. Non-associated devices get filtered from everything 
+**except** the service/module that handles canvas placement (the **application controller**)
+The application controller needs to know which device is associated to perform event
+filtering. given an event, application controller can work as follows:
+- see if event has a custom `Exclusive` flag set. If it does, let it live. If it
+does not, process for canvas purposes then mark as processed. I could work out 
+something similar without using new flags by using the processed event state 
+(input server inside app manager would need to send events marked as processed
+instead of discarding them..) I could also add the Exclusive flag to omicron and
+make it a somewhat core feature.
+
+
+Implement as new integrated input server that also takes care of device association
+and window management.
+- To work, need to modify InputServer to support event routing: specific event
+sources only get sent to specific clients.
+- Need `RayPointMapper` in WandService: `RayPointMapper` derived classes that generate pointer coords 
+(normalized) based on a ray.
+
+app manager keeps track of acquired devices:
+```
+    String myDeviceRoutingTable[MaxServiceTypes][MaxServiceIds][MaxSourceIds]
+```
+
+#### Workflow for event ####
+- receive Wand/pointer event. Wand event has been processed through `RayPointMapper`
+and contains normalizer 2D pos data.
+- If event source is associated, mark event as such and send to specified client. **done**
+- If event is a pointer or wand, find target application as follows:
+    - For wand events **convert** to pointer event by denormalizing coords.
+    - See what app lies under pointer 2d coords.
+    - send event to specified app.
+
+
+#### Wishlist ####    
+appmanager might also include an olauncher daemon, so everything runs
+within a single process. In this case, appmanager would connect to oinputserver
+on other machine to receive input events.
+
+
+--------------------------------------------------------------------------------
+### WandPointerSwitcher ###
 Pointer data is needed for
 - window management when the wand is not acquired by any application.
 - 2D ui input within an application when pointer is over some desired ui container.
 
-Pointer from mocap events: three ways of outputting pointer data:
+Client side: `WandPointerSwitcher`. Mode:
+- `Wand` - forward wand events
+- `Pointer` - forward pointer events (use canvas info to adjust coords)
+- `Auto` - Wand/pointer switch when pointer is on children of a specified container/
+This class needs to be implemented in `omegaTooklit` or `mvi` since it uses Container.
 
-#### Put in Mocap event extra data ####
-**CON**: user code will not have direct access to wand buttons. No real 
-advantages over want extra data embedding.
-
-#### Put in Wand event extra data ####
-**CON** some client-side processing needed if we want to use pointer data as 
-normal pointer events.
-
-Client side: `WandRayService`
-
-
-#### Put in new Pointer event ####
-Need to generate this from Wand events, so service may be either extension of
-`WandService` or it has to execute after it.
-
-**PRO**: all code using pointer events will be compatible right away
-**CON**: more data to transmit. If application only wants to use wand version
-of event, it needs to explicitly filter out pointer events with same source id.
-There may be issues with backwards compatibility
 
 --------------------------------------------------------------------------------
 ### Tracked stereo auto-disable ###
@@ -44,6 +73,23 @@ Implement in `omegaToolkit`
 - `Camera target`
 - `orientationThreshold(Vector3 v, float thresh)`
 - `positionThreshold(Vector3 v)` 
+
+--------------------------------------------------------------------------------
+### olauncher as a file viewer ###
+Syntax: `olaunch [url] -s [viewer script]`
+**note** url can be prefixed with option `-u` if we can't make drag/drop working with 
+optional string.
+
+- if no url specified, launch program as usual
+- if url is a local file (use findfile to locate), add file to asset cache and add
+`-x setFile("file name")` to the orun command line.
+- if url is not a local file (could be a web address) do not copy file and just
+pass address to orun command line like indicated above.
+
+- if an entire folder is passed to orun (to simplify just check if no extension 
+is present), run like now, but automatically launch a script file with the same
+name as the folder. i.e. `olauncher -s myapp` is the same as `olauncher -s myapp/myapp.py`
+
 
 --------------------------------------------------------------------------------
 ### PointCloud: LOD issues ###
