@@ -27,20 +27,85 @@ sources only get sent to specific clients.
 - Need `RayPointMapper` in WandService: `RayPointMapper` derived classes that generate pointer coords 
 (normalized) based on a ray.
 
-app manager keeps track of acquired devices:
+
+#### Routable input event server ####
+Event routing is based on user id field of events
 ```
-    String myDeviceRoutingTable[MaxServiceTypes][MaxServiceIds][MaxSourceIds]
+    Dictionary<uint, Ref<MissionControlConnection> > myUserAppTable;
 ```
+
+**Associating service ids**
+For services like porthole its easy and can be done automatically based on connection id.
+For head/wand mocap data it can be configuration based.
 
 #### Workflow for event ####
 - receive Wand/pointer event. Wand event has been processed through `RayPointMapper`
-and contains normalizer 2D pos data.
+and contains normalized 2D pos data.
 - If event source is associated, mark event as such and send to specified client. **done**
+also, if de-association button is pressed, device association is deleted. 
+**note** association is based on service id, so all events with same service id are 
+routed to same app.
 - If event is a pointer or wand, find target application as follows:
     - For wand events **convert** to pointer event by denormalizing coords.
     - See what app lies under pointer 2d coords.
     - send event to specified app.
+- If event is something else (i.e. keyboard) 
 
+#### Can everything be implemented is mcserver? ####
+Instead of creating a new separate app. `mcserver` would contain all the canvas
+management functionality. note that mcserver does not need to be aware of workspaces.
+workspaces are handled at application level. Therefore, workspace functionality 
+could still be implemented inside mvi module.. Issue with this: when apps connect
+we need to tell them to start up app  controller. without app controller, apps are not
+able to:
+- filter unacquired events.
+- manage canvas sizing/moving through input events.
+- manage workspaces (this could be considered an extension)
+
+**option: handle canvas sizing/moving on server?** - disadvantage of this is that
+application canvas can't be controlled anymore if app is not connected to a server..
+not desirable. so **NO**
+
+Conclusion: **nah don't do this.** mcserver doesn't even read in a config file
+and would need to be changed completely to work as an app manager. Just use it as
+a base but create a separate application inside the mvi module. In the future,
+everything may be joined into omegaToolkit.
+
+#### client start syntax ####
+Need to pass:
+- address of server
+- layout script (includes stating up AppController)
+- a config file that possibly has different service section to exclude services
+that should not be included when app connects to server
+- if app is to run in standalone mode, only thing to pass is the layout script.
+
+Ideally, want to only pass a thing to an app command line. I.e.
+- `myapp runwithappmanager.cfg --mc @hostname`
+Configuration file is used to disable undesired services and to specify layout 
+template script (which also creates AppController). 
+
+
+#### Work plan ####
+**day 2**
+- vrpnservice service user id
+- porthole service id grouping
+
+**day 3**
+- Implement RayPointMapper and CylindricalRayPointMapper in omicron. 
+- Update CAVE2 omicron input server and test, printing out written values in event. 
+- fix stereo
+
+**day 4** 
+- input device acquire/unacquire function
+- controllable canvas positioning/size
+- canvas-based event routing
+
+**day 5**
+- improvements to canvas z layering. 
+- always to bottom and always to top layers
+
+**day 6** 
+basic app launcher
 
 #### Wishlist ####
 appmanager might also include an olauncher daemon, so everything runs

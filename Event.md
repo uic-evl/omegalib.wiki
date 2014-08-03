@@ -1,4 +1,4 @@
-## `class Event`
+## `class Event` ##
 > **Last revision:** ver. 4.2-alpha6 - 26 August 2013
 
 > [[module omega | Python-Reference#module-omega]]
@@ -8,14 +8,15 @@ Encapsulates information about input events.
 Input events are explained in more detail [here](https://github.com/uic-evl/omicron/wiki/EventReference).
 This class is used within the context of an event handler function, registered through the `setEventFunction` call. The `EventType`, `EventFlags`, `EventExtraDataType`, `ServiceType` are together with the event class. 
 
-### Methods
+### Methods ###
 Method(s)| Description
 |---|---|
 `isKeyDown(int key)`, `isKeyUp(int key)`| Check if a key has been pressed / depressed in this event. Use this for keyboard-generated events. `key` should be a keyboard scan-code. Convert between characters and scan-codes using the python `ord` function: `isKeyDown(ord('A'))`
 `isButtonDown(button)`, `isButtonUp(button)`| 
 `bool isFlagSet(button)`| Check is a button or key is marked as pressed in this event.
 `getAxis(index)`| Gets the value for the specified axis (if available) Non available axes return 0 by default.
-`getSourceId()`| 
+`int getServiceId()`| Gets the identifier of the service that generated this event.
+`int getUserId()`| Gets the identifier of the user associated with this event.
 `getType()`| 
 `getServiceType()`| 
 `getPosition()`,	`getOrientation()`| 

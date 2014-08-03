@@ -6,7 +6,7 @@
 
 An entity is a drawable thing that derives from a scene node. Entities offer additional functionality for 3d model visualization, like transparency, rendering effects and link to motion capture tracked objects. Upon creation, entities are attached to the scene root, but they can be attached to different nodes in the scene after creation.
 
-### Methods
+### Methods ###
 Method(s)| Description
 |---|---|
 **Visual Properties**| 
