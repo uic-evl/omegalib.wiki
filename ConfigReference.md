@@ -1,8 +1,8 @@
-> **Last revision:** ver. 6.0 - 6 June 2014
+> **Last revision:** ver. 6.0 - 14 August 2014
 
 Omegalib applications use configuration files to learn about the the hardware they run on. Configuration files describe the capabilities and geometry of the display system, supported input devices, and network configurations for clustered systems. The omegalib distribution contains several configration files to test applications out of the box (i.e. to run them windowed on a standard PC). Programmers and system administrators can learn about configuration files to customize omegalib applications for other display and input systems.
 
-## Configuration file types
+## Configuration file types ##
 Omegalib applications are usually based on two distinct configuration files: the **system configuration file** and the **application configuration file**.
 
 The system configuration file determines the properties of the system the application will run on such as:
@@ -20,16 +20,16 @@ The application configuration file contains application-specific options, as det
 </code>
 This application configuration specifies no option other than which system configuration file to use (in this case, `system/desktop.cfg`)
 
-## Loading configuration files
+## Loading configuration files ##
 By default, applications try to open an application configuration file with the application name and a `cfg` extension. If not found, the library will search for `default.cfg`. The default configuration file can be changed by passing a different file as the first argument to an omegalib application.
 
-## System configuration syntax
+## System configuration syntax ##
 Configuration files follow the syntax of libconfig. Each section has a name and is delimited by curly braces. Section contain name-value pairs. Values can be of different types (Boolean, String, Integer, Floating point, Vector of integers or floating points).
 
 A system configuration file contains several sections. A few of them (like the `display` section) are mandatory, while other are optional. The following paragraphs describe the structure of each supported section.
 
 ---------------------------------------------------------------------------------------------------
-### Global configuration options
+### Global configuration options ###
 
 These options go directly into the `config` section of the configuration file
 - `pythonShellEnabled` (bool): enables the interactive python console.
@@ -42,7 +42,7 @@ These options go directly into the `config` section of the configuration file
 > **NOTE** the `pythonShellEnabled` settng can be specified in the application config file as well. Setting in the application configuration **overrides** the setting in system configuration
 
 ---------------------------------------------------------------------------------------------------
-### `display` section
+### `display` section ###
 The display configuration section describes the display system geometry, resources and rendering modes used by omegalib. The `display` section contains the following entries:
 - `type` (String, required): The type of the display system manager running the display system. Can be one of the following values
 - `"Equalizer"`: Uses Equalizer to manage the display system.
@@ -71,7 +71,7 @@ The display configuration section describes the display system geometry, resourc
 - (**v6.0**) `canvasPosition` (int 2D array) - the pixel position of the startup viewport.
 - (**v6.0**) `canvasSize` (int 2D array) - the pixel size of the startup viewport.
 
-#### Node launcher and Node killer commands
+#### Node launcher and Node killer commands ####
 The `nodeLauncher` and `nodeKiller` commands are used to respectively start and stop slave instances of omegalib in a cluster configuration. For instance, for a linux cluster config (assuming you can password-less ssh into the remote nodes from the head node), you probably want to use these lines:
 ```
 nodeLauncher = "ssh -n %h cd %d; %c";
@@ -84,12 +84,13 @@ Note that the following substitutions are performed on those strings:
 - %c -> executable name
 
 
-#### Node Configuration
+#### Node Configuration ####
 The `display` `tiles` section contains the configuration of all the tiles in the display system. tiles are grouped by node. Each node represents a machine that is physically connected to a set of tiles in the display system.
 
 A node configuration has the following entries:
 - `hostname`
 - `port`
+- (**v6.0**) `enabled` (bool, default `true`) When set to false, this node will not be started.
 
 A node configuration also contains a set of sub-blocks: each one holds the configuration for a single physical tile.
 Example:
@@ -104,7 +105,7 @@ Example:
 ```
 
 
-#### Tile Configuration
+#### Tile Configuration ####
 - `stereoMode` (string, default `Mono`) - Sets the default stereo mode for the display system. Supported values are `Mono`, `SideBySide`, `Interleaved`. If left unspecified, the stereo mode specified in the `display` section mode will be used.
 - `invertStereo` (bool, default `false`) - when set to true and stereo is enabled, invert left and right eyes. 
 - `device`
@@ -136,7 +137,7 @@ Example:
 
  
 ---------------------------------------------------------------------------------------------------
-### `ui` section
+### `ui` section ###
 
 - `menuRayPlaceEnabled` (bool)
 - `menuDefaultPosition` (Vector3f)
@@ -150,7 +151,7 @@ Example:
  
 
 ---------------------------------------------------------------------------------------------------
-### `sound` section
+### `sound` section ###
 
 - `soundServerIP`
 - `soundServerPort`
@@ -176,7 +177,7 @@ Example:
 ```
 
 ---------------------------------------------------------------------------------------------------
-### `services` section
+### `services` section ###
 
 The `services` section can be alternatively called `input` for compatibility reasons. This section lists all the event services that should run at startup, and their configuration.
 
@@ -195,7 +196,7 @@ Example:
 
 
 ---------------------------------------------------------------------------------------------------
-### `camera` section
+### `camera` section ###
 
 The `camera` section configures the default camera.
 - `position` (Vector3): sets the initial navigational position of the camera.
@@ -217,7 +218,7 @@ Example:
 
 
 ---------------------------------------------------------------------------------------------------
-### `interactor` section
+### `interactor` section ###
 
 The `interactor` section configures the standard interactor mode for the application
 - `style` (String - one of `wand` `mouse`)
@@ -234,7 +235,7 @@ Example:
 
 
 ---------------------------------------------------------------------------------------------------
-### `defaultFont` section
+### `defaultFont` section ###
 
 The `defaultFont` section configures the fond used by default by all ui elements.
 - `filename` (String): path to a font file
@@ -249,7 +250,7 @@ Example:
 ```
 
 ---------------------------------------------------------------------------------------------------
-### `console` section
+### `console` section ###
 The `console` section configures the on-screen console.
 - `font` (Subsection): configures the console font, following the same syntax used for the `defaultFont` section.
 - `lines` (int): sets the number of lines displayed by the console.
@@ -267,7 +268,7 @@ Example:
 ```
 
 ---------------------------------------------------------------------------------------------------
-### `missionControl` section
+### `missionControl` section ###
 Example:
 ```python
 	missionControl:
@@ -276,10 +277,10 @@ Example:
 	};
 ```
 
-## Application configuration syntax
+## Application configuration syntax ##
 The application configuration file contains configuration sections associated to each application. Altough applications can read and use custom configuration parameters, we list here a few common ones
 
-### `orun` section
+### `orun` section ###
 This section contains options used by the standard `orun` application used to launch omegalib python scripts.
 - `initScript` (String): name or path to a script that will be launched at startup. Default is `orun_init.py`
 - `appStartFunction` (String): name of a function that will be launched every time orun resets the current application or loads a new one. This function is typically defined in the init script. Default is `_onAppStart()`
