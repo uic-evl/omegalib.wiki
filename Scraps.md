@@ -6,124 +6,85 @@ omegalib core library or any of the modules.
 
 --------------------------------------------------------------------------------
 ### MVI: app manager ###
-App has 1 associated device. Associated device **does not** control canvas. all others do.
-Applications receive events from both associated and non-associated devices. Associated
-devices get processed normally. Non-associated devices get filtered from everything 
-**except** the service/module that handles canvas placement (the **application controller**)
-The application controller needs to know which device is associated to perform event
-filtering. given an event, application controller can work as follows:
-- see if event has a custom `Exclusive` flag set. If it does, let it live. If it
-does not, process for canvas purposes then mark as processed. I could work out 
-something similar without using new flags by using the processed event state 
-(input server inside app manager would need to send events marked as processed
-instead of discarding them..) I could also add the Exclusive flag to omicron and
-make it a somewhat core feature.
-
-
-Implement as new integrated input server that also takes care of device association
-and window management.
-- To work, need to modify InputServer to support event routing: specific event
-sources only get sent to specific clients.
-- Need `RayPointMapper` in WandService: `RayPointMapper` derived classes that generate pointer coords 
-(normalized) based on a ray.
-
-
-#### Routable input event server ####
-Event routing is based on user id field of events
-```
-    Dictionary<uint, Ref<MissionControlConnection> > myUserAppTable;
-```
-
-**Associating service ids**
-For services like porthole its easy and can be done automatically based on connection id.
-For head/wand mocap data it can be configuration based.
-
-#### Workflow for event ####
-- receive Wand/pointer event. Wand event has been processed through `RayPointMapper`
-and contains normalized 2D pos data.
-- If event source is associated, mark event as such and send to specified client. **done**
-also, if de-association button is pressed, device association is deleted. 
-**note** association is based on service id, so all events with same service id are 
-routed to same app.
-- If event is a pointer or wand, find target application as follows:
-    - For wand events **convert** to pointer event by denormalizing coords.
-    - See what app lies under pointer 2d coords.
-    - send event to specified app.
-- If event is something else (i.e. keyboard) 
-
-#### Can everything be implemented is mcserver? ####
-Instead of creating a new separate app. `mcserver` would contain all the canvas
-management functionality. note that mcserver does not need to be aware of workspaces.
-workspaces are handled at application level. Therefore, workspace functionality 
-could still be implemented inside mvi module.. Issue with this: when apps connect
-we need to tell them to start up app  controller. without app controller, apps are not
-able to:
-- filter unacquired events.
-- manage canvas sizing/moving through input events.
-- manage workspaces (this could be considered an extension)
-
-**option: handle canvas sizing/moving on server?** - disadvantage of this is that
-application canvas can't be controlled anymore if app is not connected to a server..
-not desirable. so **NO**
-
-Conclusion: **nah don't do this.** mcserver doesn't even read in a config file
-and would need to be changed completely to work as an app manager. Just use it as
-a base but create a separate application inside the mvi module. In the future,
-everything may be joined into omegaToolkit.
 
 #### client start syntax ####
-Need to pass:
-- address of server
-- layout script (includes stating up AppController)
-- a config file that possibly has different service section to exclude services
-that should not be included when app connects to server
-- if app is to run in standalone mode, only thing to pass is the layout script.
-
 Ideally, want to only pass a thing to an app command line. I.e.
 - `myapp runwithappmanager.cfg --mc @hostname`
 Configuration file is used to disable undesired services and to specify layout 
 template script (which also creates AppController). 
 
+#### Multi App Input ####
+
+**User-controllable inputs (pointer, wand, keyboard)**
+- When alt button not pressed, only one associated application receives input
+- When alt button is pressed, if input is pointer or wand, it's 2D position is
+used to select app that will receive input event. Application will typically go
+in alt mode and use the event to control the canvas. Wand events will be 
+converted to pointer directly on appmanager side (no reason to convert twice..).
+App COntrollwe will receive them and correctly process them as canvas control events.
+- When alt button is released, event will be set to pointed-at application. 
+Pointed-at application will become the associated one for the corresponding user id.
+Application received release vent and AppCOntroller saves user id for future event
+handling.
+
+**Other events**
+Other events are sent to all apps. Apps then use them ie.e to control camera, if
+the event user id corresponds to the associated user id. This makes it possible
+to have a user control one app but be tracked by multiple apps. Or control one
+app without losing tracking in another.
 
 #### Work plan ####
-**day 2**
-- vrpnservice service user id
-- porthole service id grouping
-
-**day 3**
-- Implement RayPointMapper and CylindricalRayPointMapper in omicron. 
-- Update CAVE2 omicron input server and test, printing out written values in event. 
-- fix stereo
-
-**day 4** 
-- input device acquire/unacquire function
-- controllable canvas positioning/size
+**day 5**
 - canvas-based event routing
 
-**day 5**
+**day 6** 
 - improvements to canvas z layering. 
 - always to bottom and always to top layers
-
-**day 6** 
-basic app launcher
 
 #### Wishlist ####
 appmanager might also include an olauncher daemon, so everything runs
 within a single process. In this case, appmanager would connect to oinputserver
 on other machine to receive input events.
 
+#### Wishlist 2: Control App Launching through appmanager ####
+Launching multiple apps from console is annoying becase you need one open terminal
+for each app you want to launch. Applications could be launched by communicating
+directly with appmanager. From appmanager terminal, or through mcsend (**note**:
+from mcsend appmanager needs to be able to see that mc connection is not from an
+application, if this could cause things to break...)
+```
+> mcsend :o [executable or .py file...]
+```
+Note, mcsend should be able to receive some output back with application id so
+it can use the id to control app or kill it. Alternatively, user can give app a
+name that is used for future interaction.
+
 
 --------------------------------------------------------------------------------
 ### WandPointerSwitcher ###
+`WandPointerSwitcher` is a service
+
 Pointer data is needed for
 - window management when the wand is not acquired by any application.
 - 2D ui input within an application when pointer is over some desired ui container.
 
-Client side: `WandPointerSwitcher`. Mode:
-- `Wand` - forward wand events
-- `Pointer` - forward pointer events (use canvas info to adjust coords)
-- `Auto` - Wand/pointer switch when pointer is on children of a specified container/
+Client side: `WandPointerSwitcher`. config options:
+- `alwaysPointer` - when set to true, always generate pointer events
+- `switchButton` - when set, the button will enabme switching between pointer and wand mode.
+
+WandPointerSwitcher can also have a list of containers: when wand points to one
+of these containers, switching happens. 
+
 This class needs to be implemented in `omegaTooklit` or `mvi` since it uses Container.
+
+#### WandPointerSwitcher revision 15Aug ####
+After revisions to pointer/app management wandpointerswitcher may be unnecessary
+- button switching is not needed, only time switchin is needed is when wand is
+over a user interface.. Do directly in UiModule. Two ways
+- register UiModule or small internal class as service, which will do pretty much
+the same as 'WandPointerSwitcher'. Switching automatically happens if pointer 
+interaction is enabled and **container pointed at** is enabled. For now, it's
+probably enough to just iterate over containers contained by the root. 
 
 
 --------------------------------------------------------------------------------
@@ -179,63 +140,5 @@ module initialization code calls `cyclopsPythonApiInit`.
 To keep backwards compatibility with apps expecting cyclops to be auto-loaded,
 just add `import cyclops_loader` to system config `initCommand` or (better) 
 to `default_init.py`
-
-
-
-## Closed ##
-### MVI: Workspace and Canvas Allocation ###
-- :white_check_mark: **need** `Rect Rect::subtract(Rect r)` to compute convex rect subtraction.
-- :white_check_mark: **need** `eq::SystemWindow.bringToFront()` with OS-dependent implementations
-- WorkspaceManager immediately executed workspace activation requests. Workspace
-activation requests are always successful. If connected to an app controller,
-workspace manager inform controller of allocation.
-- Current workspace allocator will also take care of initializing porthole for 
-input capture & doing input redirection from web interface input events.
-- :white_check_mark: rename `WorkspaceAllocator` to `AppManager` 
-- :white_check_mark: rename `WorkspaceManager` to `WorkspaceLibrary`
-- :white_check_mark: remove activation methods from `Workspace`
-- :white_check_mark: rename `AppControlOverlay` to `AppController`
-
-
-#### General workflow ####
-1. :white_check_mark: `AppController`: Application is **a.** moved/resized or **b.** set to 
-predefined workspace. In both cases, I obtain a new canvas rect `r`. In **b.** 
-queue workspace `onActivated` command for execution. 
-2. :white_check_mark: At beginning of movement in **a** or upon workspace activation in **b** also 
-bring application canvas to front, calling: `DisplayConfidg.bringToFront()`. Method sets 
-internal flag `bringToFront` request which windows use next frame, and gets reset
-upon window update.
-3. :white_check_mark: call `AppController.setAppCanvas(Rect r)`. Call sets local canvas rect and, if 
-connected to an app manager through mission control, send command. 
-`AppManager.onAppCanvasChange(cli-name, x, y, w, h)`. 
-
-**on server**
-inside `AppManager.onAppCanvasChange(cli-name, x, y, w, h)`:
-
-1. set cli-name to max z level, update stored workspace rect.
-2. call `AppManager.computeApplicationCanvases()` which will generate canvas rect
-for all applications using the non-overlapping algorithm. Apps whose canvas has been
-modified get marked.
-3. :white_check_mark: call `AppManager.updateAppCanvases()`, which iterates apps and for each app 
-whose canvas has been modified sends a command: `getDisplayConfig().setCanvasRect()` 
-(we probably don't need to call an intermediate method on AppManager, so don't do
-it for now)
-
-#### AppManager design ####
-:white_check_mark:
-```
-class AppManager
-{
-    struct AppInstance
-    {
-        String id;
-        Rect targetCanvas;
-        Rect currentCanvas;
-        int z;
-    }
-    Dictionary<String (cli name),  Ref<AppInstance> myAppInstanceDictionary;
-    unsigned int myCurrentTopZ;
-}
-```
 
 
