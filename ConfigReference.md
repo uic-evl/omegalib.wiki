@@ -28,7 +28,7 @@ Configuration files follow the syntax of libconfig. Each section has a name and 
 
 A system configuration file contains several sections. A few of them (like the `display` section) are mandatory, while other are optional. The following paragraphs describe the structure of each supported section.
 
----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 ### Global configuration options ###
 
 These options go directly into the `config` section of the configuration file
@@ -41,7 +41,27 @@ These options go directly into the `config` section of the configuration file
 
 > **NOTE** the `pythonShellEnabled` settng can be specified in the application config file as well. Setting in the application configuration **overrides** the setting in system configuration
 
----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
+### `platform` section ###
+The platform section Contains generic information about the platform (software, 
+hardware and runtime), obtained by parsing the 'config/platform' section in the 
+system configuration file. Platform settings are globally accessible and are
+hints that user code can use to customize its execution on different platforms.
+Values saved in this section can be accessed in C++ through the [Platform](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_1_1_platform.html) class.
+
+**example**
+```
+platform:
+{
+    // Flag: will be accessible through Platform::is("CAVE2")
+    CAVE2 = true;
+    
+    // COmmon option: will be accessible through Platform::scale
+    scale = 4.0;
+}
+```
+
+--------------------------------------------------------------------------------
 ### `display` section ###
 The display configuration section describes the display system geometry, resources and rendering modes used by omegalib. The `display` section contains the following entries:
 - `type` (String, required): The type of the display system manager running the display system. Can be one of the following values
