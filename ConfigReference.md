@@ -42,7 +42,7 @@ These options go directly into the `config` section of the configuration file
 > **NOTE** the `pythonShellEnabled` settng can be specified in the application config file as well. Setting in the application configuration **overrides** the setting in system configuration
 
 --------------------------------------------------------------------------------
-### `platform` section ###
+### (**v6.0**) `platform` section ###
 The platform section Contains generic information about the platform (software, 
 hardware and runtime), obtained by parsing the 'config/platform' section in the 
 system configuration file. Platform settings are globally accessible and are
