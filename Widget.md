@@ -5,7 +5,7 @@
  
 Base class for GUI elements
 
-### Methods
+### Methods ###
 Method(s)| Description
 |---|---|
 `setVisible(bool visible)`, `bool isVisible()`| Gets or sets the visibility for the widget
@@ -16,6 +16,7 @@ Method(s)| Description
 `int getWidth()`, `'setWidth(int value)`| Gets or sets the widget width
 `int getHeight()`, `'setHeight(int value)`| Gets or sets the widget height
 |`setAutosize(bool value)`, `bool getAutosize()` | Enables / disables autosize mode.
+| (**v6.0**) `updateSize()` | Forces a size recalculation for the widget.
 `setName(stirng name)`, `string getName()`| Gets or sets the widget name
 `setStyle(string style)`| Sets one or more widget styles as `key: value` pairs
 (**v6.0**) `setActiveStyle(string style)` `string getActiveStyle()`| Gets or sets the style used when the widget is active.
