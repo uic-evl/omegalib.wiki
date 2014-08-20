@@ -3,7 +3,7 @@
 > [[module omega | Python-Reference#module-omega]]
 > wraps [omega::PixelData](http://omegalib.googlecode.com/svn/refdocs/trunk/html/structomega_1_1_pixel_data.html)
  
-### Methods
+### Methods ###
 Method(s)| Description
 |---|---|
 **static** `PixelData create(int width, int height, Format fmt)` | Creates a new pixel data object. For format, see bottom of this page.
@@ -15,6 +15,7 @@ Method(s)| Description
 `int getPixelB(int x, int y)` | Read the green component of the pixel at the specified position. Returns -1 if the pixel is out of bounds. The value is returned as a byte (0-255)
 `int getPixelA(int x, int y)` | Read the green component of the pixel at the specified position. Return 255 if the image has no alpha channel. Returns -1 if the pixel is out of bounds. The value is returned as a byte (0-255)
 `setPixel(int x, int y, int r, int g, int b, int a)` | Set a pixel at the specified position. Pixel components should be specified as byte values (0-255). Alpha is ignored for images without an alpha channel.
+(**v6.0**) `resize(int width, int height)` | Resets this pixeldata object to a new width/height. Data currently contained in the pixel data object will be deleted
 
 ### Supported Formats
 Pixel data formats are listed in the `PixelFormat` enumeration. Valid values are:
