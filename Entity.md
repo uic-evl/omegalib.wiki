@@ -1,4 +1,4 @@
-> **Last revision:** ver. 5.0 - 31 October 2013
+> **Last revision:** ver. 6.0 - 21 August 2014
 
 > [module cyclops](Python-Reference#module-cyclops)
 > extends [[SceneNode]]
@@ -18,10 +18,6 @@ Method(s)| Description
 `addMaterial(Material m)`| Adds a [[Material]] layer to this entity. The Entity visuals will be automatically updated.
 `setEffect(string effectDefinition)`| Sets the rendering effect for the entity
 `setLayer(SceneLayer layer)`, `SceneLayer getLayer()` | Gets or sets thsi entity layer. See [[SceneLayer]].
-**EXPERIMENTAL Context menu**| 
-`Menu createContextMenu()`| Creates a context menu attached to this entity. When the user selectes the entity, the menu will pop up. Returns a [[Menu]] object
-`Menu getContextMenu()`| Gets the attached context menu for the entity if one has been set. See [[Menu]].
-`deleteContextMenu()`| Deletes a context menu attached to this entity
 **Entity Pieces**| Entities can be made up by multiple components (pieces). For instance, complex loaded models may have multiple parts that we want to manipulate separately.
 `(string list) listPieces(string path)`| Returns a list containing the names of all the entity pieces in the specified path. A path is a list of node names in the entity node tree. Use an empy string to list all the piece names connected directly to the entity root.
 `SceneNode getPiece(string path)`| Returns a [[SceneNode]] for a piece identified by the passed `path`. If no piece exists for `path`, returns `None`. All basic [[SceneNode]] functions work on entity pieces, but  pieces can't be detached from this entity and attached to another one (doing so will not influence their transform, since it is always local to the owner entity).
