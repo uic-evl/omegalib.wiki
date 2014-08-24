@@ -43,7 +43,7 @@ You should now be able to open the generated Visual Studio solution and build ev
 ### Step 3: running a demo
 You can run a demo by going on the output folder of your binary directory (`bin/debug` or `bin/release` depending on which configuration you built). A good basic demo to test is `ohello.exe`:
 <p align="middle"><img src="http://omegalib.googlecode.com/svn/wiki/Building/ohello.png" width="500"/></p><p align="middle">
-*If you see this, you have succesfully built omegalib. You deserve ice cream!*
+*If you see this, you have succesfully built omegalib. You deserve ice cream!* :icecream: 
 
 Another way to run an application is to right click on it inside visual studio (all applications are in the `apps` solution folder), select **Set as StartUp Project** and click on the run button.
 
@@ -67,7 +67,7 @@ Just download the script somewhere, make it executable and run it:
 > chmod +x getomega
 > ./getomega
 ```
-That's it! The script will clone the git repository, generate a makefile for your platform and start a build. Go get a coffee. This will take a bit :)
+That's it! The script will clone the git repository, generate a makefile for your platform and start a build. Go get a :coffee:. This will take a bit :smile: 
 
 By default the command builds the master version of omegalib. If you want to build a specific tagged version, add its name as a command line argument, like `./getomega v4.1`. The script will create a separate directory for every version you build, so you can have more than one side-by-side.
 
