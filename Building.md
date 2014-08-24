@@ -14,7 +14,7 @@ This section explains how to build omegalib on Windows. The basic procedure and 
 
 ### Requirements
 - [A Git environment](http://msysgit.github.io/)
-- Visual Studio 2012 (Express Edition works fine), [Download it here](http://www.microsoft.com/en-us/download/details.aspx?id=34673)
+- Visual Studio 2010 or 2012 (Express Edition works fine), [Download it here](http://www.microsoft.com/en-us/download/details.aspx?id=34673)
 - CMake [Download it here](http://www.cmake.org/cmake/resources/software.html)
 
 
