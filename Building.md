@@ -54,6 +54,7 @@ As for windows, you will need git and cmake installed. Use the package manager t
 - `bison`
 - `libreadline-dev`
 - `zlibc`
+
 Together with other basic libraries and tool like the openGL developement libs and the g++ compiler
 
 ### Fast install script
