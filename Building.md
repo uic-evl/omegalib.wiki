@@ -5,7 +5,7 @@ On most platforms, omegalib is distributed as a source-only project. Users are r
 
 ## Operating system support
 This is the current supported status of omegalib:
-- **Windows XP/Vista/7:** VS2012, VS2010 32bit builds and is regularly tested. VS2008 32bit deprecated and may not work. 64bit builds should work but are not tested regularly.
+- **Windows XP/Vista/7:** VS2012, VS2010 32bit builds and is regularly tested. VS2008 32bit deprecated and may not work. 64bit core builds should work but require cmake options tweaking are not tested regularly. 64bit builds of third party modules not tested.
 - **Linux:** 64bit builds and is regularly tested (SUSE). 32bit tested and running on Ubuntu.
 - **OSX, Intel:** Works on Mac OSX 10.7 and higher.
 
@@ -14,7 +14,7 @@ This section explains how to build omegalib on Windows. The basic procedure and 
 
 ### Requirements
 - [A Git environment](http://msysgit.github.io/)
-- Visual Studio 2012 (Express Edition works fine), [Download it here](http://www.microsoft.com/en-us/download/details.aspx?id=34673)
+- Visual Studio 2010 or 2012 (Express Edition works fine), [Download it here](http://www.microsoft.com/en-us/download/details.aspx?id=34673)
 - CMake [Download it here](http://www.cmake.org/cmake/resources/software.html)
 
 
@@ -43,7 +43,7 @@ You should now be able to open the generated Visual Studio solution and build ev
 ### Step 3: running a demo
 You can run a demo by going on the output folder of your binary directory (`bin/debug` or `bin/release` depending on which configuration you built). A good basic demo to test is `ohello.exe`:
 <p align="middle"><img src="http://omegalib.googlecode.com/svn/wiki/Building/ohello.png" width="500"/></p><p align="middle">
-*If you see this, you have succesfully built omegalib. You deserve ice cream!*
+*If you see this, you have succesfully built omegalib. You deserve ice cream!* :icecream: 
 
 Another way to run an application is to right click on it inside visual studio (all applications are in the `apps` solution folder), select **Set as StartUp Project** and click on the run button.
 
@@ -54,6 +54,7 @@ As for windows, you will need git and cmake installed. Use the package manager t
 - `bison`
 - `libreadline-dev`
 - `zlibc`
+
 Together with other basic libraries and tool like the openGL developement libs and the g++ compiler
 
 ### Fast install script
@@ -66,7 +67,7 @@ Just download the script somewhere, make it executable and run it:
 > chmod +x getomega
 > ./getomega
 ```
-That's it! The script will clone the git repository, generate a makefile for your platform and start a build. Go get a coffee. This will take a bit :)
+That's it! The script will clone the git repository, generate a makefile for your platform and start a build. Go get a :coffee:. This will take a bit :smile: 
 
 By default the command builds the master version of omegalib. If you want to build a specific tagged version, add its name as a command line argument, like `./getomega v4.1`. The script will create a separate directory for every version you build, so you can have more than one side-by-side.
 
