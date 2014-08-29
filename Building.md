@@ -48,12 +48,13 @@ You can run a demo by going on the output folder of your binary directory (`bin/
 Another way to run an application is to right click on it inside visual studio (all applications are in the `apps` solution folder), select **Set as StartUp Project** and click on the run button.
 
 ---------------------------------------------------------------------------------------------------
-## Building on Mac / Linux
+## Building on Mac / Linux ##
 As for windows, you will need git and cmake installed. Use the package manager that comes with your OS/Distro to find and install them. On linux, you will also need the following installed
 - `flex`
 - `bison`
 - `libreadline-dev`
 - `zlibc`
+- (**optional but highly recommended**) Python 2.7 (3.x not supported yet)
 
 Together with other basic libraries and tool like the openGL developement libs and the g++ compiler
 
