@@ -4,6 +4,23 @@ omegalib core library or any of the modules.
 
 ## Works In Progress ##
 
+## Wishlist ##
+
+--------------------------------------------------------------------------------
+### AppController fixes ###
+- exit button not working
+- (appmgr) app activation: do based on mode switch button. When mode switch
+button is released, application under the pointer becomes active one
+
+--------------------------------------------------------------------------------
+### PointCloud: LOD issues ###
+pointCloud vis seems to break for larger point clouds
+- use example dataset and identify break parameters (pc size, batch size, ...)
+
+**LOD branch?**
+- point cloud: create LOD branch, bring back master to non-lod ver?
+- ENDURANCE app: add LOD flag to choose point cloud mode?
+
 --------------------------------------------------------------------------------
 ### olauncher as a file viewer ###
 Syntax: `olaunch [url] -s [viewer script]`
@@ -19,16 +36,4 @@ pass address to orun command line like indicated above.
 - if an entire folder is passed to orun (to simplify just check if no extension 
 is present), run like now, but automatically launch a script file with the same
 name as the folder. i.e. `olauncher -s myapp` is the same as `olauncher -s myapp/myapp.py`
-
-## Wishlist ##
-
---------------------------------------------------------------------------------
-### PointCloud: LOD issues ###
-pointCloud vis seems to break for larger point clouds
-- use example dataset and identify break parameters (pc size, batch size, ...)
-
-**LOD branch?**
-- point cloud: create LOD branch, bring back master to non-lod ver?
-- ENDURANCE app: add LOD flag to choose point cloud mode?
-
 
