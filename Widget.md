@@ -47,16 +47,25 @@ Method(s)| Description
 `Widget getVerticalPrevWidget()`, `setVerticalPrevWidget(Widget w)` | Gets or sets the widget that will be selected when the user presses the up arrow on this widget.
 `bool isNavigationEnabled()`, `setNavigationEnabled(bool enabled)` | Enables key-based widget navigation on this widget, or checks its state.
 
-### Widget layers
+### Widget Events ###
+Note that event handlers can be attached to widgets or to widget containers - 
+i.e. if you want to have a single event handler for all the widgets in a container, 
+you can attach the event handler to the container itself.
+
+widget events traverse the container hierarchy backwards, until they find an 
+object that has a registered event handler.
+See https://github.com/uic-evl/omegalib/blob/master/src/omegaToolkit/ui/Widget.cpp#L403
+
+### Widget layers ###
 The method `getLayer()` returns a value from the `WidgetLayer` enumeration. The `WidgetLayer` enumeration contains the following values: `Front`, `Middle`, `Back`
 
-### Widget Blend Mode
+### Widget Blend Mode ###
 The method `getLayer()` returns a value from the `WidgetBlendMode` enumeration. The `WidgetLayer` enumeration:
 - `BlendInherit` sets the blend mode to inherited from parent
 - `BlendNormal` sets the blend mode to standard blending
 - `BlendAdditive` sets the blend mode to additive blending
 
-### Styles
+### Styles ###
 The methods `setStyle` and `setStyleValue` accept the following style keys:
 - `fill`: sets the widget fill color. Example: <code> widget.setStyleValue('fill', '#ff0000') </code>
 - `border`: sets the border style for all borders. widget fill color. Border style is a border width followed by a borer color. Example: <code> widget.setStyleValue('border', '2 #ffff00') </code>
@@ -64,8 +73,8 @@ The methods `setStyle` and `setStyleValue` accept the following style keys:
 - (**v6.0**) `alpha`: sets this widget transparency (between 0 and 1). same as the `setAlpha` method.
 - (**v6.0**) `scale` sets this widget scale. same as the `setScale` method.
 
-### Examples
-#### Custom Widget Navigation
+### Examples ###
+#### Custom Widget Navigation ####
 ``` python
 # Create a sub-menu that will contain the multiple columns
 mm = MenuManager.createAndInitialize()
