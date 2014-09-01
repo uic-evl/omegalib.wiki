@@ -287,7 +287,7 @@ Example:
 	};
 ```
 
----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------
 ### `missionControl` section ###
 Example:
 ```python
@@ -314,3 +314,7 @@ Example:
 		appStartFunction = "print('Application Restart!'); _myOwnStartFunction()";
 	};
 ```
+
+--------------------------------------------------------------------------------
+### (v6.0) 'modules' section ###
+Used for config-initialized engine modules. See https://github.com/uic-evl/omegalib/issues/101
