@@ -3,23 +3,23 @@
 
 On most platforms, omegalib is distributed as a source-only project. Users are responsible for creating binaries for their operating system and architecture. The build process is kept as simple as possible and should require very little configuration effort by the user. Omegalib can build out-of-the-box and has no external dependencies, unless the user wants to activate advanced functionalities like vtk support and osgEarth.
 
-## Operating system support
+## Operating system support ##
 This is the current supported status of omegalib:
 - **Windows XP/Vista/7:** VS2012, VS2010 32bit builds and is regularly tested. VS2008 32bit deprecated and may not work. 64bit core builds should work but require cmake options tweaking are not tested regularly. 64bit builds of third party modules not tested.
 - **Linux:** 64bit builds and is regularly tested (SUSE). 32bit tested and running on Ubuntu.
 - **OSX, Intel:** Works on Mac OSX 10.7 and higher.
 
-## Building on Windows
+## Building on Windows ##
 This section explains how to build omegalib on Windows. The basic procedure and requirements are similar for all supported operating systems, so you can use this as a general guideline.
 
-### Requirements
+### Requirements ###
 - [A Git environment](http://msysgit.github.io/)
 - Visual Studio 2010 or 2012 (Express Edition works fine), [Download it here](http://www.microsoft.com/en-us/download/details.aspx?id=34673)
-- CMake [Download it here](http://www.cmake.org/cmake/resources/software.html)
+- CMake 3.x [Download it here](http://www.cmake.org/cmake/resources/software.html)
 
 
   
-### Step 1: Download and configure the build
+### Step 1: Download and configure the build ###
 - clone the repository, in recursive mode (to make sure the omicron submodule is initialized): `git clone https://github.com/febret/omegalib.git --recursive`
 - Run cmake-gui.
 - In the **where is the source code** field, specify the directory where you checked out the source code.
@@ -37,10 +37,10 @@ This section explains how to build omegalib on Windows. The basic procedure and 
 - `source`: the source code directory, cloned from https://github.com/febret/omegalib.git 
 - `build`: the build and binaries directory
   
-### Step 2: building
+### Step 2: building ###
 You should now be able to open the generated Visual Studio solution and build everything. If you encounter any problem take a look at [the How to guide](HowTos).
  
-### Step 3: running a demo
+### Step 3: running a demo ###
 You can run a demo by going on the output folder of your binary directory (`bin/debug` or `bin/release` depending on which configuration you built). A good basic demo to test is `ohello.exe`:
 <p align="middle"><img src="http://omegalib.googlecode.com/svn/wiki/Building/ohello.png" width="500"/></p><p align="middle">
 *If you see this, you have succesfully built omegalib. You deserve ice cream!* :icecream: 
@@ -58,7 +58,7 @@ As for windows, you will need git and cmake installed. Use the package manager t
 
 Together with other basic libraries and tool like the openGL developement libs and the g++ compiler
 
-### Fast install script
+### Fast install script ###
 To perform a quick download and build of omegalib on Linux or OSX, you can use this script:
 http://uic-evl.github.io/omegalib/getomega
 
@@ -74,7 +74,7 @@ By default the command builds the master version of omegalib. If you want to bui
 
 If you want to see a list of available versions type `./getomega versions`. 
 
-### Step-by-step instructions
+### Step-by-step instructions ###
 The basic instructions are the same as for the Windows guide. Under linux, you will use make as your build system. To summarize, the process will be:
 - create a new directory for omegalib:
 - `mkdir omegalib`
@@ -93,10 +93,10 @@ The basic instructions are the same as for the Windows guide. Under linux, you w
 - run `make`
 - if the build succeeds, get in the `build/bin` directory and you should find your libraries and compiled demo applications.
  
-### Running on Mac
+### Running on Mac ###
 To run any omegalib app, you initially need to have X11 running. Go to /Applications/Utilities/ and run X11. If X11 is not running, you will get an error that the display cannot be initialized and see nothing!
 
-#### Environment variables on mac
+#### Environment variables on mac ####
 If you want to run omegalib applications from any directory, you will need to set some environment variables. What follows is an example of environment variables you should set on your system, where `<OMEGA_BUILD_DIR>` should be substituted to the path of your omegalib build directory.
 
 ```
@@ -105,7 +105,7 @@ setenv DYLD_LIBRARY_PATH <OMEGA_BUILD_DIR>/bin:<OMEGA_BUILD_DIR>/bin/osg:<OMEGA_
 ```
 
 ---------------------------------------------------------------------------------------------------
-## Installing modules
+## Installing modules ##
 Starting form version 5.0, omegalib features a fully modular design. This new design allows users to start with a very lightweight version of omegalib, and customize it with the modules they need. Modules are kept in separate repositories so each revision history is separate, and development by different users is easier. Modules can be installed at configuration time in CMake, either by clicking on the checkboxes for modules you want to install, or by listing the desired module names in the `MODULES` cmake variable.
 
 <p align="middle"><img src="https://raw.github.com/wiki/uic-evl/omegalib/Building/omegalib-modules-cmake.png" width="900"/></p><p align="middle">
@@ -122,17 +122,17 @@ The `vr-bundle` module (you can see it here: https://github.com/omega-hub/vr-bun
 
 
 ---------------------------------------------------------------------------------------------------
-## General troubleshooting
+## General troubleshooting ##
 
-### Configuration errors
+### Configuration errors ###
 At startup, omegalib looks for a file named `default.cfg` to configure the system and application. This file can be in your current working directory or, if one is not found there, omegalib will look in up in the omegalib source directory under `data`. You can see the content of this file here: https://github.com/febret/omegalib/blob/master/data/default.cfg
 
-By default, this file just redirects omegalib to the right system configuration file. If you are running on your laptop, you want to make sure `systemConfig="system/desktop.cfg' is the only uncommented line in the file.
+By default, this file just redirects omegalib to the right system configuration file. If you are running on your laptop, you want to make sure `systemConfig="system/desktop.cfg` is the only uncommented line in the file.
 
 For a full reference on configuration files check the [ConfigReference] page.
 
 ---------------------------------------------------------------------------------------------------
-## CMake options
+## CMake options ##
 This section is a quick guide to some build options offered in cmake.
 - `OMEGA_ENABLE_VLD`: WIndows only, enabled a memory leak detector for debug builds of the library. Will significantly slow down omegalib applications.
 - `OMEGA_USE_DISPLAY_EQUALIZER`: Enables Equalizer display system support. You should leave this turned on.
