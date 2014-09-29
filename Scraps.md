@@ -7,12 +7,6 @@ omegalib core library or any of the modules.
 ## Wishlist ##
 
 --------------------------------------------------------------------------------
-### AppController fixes ###
-- exit button not working
-- (appmgr) app activation: do based on mode switch button. When mode switch
-button is released, application under the pointer becomes active one
-
---------------------------------------------------------------------------------
 ### PointCloud: LOD issues ###
 pointCloud vis seems to break for larger point clouds
 - use example dataset and identify break parameters (pc size, batch size, ...)
@@ -37,3 +31,9 @@ pass address to orun command line like indicated above.
 is present), run like now, but automatically launch a script file with the same
 name as the folder. i.e. `olauncher -s myapp` is the same as `olauncher -s myapp/myapp.py`
 
+
+--------------------------------------------------------------------------------
+### Canvas size sugar ###
+getting canvas rect from context / system is horrible:
+`context.tile->displayConfig.getCanvasRect().size()`
+add some syntactic sugar for this (make issue)
