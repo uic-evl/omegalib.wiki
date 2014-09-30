@@ -7,6 +7,15 @@ omegalib core library or any of the modules.
 ## Wishlist ##
 
 --------------------------------------------------------------------------------
+### Omegalib package manager ###
+- command line utility to install, build and upgrade packages
+- compiled as part of an omegalib build
+- **NOTE** do now work on a multi-install tool for now, this can come in later 
+and use the opm  tool in each install.
+
+#### opm design ####
+
+--------------------------------------------------------------------------------
 ### PointCloud: LOD issues ###
 pointCloud vis seems to break for larger point clouds
 - use example dataset and identify break parameters (pc size, batch size, ...)
