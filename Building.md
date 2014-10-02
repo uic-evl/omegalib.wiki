@@ -5,7 +5,7 @@ On most platforms, omegalib is distributed as a source-only project. Users are r
 
 ## Operating system support ##
 This is the current supported status of omegalib:
-- **Windows XP/Vista/7:** VS2012, VS2010 32bit builds and is regularly tested. VS2008 32bit deprecated and may not work. 64bit core builds should work but require cmake options tweaking are not tested regularly. 64bit builds of third party modules not tested.
+- **Windows 7/8:** VS2012, VS2010 32bit builds and is regularly tested. VS2008 32bit deprecated and may not work. 64bit core builds should work but require cmake options tweaking are not tested regularly. 64bit builds of third party modules not tested.
 - **Linux:** 64bit builds and is regularly tested (SUSE). 32bit tested and running on Ubuntu.
 - **OSX, Intel:** Works on Mac OSX 10.7 and higher.
 
