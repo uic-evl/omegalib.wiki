@@ -1,10 +1,14 @@
 ## Omegalib Binaries ##
 
 Currently, precompiled versions of omegalib are available for windows only. You 
-can compile your own version of omegalib on linux or osx following the instructions in [Building]
+can compile your own version of omegalib on linux or osx following the 
+instructions in [[build from source | Building]]
 	
 ### Binary Releases ###
-Binary releases are ready-to-use snapshots of fairly stable versions of omegalib that have been released in the past. They can be used to quickly evaluate omegalib on a system, but they are released sparingly. If you want the full feature set o fomegalib in an up-to-date version, [[build from source | Building]].
+Binary releases are ready-to-use snapshots of fairly stable versions of omegalib 
+that have been released in the past. They can be used to quickly evaluate omegalib 
+on a system, but they are released sparingly. If you want the full feature set 
+of omegalib in an up-to-date version, [[build from source | Building]].
 
 The latest binary release is **version 5.3**
 - [Download Zip](https://github.com/febret/omegalib-windows/archive/master.zip) 
