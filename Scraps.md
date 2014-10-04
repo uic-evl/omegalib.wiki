@@ -46,3 +46,6 @@ name as the folder. i.e. `olauncher -s myapp` is the same as `olauncher -s myapp
 getting canvas rect from context / system is horrible:
 `context.tile->displayConfig.getCanvasRect().size()`
 add some syntactic sugar for this (make issue)
+
+--------------------------------------------------------------------------------
+### Porthole-based screen sharing ###
