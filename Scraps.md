@@ -2,50 +2,58 @@ This page is mostly for internal use and contains misc notes for omegalib
 features and modifications. Information here may refer to changes in the 
 omegalib core library or any of the modules.
 
-## Works In Progress ##
-
-## Wishlist ##
+--------------------------------------------------------------------------------
+## orun within initScript breaks cluster launcher ##
+used by applauncher to set a configurable init script wich then launches the
+mvi config script using orun. Need a way to start orun without changing dir or
+an alternative way of running the mvi config scripts.
 
 --------------------------------------------------------------------------------
-### Omegalib package manager ###
+## porthole custom file serving ##
+file requests in `abc/def` form get served searching for specified file using
+DataManager. (maybe avoid absolute paths). File extension used to determine MIME
+type. In Porthole, replace all the hardcoded file serving stuff
+
+--------------------------------------------------------------------------------
+## Omegalib package manager ##
 - command line utility to install, build and upgrade packages
 - compiled as part of an omegalib build
 - **NOTE** do now work on a multi-install tool for now, this can come in later 
 and use the opm  tool in each install.
-
-#### opm design ####
+### opm design ###
 
 --------------------------------------------------------------------------------
-### PointCloud: LOD issues ###
+## PointCloud: LOD issues ##
 pointCloud vis seems to break for larger point clouds
 - use example dataset and identify break parameters (pc size, batch size, ...)
 
-**LOD branch?**
-- point cloud: create LOD branch, bring back master to non-lod ver?
-- ENDURANCE app: add LOD flag to choose point cloud mode?
-
 --------------------------------------------------------------------------------
-### olauncher as a file viewer ###
-Syntax: `olaunch [url] -s [viewer script]`
-**note** url can be prefixed with option `-u` if we can't make drag/drop working with 
-optional string.
-
-- if no url specified, launch program as usual
-- if url is a local file (use findfile to locate), add file to asset cache and add
-`-x setFile("file name")` to the orun command line.
-- if url is not a local file (could be a web address) do not copy file and just
-pass address to orun command line like indicated above.
-
-- if an entire folder is passed to orun (to simplify just check if no extension 
-is present), run like now, but automatically launch a script file with the same
-name as the folder. i.e. `olauncher -s myapp` is the same as `olauncher -s myapp/myapp.py`
-
-
---------------------------------------------------------------------------------
-### Canvas size sugar ###
+## Canvas size sugar ##
 getting canvas rect from context / system is horrible:
 `context.tile->displayConfig.getCanvasRect().size()`
 add some syntactic sugar for this (make issue)
 
 --------------------------------------------------------------------------------
-### Porthole-based screen sharing ###
+## Per-node data sharing ##
+Right now, modules with data sharing enabled share the same data with all slaves.
+In some scenarios (i.e. pixel data streaming) it is desirable to send a different
+subset of the data to each slave (i.e. to account for window position and send only
+tiles of the pixel data to target nodes, to reuce overhead).
+### Possible API ###
+### Implementation ###
+Can we use Equalizer `co::Object` functions?
+
+--------------------------------------------------------------------------------
+## Porthole-based screen sharing ##
+Add some module that add one-click button to turn on a porthole server configured
+to stream the same camera that is rendered in the app. This needs change to porthole
+to allow for frame data coming **directly** from main camera (instead of secondary
+camera following main). 
+### TODO ###
+- add porthole option for streaming frame from main camera
+- output canvas may have some option to preserve aspect ratio of received frame
+- add a `screenshare` module in porthole (auto-loaded like browser in webView)
+put it inside screenshare dir so we keep it nice and separate with its own readme
+    - `screenshare` has one function to set up screensharing server plus a couple
+    of utility methods to add an overlay UI to turn on sharing or to add an option
+    to the system menu
