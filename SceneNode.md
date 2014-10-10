@@ -6,7 +6,7 @@
 
 Base class for nodes in the scene graph
 
-### Methods
+### Methods ###
 Method(s)| Description
 |---|---|
 **Basic**| 
@@ -56,7 +56,7 @@ Method(s)| Description
 `unfollow()`| Stops following a motion-captured trackable.
 **User Data** |
 `string getTag()`, `setTag(string tag)`| Gets or sets the string tag for the node
-(**v5.1**) `setFlag(uint bit)` | Sets a custom flag bit on the node.
+(**v5.1**) `setFlag(uint bit)` | Sets a custom flag bit on the node. **NOTE**: Flags from `1 << 16` to `1 << 31` are reserved for C++ modules.
 (**v5.1**) `unsetFlag(uint bit)` | Unsets a custom flag bit on the node.
 (**v5.1**) `bool isFlagSet(uint bit)` | Checks if a custom flag is set on the node.
 
