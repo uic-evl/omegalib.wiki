@@ -23,11 +23,11 @@ Method(s)| Description
 `isProcessed()`| Returns `True` if this event has already been handled somewhere else
 `setProcessed()`| Marks this event as processed. When an event is marked as processed, it will not be sent to engine modules with priority lower than the module that marked the event as processed. Python scripts always run with normal priority, so setting an event as processed will not forward it to modules with `Low` or `Lowest` priority. To see what modules are active in your application and what is their priority, type `printModules()` in the console.
 
-### Global Functions
-#### `Event getEvent()`
+### Global Functions ###
+#### `Event getEvent()` ####
 Returns the event currenty being processed. Should be used only inside an event handler function.
 
-#### `getRayFromEvent(Event evt)`
+#### `getRayFromEvent(Event evt)` ####
 Returns a 3D ray from events that support ray generation.
 `Pointer`, `Wand` and `Mocap` events all support the generation of 3D rays into the scene. A typical use of rays is object picking. (see `querySceneRay`)
 The function returns a tuple containing three values:
@@ -35,35 +35,35 @@ The function returns a tuple containing three values:
 - A `Vector3` containing the ray origin
 - A `Vector3`containing the ray direction
 
-#### `getRayFromPoint(float x, float y)`
-Returns a ray from a 2D point on the screen plane. This method works for tiled displays as long as they provide a planar mapping of the display geometry (`PlanarDisplayConfig` and `CylindricalDisplayConfig` work. `CustomDisplayConfig` does not).
+#### `getRayFromPoint(float x, float y)` ####
+Returns a ray from a 2D point on the screen plane. 
 The function returns a tuple containing three values:
 - A boolean, set to true when ray generation was successful
 - A [[Vector]]3 containing the ray origin
 - A [[Vector]]3 containing the ray direction
 
-### Event types
+### Event types ###
 The method `getType()` returns a value from the `EventType` enumeration. The `EventType` enumeration contains the following values: `Select`, `Toggle`, `ChangeValue`, `Update`, `Move`, `Down`, `Up`, `Trace`, `Connect`, `Untrace`, `Disconnect`, `Click`, `Zoom`, `Split`, `Rotate`, `Null`
 
 For more information about event types read the [Event reference page](https://github.com/uic-evl/omicron/wiki/EventReference) of the omicron SDK
 
-### Event flags
+### Event flags ###
 
 The methods `isKeyDown()`, `isKeyUp()`, `isButtonDown()`, `isButtonUp()` return a value from the `EventFlags` enumeration. The `EventFlags` enumeration contains the following values: `Left`, `Middle`, `Right`, `Button1`, `Button2`, `Button3`, `Button4`, `Button5`, `Button6`, `Button7`, `SpecialButton1`, `SpecialButton2`, `SpecialButton3`, `Ctrl`, `Alt`, `Shift`, `ButtonDown`, `ButtonUp`, `ButtonLeft`, `ButtonRight`, `Processed`, `User`
 
 For more information about event flags read the [Event reference page](https://github.com/uic-evl/omicron/wiki/EventReference) of the omicron SDK
 
-### Event service types
+### Event service types ###
 
 The method `getServiceType()` returns a value from the `ServiceType` enumeration. The `ServiceType` enumeration contains the following values: `Pointer`, `Mocap`, `Keyboard`, `Controller`, `Ui`, `Generic`, `Brain`, `Wand`, `Audio`
 
 For more information about event service types read the [Event reference page](https://github.com/uic-evl/omicron/wiki/EventReference) of the omicron SDK
 
-### Example: PS3 Move Controller Button Mapping
+### Example: PS3 Move Controller Button Mapping ###
 <p align="middle"><img src="https://raw.github.com/wiki/uic-evl/omegalib/EventReference/Capture.PNG" width="600" /></p>
 
-### Example Scripts
-#### Button handling
+### Example Scripts ###
+#### Button handling ####
 ```python
 	def handleEvent():
 		e = getEvent()
@@ -76,7 +76,7 @@ For more information about event service types read the [Event reference page](h
 	setEventFunction(handleEvent)
 ```
 
-#### Axis handling
+#### Axis handling ####
 ```python
 def onEvent():
      e = getEvent()
@@ -86,7 +86,7 @@ def onEvent():
 setEventFunction(onEvent)
 ```
 
-#### Key Handling
+#### Key Handling ####
 ```python
 def onEvent():
 	e = getEvent()
