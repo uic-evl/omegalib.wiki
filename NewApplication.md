@@ -55,7 +55,7 @@ Also create a `CMakeLists.txt` file in the same directory, with the following co
 	target_link_libraries(myapp ${OMEGA_LIB})
 ```
 
-The last line, `target_link_libraries(myapp ${OMEGA_LIB})`, links your application against the omegalib libraries. You can add `{OMEGA_TOOLKIT_LIB}`, `{OMEGA_OSG_LIB}`, `{OMEGA_CYCLOPS_LIB}`, `{OMEGA_VTK_LIB}`, depending on what you need.
+The last line, `target_link_libraries(myapp ${OMEGA_LIB})`, links your application against the omegalib libraries. You can add `{OMEGA_TOOLKIT_LIB}`, `{OMEGA_OSG_LIB}`, `{CYCLOPS_LIB}`, `{OMEGA_VTK_LIB}`, depending on what you need.
 
 ### Step 2: Configure your build
 Now run cmake using `myapp` as your source directory. During configuration, CMake will ask you to set the `Omegalib_DIR` variable. Set this to the path of your omegalib build directory (i.e, on Windows the directory containing OmegaLib.sln). Configure, generate, exit. You should now have a build environment ready for your application.
