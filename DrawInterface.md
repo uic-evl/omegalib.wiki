@@ -4,7 +4,7 @@
 
 Exposes methods to simplify drawing on 2d surfaces. Used in conjunction with `setDrawFunction`
 
-### Methods
+### Methods ###
 Method(s)| Description
 |---|---|
 `drawRectGradient(position, size, orientation)`| 
@@ -15,8 +15,12 @@ Method(s)| Description
 `createFont(fontName, fileName, size)`| 
 `getFont(name)`| 
 `getDefaultFont()`| 
+(**v6.0**) Shaders|
+`int getOrCreateProgram(string name, string vertexFile, string fragmentFile)` | Gets or creates a new shader program. If the program does not exists, attempts to create it using the two passed files as source for a vertex and a fragment shader.
+`int getOrCreateProgramFromSource(string name, string vertexSource, string fragmentSource)` | Gets or creates a new shader program. If the program does not exists, attempts to create it using the two passed strings as source for a vertex and a fragment shader.
+`void program(int program)` | Enables the specified program. Pass `0` to switch back to fixed pipeline drawing.
 
-### Remarks
+### Remarks ###
 
 Valid align flags for `drawText`:
 - `TextAlign.HALeft`
