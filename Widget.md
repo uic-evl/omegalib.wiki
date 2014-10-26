@@ -72,6 +72,7 @@ The methods `setStyle` and `setStyleValue` accept the following style keys:
 - `border-top`, `border-bottom`, `border-left`, `border-right`: sets each border side style separately
 - (**v6.0**) `alpha`: sets this widget transparency (between 0 and 1). same as the `setAlpha` method.
 - (**v6.0**) `scale` sets this widget scale. same as the `setScale` method.
+- (**v6.0**) `shader` sets the shader to use to render this widget. If name `x` is specified, widget will load `x.vert` and `x.frag` vertex and fragment shader files.
 
 ### Examples ###
 #### Custom Widget Navigation ####
