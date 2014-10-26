@@ -8,6 +8,7 @@ Base class for GUI elements
 ### Methods ###
 Method(s)| Description
 |---|---|
+(**v6.0**) **static** Widget create(Container c) | Creates a new widget as a child of the specified container. (see [[Container]])
 `setVisible(bool visible)`, `bool isVisible()`| Gets or sets the visibility for the widget
 `setPosition(Vector2 position)`, `Vector2 getPosition()`| Gets or sets the widget position in pixels (see [[Vector]]2).
 `Vector2 getSize()`, `'setSize(Vector2 size)`| Gets or sets the size of the widget in pixels (see [[Vector]]2).
@@ -30,7 +31,7 @@ Method(s)| Description
 `WidgetLayer getLayer()`, `setLayer(WidgetLayer value)`| Gets or sets the [[WidgetLayer]] for the widget. Layers influence the drawing order of widgets within the same container
 `Vector2 transformPoint(Vector2 point)`| Transforms a point from global pixel coordinates to local pixel coordinates in the widget space. (see [[Vector]]2).
 `setCenter(Vector2 point)`, `Vector2 getCenter()`| Gets or Sets the widget position by it center. (see [[Vector]]2).
-`setAlpha(float value)` `float getAlpha()`| Gets or sets the transparency of the widget. Blendng must be enabled through `setBlendMode`
+`setAlpha(float value)` `float getAlpha()`| Gets or sets the transparency of the widget. Blending must be enabled through `setBlendMode`
 `setBlendMode(WidgetBlendMode value)` `WidgetBlendMode setBlendMode()`| Gets or sets the blend mode for the widget
 `setUpdateCommand(string cmdstring)` `string getUpdateCommand()`| Gets or specified an update command to be executed for each update cycle on the widget. Example: <code> widget.setUpdateCommand("print('widget updated')") </code>
 `bool isStereo()` `setStereo(bool value)`| Gets or sets stereo mode for the Widget. Some widgets (like `Image`) perform rendering differently when stereo mode is enabled. For instance, `Image` supports rendering of side-by-side stereo images.
@@ -46,6 +47,9 @@ Method(s)| Description
 `Widget getVerticalNextWidget()`, `setVerticalNextWidget(Widget w)` | Gets or sets the widget that will be selected when the user presses the down arrow on this widget.
 `Widget getVerticalPrevWidget()`, `setVerticalPrevWidget(Widget w)` | Gets or sets the widget that will be selected when the user presses the up arrow on this widget.
 `bool isNavigationEnabled()`, `setNavigationEnabled(bool enabled)` | Enables key-based widget navigation on this widget, or checks its state.
+(**v6.0**) **Draw Callbacks**|
+setPreDrawCallback(function callback) | Sets a python function to be called before rendering of this widget begins. The function must accept three arguments. A reference to this widget, the current [[Camera]] and a [[DrawInterface]] object. (see example at the bottom of the page)
+setPostDrawCallback(function callback) | Sets a python function to be called right before rendering of this widget terminates. The function must accept three arguments. A reference to this widget, the current [[Camera]] and a [[DrawInterface]] object. (see example at the bottom of the page)
 
 ### Widget Events ###
 Note that event handlers can be attached to widgets or to widget containers - 
@@ -132,3 +136,5 @@ b3c2.setHorizontalPrevWidget(b2c1)
 b3c2.setHorizontalNextWidget(b3c3)
 b3c3.setHorizontalPrevWidget(b3c2)
 ```
+
+#### Draw Callbacks ####
