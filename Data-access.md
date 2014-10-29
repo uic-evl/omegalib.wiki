@@ -2,7 +2,7 @@
 
 These functions are used control the loading of assets.
 
-### `ofindfile(name)`
+### `ofindFile(name)`
 
 Searches for a file, returning the full path if found, or an empty string if the search fails. See [the filesystem management page](FileSystem) for more information on file lookup in omegalib.
 
