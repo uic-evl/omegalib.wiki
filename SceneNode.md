@@ -178,7 +178,7 @@ def onEvent():
 setEventFunction(onEvent)
 ```
 
-#### The `hitNode` function
+#### The `hitNode` function ####
 ```python
 cube = BoxShape(1,1,1)
 # This event handler changes a cube color when it's clicked.
@@ -191,3 +191,6 @@ def onEvent():
 			cube.setEffect('colored -e red')
 setEventFunction(onEvent)
 ```
+
+#### Mouse-based Manipulation ####
+https://gist.github.com/febret/9ca350a86657cfa97d48
