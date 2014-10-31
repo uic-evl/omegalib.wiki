@@ -100,3 +100,6 @@ def onEvent():
 
 setEventFunction(onEvent)
 ```
+
+#### Mouse-based Manipulation ####
+https://gist.github.com/febret/9ca350a86657cfa97d48.js
