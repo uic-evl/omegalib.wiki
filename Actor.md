@@ -17,7 +17,9 @@ Method(s)| Description
 | `dispose()` | Called after this actor is killed.
 
 
-### Example
+### Examples ###
+
+#### Basic ####
 ```python
 # This example creates a spinning cube every time the user right-clicks on the window.
 # A custom Actor keeps track of each cube spinning.
@@ -70,3 +72,6 @@ def onEvent():
 
 setEventFunction(onEvent)
 ```
+
+#### Actor Picking ####
+https://gist.github.com/febret/6314793
