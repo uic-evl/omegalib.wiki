@@ -1,4 +1,4 @@
-> **Last revision:** ver. 6.0 - 25 October 2014
+> **Last revision:** ver. 6.0 - 2 November 2014
 
 > [[module omegaToolkit | Python-Reference#module-omegatoolkit]]
 > wraps [omegaTookit::ui::Widget](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1ui_1_1_widget.html)
@@ -10,6 +10,7 @@ Method(s)| Description
 |---|---|
 (**v6.0**) **static** Widget create(Container c) | Creates a new widget as a child of the specified container. (see [[Container]])
 `setVisible(bool visible)`, `bool isVisible()`| Gets or sets the visibility for the widget
+`setEnabled(bool enabled)`, `bool isEnabled()`| When true, the widget is enabled, i.e. it can receive input events and takes part in navigation (can become active)
 `setPosition(Vector2 position)`, `Vector2 getPosition()`| Gets or sets the widget position in pixels (see [[Vector]]2).
 `Vector2 getSize()`, `'setSize(Vector2 size)`| Gets or sets the size of the widget in pixels (see [[Vector]]2).
 `float getScale()`, `setScale(float scale)` | Sets the widget scale. Scale controls the visual appearance of a widget without changing its actual size or forcing a layout refresh of the widget container. Scale is indicated as a proportion of the current widget size.
