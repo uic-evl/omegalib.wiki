@@ -28,6 +28,7 @@ Method(s)| Description
 `setFillColor(Color color)`| Sets the foll [[Color]] for the widget area.
 `refresh()`| Forces a widget refresh
 `hitTest(Vector2 position)`| Checks if the specified pixel position lies within the widget area. (see [[Vector]]2).
+(**v6.0**) `Vector2 transformPoint(Vector2 point)`| Transforms a 2D point from screen space to this widget's reference frame.
 `setUIEventCommand(string command)`| Sets the command to be invoked when events happen in the widget area (like clicks or value changes)
 `WidgetLayer getLayer()`, `setLayer(WidgetLayer value)`| Gets or sets the [[WidgetLayer]] for the widget. Layers influence the drawing order of widgets within the same container
 `Vector2 transformPoint(Vector2 point)`| Transforms a point from global pixel coordinates to local pixel coordinates in the widget space. (see [[Vector]]2).
