@@ -40,6 +40,7 @@ Method(s)| Description
 **Layout**|
 `requestLayoutRefresh()` | Forces a layout recalculation for this widget and parent containers
 `setDraggable(bool value)`, `bool isDraggable()` |
+(**v6.0**) `bool isDragging()`| Returns true if this widget is being dragged
 `setPinned(bool value)`, `bool isPinned()` | When a widget is pinned, its position will remain fixed with respect to its container. Pinning widgets is useful to make container draggable only on a sub-section represented by the pinned widget.
 `setSizeAnchorEnabled(bool)`, `bool isSizeAnchorEnabled()` | Gets or sets size anchor mode. When size anchor is enabled, this widget size will follow its container size plus an offset specified by the `setSizeAnchor` method.
 `setSizeAnchor(Vector2 size)`, `Vector2 getSizeAnchor()` | gets or sets the widget size anchor.
