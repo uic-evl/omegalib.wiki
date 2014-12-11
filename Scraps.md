@@ -5,16 +5,15 @@ omegalib core library or any of the modules.
 ## Works In Progress ##
 
 --------------------------------------------------------------------------------
-### porthole custom file serving ###
-file requests in `abc/def` form get served searching for specified file using
-DataManager. (maybe avoid absolute paths). File extension used to determine MIME
-type. In Porthole, replace all the hardcoded file serving stuff
-
---------------------------------------------------------------------------------
 ### orun within initScript breaks cluster launcher ###
 used by applauncher to set a configurable init script wich then launches the
 mvi config script using orun. Need a way to start orun without changing dir or
 an alternative way of running the mvi config scripts.
+
+--------------------------------------------------------------------------------
+### Mappev ivew navigation ###
+Now view mapping (ie cylindrical) works but since transform is applied only 
+before drawing, camera navigation becomes inconsistent, i.e. for wand since
 
 --------------------------------------------------------------------------------
 ### Canvas size sugar ###

@@ -7,7 +7,7 @@
 
 Controls the applications camera (accessed through `getDefaultCamera()` or additional cameras in the application.
 
-### Methods
+### Methods ###
 Method(s)| Description
 |---|---|
 `setEnabled(bool enabled)` `bool isEnabled()` | When set to disabled, the camera will not draw new frames.
@@ -30,6 +30,10 @@ Method(s)| Description
 | `bool isSceneEnabled()` `setSceneEnabled(bool enabled)` | When set to true, will draw all 3D scene render passes for this camera. Set to true by default.
 | `bool isOverlayEnabled()` `setOverlayEnabled(bool enabled)` | When set to true, will draw all 2D overlay render passes for this camera. Set to true by default.
 | (**5.2**) `CameraOutput getOutput([int contextId])` | Returns the camera output (see [[CameraOutput]]), optionally specifying the output context when rendering on multiple contexts.
+**Clear Color / Depth (6.0)** |
+`setBackgroundColor(Color c)`, `Color getBackgroundColor()` | Gets or sets the background color used to clear the frame buffer (see [[Color]])
+`clearColor(bool enabled)`, `bool isClearColorEnabled()` | Enables or checks the state of color buffer clearing (using the color specified in `setBackgroundColor`)
+`clearDepth(bool enabled)`, `bool isClearDepthEnabled()` | Enables or checks the state of depth buffer clearing
 
 ### Global functions
 These global functions are used to manage cameras.

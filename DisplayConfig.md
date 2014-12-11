@@ -10,6 +10,7 @@ Represents the currently active display configuration. The configuration can be 
 `forceMono` | Forces mono rendering for all tiles in the configuration. This setting overrides the global and tile-specific stereo mode.
 `stereoMode` | Sets the default stereo mode for all display tiles. See the StereoMode section for more information.
 `panopticStereoEnabled` | When set to true, tiles use panoptic stereo to render off-axis stereo. Panoptic stereo is used to allow non-tracked users to see close to correct stereo when only one user has tracking.
+(**v6.0**) `string canvasChangedCommand` | A command to be called when the canvas rect changes.
 | Method | Description |
 (**v6.0**) `setCanvasRect(Rect r)`, `Rect getCanvasRect()` | Sets or gets the current canvas rect (the global viewport) for this application.
 
