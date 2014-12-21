@@ -11,7 +11,7 @@ Manages a cyclops scene and its associated resources. The scene manager can be a
 Method(s)| Description
 |---|---|
 **Backgrond**| 
-(**deprecated**, will be removed in v6.2) `setBackgroundColor(Color color)`| 
+(**deprecated**, will be removed in v6.1) `setBackgroundColor(Color color)`| 
 `setSkyBox(SkyBox skybox)`| See [[SkyBox]].
 **Scene management**| 
 `loadModel(ModelInfo modelInfo)`| Loads a model defined by the data in `modelInfo`. See [[ModelInfo]].
