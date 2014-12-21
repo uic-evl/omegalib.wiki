@@ -1,4 +1,4 @@
-> **Last revision:** ver. 5.0 - 31 October 2013
+> **Last revision:** ver. 6.0 - 21 December 2014
 
 > [[module cyclops | Python-Reference#module-cyclops]]
 > wraps [cyclops::SceneManager](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classcyclops_1_1_scene_manager.html)
@@ -7,11 +7,11 @@ Manages a cyclops scene and its associated resources. The scene manager can be a
 
 **NOTE** The physics engine methods are only supported in version 5.x and up.
 
-### Methods
+### Methods ###
 Method(s)| Description
 |---|---|
 **Backgrond**| 
-`setBackgroundColor(Color color)`| 
+(**deprecated**, will be removed in v6.2) `setBackgroundColor(Color color)`| 
 `setSkyBox(SkyBox skybox)`| See [[SkyBox]].
 **Scene management**| 
 `loadModel(ModelInfo modelInfo)`| Loads a model defined by the data in `modelInfo`. See [[ModelInfo]].

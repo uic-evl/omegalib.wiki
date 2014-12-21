@@ -21,18 +21,30 @@ getting canvas rect from context / system is horrible:
 `context.tile->displayConfig.getCanvasRect().size()`
 add some syntactic sugar for this (make issue)
 
+--------------------------------------------------------------------------------
+### Omegalib package manager (OPM) ###
+CMake script to handle omegalib installation / building. This is mostly a developer
+tool. Omegalib end users should have a tool to install binary only omegalib application
+distributions. Following commands are supported:
+- `opm get`
+- `opm build`
+#### opm get ####
+Syntax: `opm get <name> [version] [modules]`
+- `name` is name of local dir where omegalib will be downloaded/built. Makes it 
+possible to have multiple installs of same version with different modules configured.
+- `version` is the optional version to get. omit to get master.
+- `modules` lists modules to install/uninstall as a semicolon separated string of
+module names preceded by + or - (example: `+ISS;+porthole;-webView`)
+
+`opm get` downloads / updates the specified local copy of omegalib but does not start 
+a build.
+
+#### opm build ####
+Syntax: `opm build <name> [debug]`
+BUilds the specified installed omegalib version. Optionally builds in debug mode.
 
 
 ## Wishlist ##
-
---------------------------------------------------------------------------------
-### Omegalib package manager ###
-- command line utility to install, build and upgrade packages
-- compiled as part of an omegalib build
-- **NOTE** do now work on a multi-install tool for now, this can come in later 
-and use the opm  tool in each install.
-
-#### opm design ####
 
 --------------------------------------------------------------------------------
 ### PointCloud: LOD issues ###
