@@ -2,7 +2,7 @@
 > extends [[SceneNode]]
 > wraps [omega::Camera](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_1_1_camera.html)
 
-> **Last revision:** ver. 5.2 - 10 December 2013
+> **Last revision:** ver. 6.0 - 26 December 2014
 
 
 Controls the applications camera (accessed through `getDefaultCamera()` or additional cameras in the application.
@@ -35,37 +35,40 @@ Method(s)| Description
 `clearColor(bool enabled)`, `bool isClearColorEnabled()` | Enables or checks the state of color buffer clearing (using the color specified in `setBackgroundColor`)
 `clearDepth(bool enabled)`, `bool isClearDepthEnabled()` | Enables or checks the state of depth buffer clearing
 
-### Global functions
+### Global functions ###
 These global functions are used to manage cameras.
 
-#### `[[Camera]] getDefaultCamera()`
+#### `Camera getDefaultCamera()` ####
 Returns the main omegalib camera instance
 
-#### `[[Camera]] getCamera(string name)`
+#### `Camera getCamera(string name)` ####
 Finds a camera by name
 
-#### `[[Camera]] getCameraById(int id)`
+#### `Camera getCameraById(int id)` ####
 Finds a camera by id. Each camera created by an application has a unique id. When a camera gets destroyed its id will not get recycled.
 
-#### `[[Camera]] getOrCreateCamera(string name)`
+#### `Camera getOrCreateCamera(string name)` ####
 Finds a camera by name, or creates it if no camera with the specified name exists.
 **NOTE:** For new cameras, overlay rendering will be disabled by default, since this is typically the desired behavior. To control scene and/or overlay rendering for the camera, use the camera `setOverlayEnabled` and `setSceneEnabled` methods.
 
-#### `setTileCamera(string tileName, string cameraName)`
+#### (v6.0) `deleteCamera(Camera c)` ####
+Deletes a secondary camera. **NOTE:** The default camera cannot be deleted.
+
+#### `setTileCamera(string tileName, string cameraName)` ####
 Sets the camera attached to the specified tile (by name). The tile names can be obtained using the `getTiles()` function. If a camera with the specified name does not exist, it will be created.
 
-#### `setNearFarZ(near, far)`
+#### `setNearFarZ(near, far)` ####
 Sets the near and far clip planes for the default camera
 
-#### `getNearZ()`
+#### `getNearZ()` ####
 Gets the near clip plane for the default camera
 
-#### `getFarZ()`
+#### `getFarZ()` ####
 Gets the far clip plane for the default camera
 
 
-## Examples
-### Secondary Cameras
+## Examples ##
+### Secondary Cameras ###
 **NOTE**: This example makes use of the cyclops module. Make sure you have it installed to use this.
 ```python
 box = BoxShape.create(0.8, 0.8, 0.8)
