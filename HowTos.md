@@ -157,11 +157,13 @@ Omegalib has been tested with OSX versions 10.7, 10.9 and 10.10. In 10.9, you ma
 ## Troubleshooting ##
 ### "In 10.9, when running on multiple displays my omegalib window disappears at startup." ###
 > **Added:** ver. 5.2 - 18 February 2014
+
 This is due to an unresolved bug in both XQuartz and Mavericks. Only known solution currently is to *disable the creation of one Space per display in system settings*.
 See this bug report for more information: https://discussions.apple.com/message/23487884#23487884
 
 ### "The build could not find OpenGL but I have the OpenGL development libraries installed" ###
 > **Added:** ver 6.0 - 28 December 2014
+
 Make sure you have XQuartz installed and updated to your current OSX version.
 
 ---------------------------------------------------------------------------------------------------
