@@ -1,4 +1,4 @@
-> **Last revision:** ver. 6.0 - 2 November 2014
+> **Last revision:** ver. 6.0 - 29 December 2014
 
 > [[module omegaToolkit | Python-Reference#module-omegatoolkit]]
 > wraps [omegaTookit::ui::Widget](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_toolkit_1_1ui_1_1_widget.html)
@@ -29,13 +29,11 @@ Method(s)| Description
 `refresh()`| Forces a widget refresh
 `hitTest(Vector2 position)`| Checks if the specified pixel position lies within the widget area. (see [[Vector]]2).
 (**v6.0**) `Vector2 transformPoint(Vector2 point)`| Transforms a 2D point from screen space to this widget's reference frame.
-`setUIEventCommand(string command)`| Sets the command to be invoked when events happen in the widget area (like clicks or value changes)
 `WidgetLayer getLayer()`, `setLayer(WidgetLayer value)`| Gets or sets the [[WidgetLayer]] for the widget. Layers influence the drawing order of widgets within the same container
 `Vector2 transformPoint(Vector2 point)`| Transforms a point from global pixel coordinates to local pixel coordinates in the widget space. (see [[Vector]]2).
 `setCenter(Vector2 point)`, `Vector2 getCenter()`| Gets or Sets the widget position by it center. (see [[Vector]]2).
 `setAlpha(float value)` `float getAlpha()`| Gets or sets the transparency of the widget. Blending must be enabled through `setBlendMode`
 `setBlendMode(WidgetBlendMode value)` `WidgetBlendMode setBlendMode()`| Gets or sets the blend mode for the widget
-`setUpdateCommand(string cmdstring)` `string getUpdateCommand()`| Gets or specified an update command to be executed for each update cycle on the widget. Example: <code> widget.setUpdateCommand("print('widget updated')") </code>
 `bool isStereo()` `setStereo(bool value)`| Gets or sets stereo mode for the Widget. Some widgets (like `Image`) perform rendering differently when stereo mode is enabled. For instance, `Image` supports rendering of side-by-side stereo images.
 **Layout**|
 `requestLayoutRefresh()` | Forces a layout recalculation for this widget and parent containers
@@ -50,6 +48,13 @@ Method(s)| Description
 `Widget getVerticalNextWidget()`, `setVerticalNextWidget(Widget w)` | Gets or sets the widget that will be selected when the user presses the down arrow on this widget.
 `Widget getVerticalPrevWidget()`, `setVerticalPrevWidget(Widget w)` | Gets or sets the widget that will be selected when the user presses the up arrow on this widget.
 `bool isNavigationEnabled()`, `setNavigationEnabled(bool enabled)` | Enables key-based widget navigation on this widget, or checks its state.
+**Commands**|
+`setUIEventCommand(string command)`| Sets the command to be invoked when events happen in the widget area (like clicks or value changes)
+`setUpdateCommand(string cmdstring)` `string getUpdateCommand()`| Gets or specified an update command to be executed for each update cycle on the widget. Example: <code> widget.setUpdateCommand("print('widget updated')") </code>
+(**v6.0**) `setDragBeginCommand(string cmd)`, `string getDragBeginCommand()` | Sets or gets a script command to be invoked when this widget starts dragging.
+(**v6.0**) `setDragEndCommand(string cmd)`, `string getDragEndCommand()` | Sets or gets a script command to be invoked when this widget ends dragging.
+(**v6.0**) `setActivateCommand(string cmd)`, `string getActivateCommand()` | Sets or gets a script command to be invoked when this widget gets active status.
+(**v6.0**) `setDeactivateCommand(string cmd)`, `string getDeactivateCommand()` | Sets or gets a script command to be invoked when this widget loses active status.
 (**v6.0**) **Draw Callbacks**|
 setPreDrawCallback(function callback) | Sets a python function to be called before rendering of this widget begins. The function must accept three arguments. A reference to this widget, the current [[Camera]] and a [[DrawInterface]] object. (see example at the bottom of the page)
 setPostDrawCallback(function callback) | Sets a python function to be called right before rendering of this widget terminates. The function must accept three arguments. A reference to this widget, the current [[Camera]] and a [[DrawInterface]] object. (see example at the bottom of the page)
