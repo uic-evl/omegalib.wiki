@@ -87,6 +87,10 @@ The methods `setStyle` and `setStyleValue` accept the following style keys:
 - (**v6.0**) `shader` sets the shader to use to render this widget. If name `x` is specified, widget will load `x.vert` and `x.frag` vertex and fragment shader files.
 
 ### Examples ###
+
+#### Dragging ####
+https://github.com/uic-evl/omegalib/blob/master/examples/python/drag.py
+
 #### Custom Widget Navigation ####
 ``` python
 # Create a sub-menu that will contain the multiple columns
