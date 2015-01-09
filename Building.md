@@ -1,6 +1,8 @@
 # Building omegalib
 > **Last revision:** ver. 6.0-alpha2 - 27 June 2014
 
+**NOTE:** This page explains how to build omegalib manually, using CMake and your native build system. This may be needed if you want to fine-tune a build, but in most cases you can just use the [quick build scripts](https://github.com/uic-evl/omegalib/blob/master/README.md#if-you-are-in-a-rush)
+
 On most platforms, omegalib is distributed as a source-only project. Users are responsible for creating binaries for their operating system and architecture. The build process is kept as simple as possible and should require very little configuration effort by the user. Omegalib can build out-of-the-box and has no external dependencies, unless the user wants to activate advanced functionalities like vtk support and osgEarth.
 
 ## Operating system support ##
