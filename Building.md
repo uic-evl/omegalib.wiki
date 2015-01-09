@@ -117,10 +117,10 @@ Due to its new modular design, a few modules that were previously included in th
 
 If you want to create a cmake build that contains all the modules previously offered with omegalib 4.x (and a few more), simply use this cmake command:
 ```
-build> cmake <path-to-omega-source> -DMODULES="vr-bundle"
+build> cmake <path-to-omega-source> -DMODULES="common-modules"
 ```
 
-The `vr-bundle` module (you can see it here: https://github.com/omega-hub/vr-bundle/blob/master/CMakeLists.txt) is a simple, empty bundle module that just installs all the previously listed modules as its dependencies.
+The `common-modules` module (you can see it here: https://github.com/omega-hub/common-modules/blob/master/CMakeLists.txt) is a simple, empty bundle module that just installs all the previously listed modules as its dependencies.
 
 
 ---------------------------------------------------------------------------------------------------
