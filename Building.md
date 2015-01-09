@@ -61,6 +61,8 @@ As for windows, you will need git and cmake installed. Use the package manager t
 Together with other basic libraries and tool like the openGL developement libs and the g++ compiler
 
 ### Fast install script ###
+*NOTE:** The fast installed script still exists but it is deprecated and has been substituted by cross-platform [quick build scripts](https://github.com/uic-evl/omegalib/blob/master/README.md#if-you-are-in-a-rush). Use them instead. This section will be removed when the fast install script is retired.
+
 To perform a quick download and build of omegalib on Linux or OSX, you can use this script:
 http://uic-evl.github.io/omegalib/getomega
 
