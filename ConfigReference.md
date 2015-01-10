@@ -1,4 +1,4 @@
-> **Last revision:** ver. 6.0 - 1 September 2014
+> **Last revision:** ver. 6.0-beta6 - 9 January 2015
 
 Omegalib applications use configuration files to learn about the the hardware they run on. Configuration files describe the capabilities and geometry of the display system, supported input devices, and network configurations for clustered systems. The omegalib distribution contains several configration files to test applications out of the box (i.e. to run them windowed on a standard PC). Programmers and system administrators can learn about configuration files to customize omegalib applications for other display and input systems.
 
@@ -226,6 +226,8 @@ The `camera` section configures the default camera.
 - `headOffset` (Vector3): the initial position of the head (relative to the camera position). **NOTE**: if tracking for this camera is enabled (`trackerSourceId != -1`), this value will be overwritten as soon as a trackable object starts sending events. Specifying `headOffset` is useful for systems without tracking, or to set a good initial viewing point while tracking is acquired.
 - `navigationButton` (String - button name): sets the button used by the camera controller for navigation. Supported by `wand` camera controller.
 - `overrideButton` (String - button name): when this button is pressed, the controller will not process any input or change the camera. Useful to temporary map the same input buttons and axes to some different functionality. Supported by `wand` camera controller.
+- (**6.0-beta6**) `freeFly` (boolean): if a camera has a controller attached, this flag enables/disables freefly mode. See [CameraController] for more information. By default freefly is disabled.
+
 
 Example:
 ```python
