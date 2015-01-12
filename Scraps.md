@@ -5,15 +5,47 @@ omegalib core library or any of the modules.
 ## Works In Progress ##
 
 --------------------------------------------------------------------------------
+### VTK distribution ###
+Automate following steps
+- copy vtkbuild/Wrapping/Python/Vtk to modules/vtk
+- copy vtkbuild/bin/Release/*.pyd to bin
+- copy vtkbuild/bin/Release/*.dll to bin
+
+Side note: sceneTools export to sceneTool, should export to modules/sceneTools
+
+--------------------------------------------------------------------------------
+### Cluster screenshot taker ###
+- C++ module
+- Can be enabled / disabled
+- When enabled, one button starts area selection, same button takes screenshot
+while another button cancels. Buttons are configurable.
+- max screenshot size configurable
+- when screenshot take is scheduled, each node captures brushed framebuffer area
+on next frame (to have time to disable stereo)
+
+
+
+--------------------------------------------------------------------------------
+### custom 2D pointer ###
+
+--------------------------------------------------------------------------------
+### mvi app launcher auto-size ###
+when opening app launcher, if user just clicks button on empty screen area without
+dragging, open app launcher maximized (i.e. take all available area given clicked
+point)
+
+--------------------------------------------------------------------------------
+### secondary camera active viewport ###
+Let secondary cameras have an active viewport so they can become disabled on
+tiles/nodes that do not need them. Use case is secondary cameras rendering to an
+image widget - if the widget is off tile boundaries, camera does not need to render
+on that node.
+
+--------------------------------------------------------------------------------
 ### orun within initScript breaks cluster launcher ###
 used by applauncher to set a configurable init script wich then launches the
 mvi config script using orun. Need a way to start orun without changing dir or
 an alternative way of running the mvi config scripts.
-
---------------------------------------------------------------------------------
-### Mappev ivew navigation ###
-Now view mapping (ie cylindrical) works but since transform is applied only 
-before drawing, camera navigation becomes inconsistent, i.e. for wand since
 
 --------------------------------------------------------------------------------
 ### Canvas size sugar ###
@@ -21,30 +53,20 @@ getting canvas rect from context / system is horrible:
 `context.tile->displayConfig.getCanvasRect().size()`
 add some syntactic sugar for this (make issue)
 
---------------------------------------------------------------------------------
-### Omegalib package manager (OPM) ###
-CMake script to handle omegalib installation / building. This is mostly a developer
-tool. Omegalib end users should have a tool to install binary only omegalib application
-distributions. Following commands are supported:
-- `opm get`
-- `opm build`
-#### opm get ####
-Syntax: `opm get <name> [version] [modules]`
-- `name` is name of local dir where omegalib will be downloaded/built. Makes it 
-possible to have multiple installs of same version with different modules configured.
-- `version` is the optional version to get. omit to get master.
-- `modules` lists modules to install/uninstall as a semicolon separated string of
-module names preceded by + or - (example: `+ISS;+porthole;-webView`)
-
-`opm get` downloads / updates the specified local copy of omegalib but does not start 
-a build.
-
-#### opm build ####
-Syntax: `opm build <name> [debug]`
-BUilds the specified installed omegalib version. Optionally builds in debug mode.
-
-
 ## Wishlist ##
+
+--------------------------------------------------------------------------------
+### struct - a scene editor for cyclops ###
+Load / save xml-based scenes
+Initially most interface is console based.
+Basic functionality:
+- Load/save xml scene
+- Add basic shapes to scene
+- Load & add models to scene
+- set effect (no material just effect string for now)
+- select objects and edit from console
+- select objects and edit through screen widgets (just translate/rotate for now)
+- create lights
 
 --------------------------------------------------------------------------------
 ### PointCloud: LOD issues ###
@@ -76,3 +98,5 @@ put it inside screenshare dir so we keep it nice and separate with its own readm
     - `screenshare` has one function to set up screensharing server plus a couple
     of utility methods to add an overlay UI to turn on sharing or to add an option
     to the system menu
+
+    
