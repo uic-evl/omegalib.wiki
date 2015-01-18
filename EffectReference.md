@@ -14,13 +14,8 @@ An example of applying effects in python follows:
 
 In general the effect string definition will look like `<effect-type> [[value]](-option)+`
 
-## Note for omegalib 4.0 and higher
-
-In omegalib 4.0+, the cyclops material API has been extended to support **all** the functionality included in effects. Please see the [[Material]] page for more information. All the information described here is still valid. The Effect and material API is backwards compatible. But some explanation of the internals may be out of date. This document will be updated in the near future to better explain how the new material API works.
-
-## Effects and Materials, Some Background
-
-In version 3.5 and higher of omegalib, Entities offer a new material API (`Entity.getMaterial` and the `Material` and `Uniforms` class). Materials and effects share a few common functionalities.
+## Effects and Materials
+In version 3.5 and higher of omegalib, Entities offer a new material API (`Entity.getMaterial` and the [[Material]] and [[Uniforms]] class). Materials and effects share a few common functionalities.
 For instance, you can set the diffuse color of an object using both:
 ```python
 	# do this...
@@ -28,6 +23,8 @@ For instance, you can set the diffuse color of an object using both:
 	# or this (first color is diffuse, second is emissive)
 	box.getMaterial().setColor(Color(0,0,1,0), Color(0, 0, 0))
 ```
+
+In omegalib 4.0+, the cyclops material API has been extended to support **all** the functionality included in effects. Please see the [[Material]] page for more information.
 
 In general, the `setEffect` function exists for historical reasons: before a simpler way to wrap the API to python was available, it was quicker to expose a simple function accepting a string definition of a visual effect instead of implementing a full material class. When the Material class was introduced, removal of `setEffect` was considered but ultimately this way of setting visual properties was kept for a few practical reasons:
 - using a single `setEffect` call instead of multiple longer material property sets keeps code shorter and more readable for simple effects. It is also very practical for runtime debugging of graphics (i.e. Its easier to type `box.setEffect('colored -e #ffffff80 -t')` than `box.getMaterial().setColor(Color('#ffffff80'), Color('black')); box.getMaterial().getTransparent(True)`)
