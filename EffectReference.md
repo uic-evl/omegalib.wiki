@@ -16,7 +16,7 @@ In general the effect string definition will look like `<effect-type> [[value]](
 
 ## Note for omegalib 4.0 and higher
 
-In omegalib 4.0+, the cyclops material API has been extended to support **all** the functionality included in effects. Please see the [page for more information. All the information described here is still valid. The Effect and material API is backwards compatible. But some explanation of the internals may be out of date. This document will be updated in the near future to better explain how the new material API works.
+In omegalib 4.0+, the cyclops material API has been extended to support **all** the functionality included in effects. Please see the [Material] page for more information. All the information described here is still valid. The Effect and material API is backwards compatible. But some explanation of the internals may be out of date. This document will be updated in the near future to better explain how the new material API works.
 
 ## Effects and Materials, Some Background
 
