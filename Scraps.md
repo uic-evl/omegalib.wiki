@@ -5,6 +5,19 @@ omegalib core library or any of the modules.
 ## Works In Progress ##
 
 --------------------------------------------------------------------------------
+### OSG static build ###
+
+#### bullet ####
+ok, already static
+
+#### osg ####
+#### osgWorks ####
+#### osgBullet ####
+#### omegaOsg ####
+
+
+
+--------------------------------------------------------------------------------
 ### VTK distribution ###
 Automate following steps
 - copy vtkbuild/Wrapping/Python/Vtk to modules/vtk

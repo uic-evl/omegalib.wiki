@@ -7,7 +7,7 @@
 Defines a light for the scene. After creation, lights are automatically attached to the scene root node. Lights need to be explicitly turned on using the `setEnabled` method.
 Cyclops supports point, spot and directional lights by default, but custom light functions can be added by the user.
 
-### Methods
+### Methods ###
 Method(s)| Description
 |---|---|
 `Light create()` **static**| Creates a new light object
@@ -24,7 +24,7 @@ Method(s)| Description
 `setShadow(ShadowMap shadow)`, `ShadowMap getShadowMap()` | Sets or gets the shadow map for this light. See [[ShadowMap]].
 `setShadowRefreshMode(ShadowRefreshMode srm)` | Sets the shadow refresh mode. Supported values are `ShadowRefreshMode.OnFrame`, `ShadowRefreshMode.OnLightMove`
 
-### Light Types
+### Light Types ###
 The `setLightType()` method accepts a value from the `LightType` enumeration. Supported values are:
 - `Point`: for point lights
 - `Directional`: for directional lights
@@ -49,4 +49,26 @@ Custom lights allow the user to specify a custom, per pixel light function:
 	light.setType(lightType.Custom)
 	light.setLightFunction('customLightFunction')
 ```
+
+### Examples ###
+
+#### Creating a headlight ####
+> **Added:** ver. 3.3 - 29 January 2013
+
+In some applications you want to have a light attached to the main camera: when the camera moves and rotates the light should follow. This is very easy to implement, given that the `Camera` class derives from `SceneNode`, and it can have children attached to it:
+```python
+	# Create a full white headlight
+	headlight = Light.create()
+	headlight.setColor(Color("white"))
+	headlight.setEnabled(True)
+	getDefaultCamera().addChild(headlight)
+```
+
+Remember the light will be attached by default at the camera origin: inside a VR system this does not correspond to the head position of the tracked user. If you want to take the head offset into account, you can make the light follow the head trackable object. Add the following line:
+```python
+	headlight.followTrackable(headTrackableId)
+```
+
+Where `headTrackableId` is the integer Id of the head trackable (check your VR system config file or tracker configuration for this).
+Note that you need to attach the light to the camera **AND** to the head trackable to have a full headlight. Without attaching the light to the camera, the light will not move when navigating in the scene.
 

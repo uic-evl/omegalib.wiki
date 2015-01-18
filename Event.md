@@ -76,6 +76,35 @@ For more information about event service types read the [Event reference page](h
 	setEventFunction(handleEvent)
 ```
 
+### Keeping Track of Button state ###
+> I know I can use the event isButtonDown and isButtonUp to check for button 
+presses and releases, but what if I want to check the button state for my 
+wand / game controller / mouse?
+
+If you want your code to work both with a mouse and a wand, the best way is to 
+set a flag and process it in the update function:
+```python
+button1Pressed = False
+
+def onEvent(e):
+   if(e.isButtonDown(Event.Button1)): button1Pressed = True
+   else if(e.isButtonUp(Event.Button1)): button1Pressed = False
+
+
+def onUpdate(frame, time, dt):
+   if(button1Pressed) print("Button 1 is currently pressed")
+```
+
+You can also use the isFlagSet method of an event to see if a button or key is 
+currently in the pressed state
+```python
+def onEvent(e):
+  if(e.isFlagSet(Event.Button1)): print("button1Pressed")
+```
+But this more device-dependent because it depends on the frequency at which the 
+input devices send out events. The best way of doing this is the first one.
+
+
 #### Axis handling ####
 ```python
 def onEvent():
