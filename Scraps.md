@@ -5,6 +5,20 @@ omegalib core library or any of the modules.
 ## Works In Progress ##
 
 --------------------------------------------------------------------------------
+### C++11 Transition ###
+- [ ] Create a C++11 branch in omegalib&omicron
+
+#### omicron ####
+- [ ] update Asio
+- [ ] update Eigen
+
+#### Omegalib ####
+- [ ] add new '-std=c++11' flag to linux, OSX CMakelists
+**NOTE** it might be easier to disable c++11 on 3rd party libraries.. it can
+probably be done when adding external projects
+
+
+--------------------------------------------------------------------------------
 ### OSG static build ###
 
 #### bullet ####
