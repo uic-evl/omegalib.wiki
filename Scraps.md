@@ -50,11 +50,6 @@ while another button cancels. Buttons are configurable.
 - when screenshot take is scheduled, each node captures brushed framebuffer area
 on next frame (to have time to disable stereo)
 
-
-
---------------------------------------------------------------------------------
-### custom 2D pointer ###
-
 --------------------------------------------------------------------------------
 ### mvi app launcher auto-size ###
 when opening app launcher, if user just clicks button on empty screen area without
