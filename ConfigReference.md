@@ -31,7 +31,8 @@ A system configuration file contains several sections. A few of them (like the `
 --------------------------------------------------------------------------------
 ### Global configuration options ###
 
-These options go directly into the `config` section of the configuration file
+These options go directly into the `config` section of the configuration file:
+
 - `pythonShellEnabled` (bool): enables the interactive python console. After 
 version **6.0** the shell can also be enable dusing the `-i` command line option,
 so this setting is somewhat redundant unless you want to ensure the interactive shell
