@@ -54,7 +54,7 @@ Applauncher uses oapp files to find applications. oapp are the same as app confi
 (like mvi.cfg) so they can't be used directly to launch an application in mvi mode.
 **UNLESS**
 
-##### test 1 2 3 #####
+##### `getPosition` `setPosition` #####
 
 
 
