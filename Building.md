@@ -5,6 +5,16 @@
 
 On most platforms, omegalib is distributed as a source-only project. Users are responsible for creating binaries for their operating system and architecture. The build process is kept as simple as possible and should require very little configuration effort by the user. Omegalib can build out-of-the-box and has no external dependencies, unless the user wants to activate advanced functionalities like vtk support and osgEarth.
 
+### The `OMEGA_HOME` environment variable ###
+After downloading and extracting omegalib, you will probably want to create a 
+new environment variable called `OMEGA_HOME`, and point it to the extraction 
+directory. Omegalib uses this directory to find data, modules and other omegalib 
+components. If you plan to launch applications directly from this directory, 
+creating the environment variable is not needed, but won't hurt.
+
+On windows, you also want to add the extracted directory bin folder to your `PATH`, 
+or external omegalib applications will not be able to find the omegalib dlls.
+
 ## Operating system support ##
 This is the current supported status of omegalib:
 - **Windows 7/8:** VS2012, VS2010 32bit builds and is regularly tested. VS2008 32bit deprecated and may not work. 64bit core builds might work but require cmake options tweaking and are not tested regularly. 64bit builds of third party modules not tested.
