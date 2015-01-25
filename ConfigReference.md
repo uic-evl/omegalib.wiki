@@ -32,19 +32,26 @@ A system configuration file contains several sections. A few of them (like the `
 ### Global configuration options ###
 
 These options go directly into the `config` section of the configuration file
-- `pythonShellEnabled` (bool): enables the interactive python console.
+- `pythonShellEnabled` (bool): enables the interactive python console. After 
+version **6.0** the shell can also be enable dusing the `-i` command line option,
+so this setting is somewhat redundant unless you want to ensure the interactive shell
+is enabled for all applications.
+
 - `initCommand` (string): specifies a python command that will be executed at 
 initialization time by all applications. Only works if omegalib is built with 
 python support enabled. The init command is helpful to load or setup optional modules.
 **NOTE**: initCommand, like `initScript` runs **before** display system initialization. 
 It can be used to register new display systems but it cannot interact with the display 
 system itself since it has not been initialized yet.
-- (**v5.3**) `initScript` (string): specifies a python script that will be executed at initialization time by all applications. Eventual initialization commands specified with `initCommand` will be executed **after** this script is run.
+- (**v5.3**) `initScript` (string): specifies a python script that will be 
+executed at initialization time by all applications. Eventual initialization 
+commands specified with `initCommand` will be executed **after** this script is run.
 - `drawPointers` (bool, default `false`): draw 2D pointers on screen.
 - `pointerSize` (bool, default 32): the size in pixels of 2D pointers.
 - `deathSwitchTimeout` (int, default 60): the timeout in seconds before slave instances automatically shutdown if no update is received.
 
-> **NOTE** the `pythonShellEnabled` settng can be specified in the application config file as well. Setting in the application configuration **overrides** the setting in system configuration
+> **NOTE** the `pythonShellEnabled` setting can be specified in the application 
+config file as well. Setting in the application configuration **overrides** the setting in system configuration.
 
 --------------------------------------------------------------------------------
 ### (**v6.0**) `platform` section ###
