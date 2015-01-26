@@ -10,10 +10,11 @@ that have been released in the past. They can be used to quickly evaluate omegal
 on a system, but they are released sparingly. If you want the full feature set 
 of omegalib in an up-to-date version, [[build from source | Building]].
 
-The latest binary release is **version 5.3**
-- [Download Zip](https://github.com/febret/omegalib-windows/archive/master.zip) 
+The latest binary release is **version 6.0**
+- [Download Zip](https://github.com/febret/omegalib-windows/archive/v6.0.zip) 
 
 Past releases
+- **v5.3** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v5.3.zip)
 - **v5.2** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v5.2.zip)
 - **v5.1.1** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v5.1.1.zip)
 - **v5.0** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v5.0.zip)
