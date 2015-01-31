@@ -57,7 +57,8 @@ commands specified with `initCommand` will be executed **after** this script is 
 instances automatically shutdown if no update is received.
 
 > **NOTE** the `pythonShellEnabled` setting can be specified in the application 
-config file as well. Setting in the application configuration **overrides** the setting in system configuration.
+config file as well. Setting in the application configuration **overrides** the 
+setting in system configuration.
 
 --------------------------------------------------------------------------------
 ### (**v6.0**) `platform` section ###
@@ -65,7 +66,8 @@ The platform section Contains generic information about the platform (software,
 hardware and runtime), obtained by parsing the 'config/platform' section in the 
 system configuration file. Platform settings are globally accessible and are
 hints that user code can use to customize its execution on different platforms.
-Values saved in this section can be accessed in C++ through the [Platform](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_1_1_platform.html) class.
+Values saved in this section can be accessed in C++ through the 
+[Platform](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_1_1_platform.html) class.
 
 **example**
 ```
@@ -81,32 +83,75 @@ platform:
 
 --------------------------------------------------------------------------------
 ### `display` section ###
-The display configuration section describes the display system geometry, resources and rendering modes used by omegalib. The `display` section contains the following entries:
-- `type` (String, required): The type of the display system manager running the display system. Can be one of the following values
-- `"Equalizer"`: Uses Equalizer to manage the display system.
-- `verbose` (bool, default `false`) - when set to true, the Display system will output additional diagnostic messages during startup and shutdown.
-- `geometry` (String, required) - sets the geometry class of this display system (Supported values in omegalib 3.0 and higher are `Planar`, `Cylindrical`, and `Custom`)
-- `numTiles` (int array) - two values specifying the number of tiles in the system in the format [columns, rows]. I.e. `numTiles = [3, 2];` is used to describe a system with three columns and two rows of tiles.
-- `referenceTile`
+The display configuration section describes the display system geometry, resources
+ and rendering modes used by omegalib. The `display` section contains the following entries:
+ 
+- `type` (String, required): The type of the display system manager running the 
+display system. Can be one of the following values:
+    - `"Equalizer"`: Uses Equalizer to manage the display system.
+    
+- `verbose` (bool, default `false`) - when set to true, the Display system will 
+output additional diagnostic messages during startup and shutdown.
+
+- `geometry` (String, required) - sets the geometry class of this display system 
+(Supported values in omegalib 3.0 and higher are `Planar`, `Cylindrical`, and `Custom`)
+
+- `numTiles` (int array, 2 values) - two values specifying the number of tiles 
+in the system in the format [columns, rows]. I.e. `numTiles = [3, 2];` is used 
+to describe a system with three columns and two rows of tiles.
+
+- `referenceTile` (int array, 2 values) - the index of the tile whose center 
+will be considered the origin point of the display system reference frame.
+
 - `referenceOffset`
-- `tileSize` (float array, 2 values) - the size of a display tile in meters, **including the bezels**. 
-- `bezelSize` (float array, 2 values) - the width and height of the display bezels, in meters.
+
+- `tileSize` (float array, 2 values) - the size of a display tile in meters, 
+**including the bezels**. 
+
+- `bezelSize` (float array, 2 values) - the width and height of the display 
+bezels, in meters.
+
 - `autoOffsetWindows`
+
 - `tileResolution`
+
 - `windowOffset`
+
 - `latency`
-- `stereoMode` (string, default `Mono`) - Sets the default stereo mode for the display system. Supported values are `Mono`, `SideBySide`, `Interleaved`. This value can be overridden by each tile, if tiles need to use different stereo modes.
-- `invertStereo` (bool, default `false`) - when set to true and stereo is enabled, invert left and right eyes. This setting overrides the equivalent per-tile setting.
-- `fullscreen` (bool) - enable fullscreen for all tiles. When set to true also disables window borders.
-- `borderless` (bool) - Disable window borders for all tiles (unless specified in tile configuration)
-- `disableConfigGenerator` (Boolean)  - when set to true, the Equalizer display configuration file will not be regenerated. Useful when debugging configurations, or to tweak Equalizer parameters in experimental configurations.
-- `nodeLauncher` (string) - the comand used to launch slave instances in a cluster configuration. See sectionbelow for more information.
-- `nodeKiller` (string) the command used to kill slave instances in a cluster configuration. See section below for more information.
+
+- `stereoMode` (string, default `Mono`) - Sets the default stereo mode for the 
+display system. Supported values are `Mono`, `SideBySide`, `Interleaved`. This 
+value can be overridden by each tile, if tiles need to use different stereo modes.
+
+- `invertStereo` (bool, default `false`) - when set to true and stereo is enabled, 
+invert left and right eyes. This setting overrides the equivalent per-tile setting.
+
+- `fullscreen` (bool) - enable fullscreen for all tiles. When set to true also 
+disables window borders.
+
+- `borderless` (bool) - Disable window borders for all tiles (unless specified 
+in tile configuration)
+
+- `disableConfigGenerator` (Boolean)  - when set to true, the Equalizer display 
+configuration file will not be regenerated. Useful when debugging configurations, 
+or to tweak Equalizer parameters in experimental configurations.
+
+- `nodeLauncher` (string) - the comand used to launch slave instances in a 
+cluster configuration. See sectionbelow for more information.
+
+- `nodeKiller` (string) the command used to kill slave instances in a cluster 
+configuration. See section below for more information.
+
 - `basePort`
+
 - `launcherInterval`
+
 - `enableSwapSync` (bool) - when set to `true` all tiles in a cluster configuration will swap-sync
+
 - `tiles` (section) - This configuration section contains one or more node configuration entries
+
 - (**v6.0**) `canvasPosition` (int 2D array) - the pixel position of the startup viewport.
+
 - (**v6.0**) `canvasSize` (int 2D array) - the pixel size of the startup viewport.
 
 #### Node launcher and Node killer commands ####
