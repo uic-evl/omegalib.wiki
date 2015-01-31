@@ -89,8 +89,8 @@ The display configuration section describes the display system geometry, resourc
 - `numTiles` (int array) - two values specifying the number of tiles in the system in the format [columns, rows]. I.e. `numTiles = [3, 2];` is used to describe a system with three columns and two rows of tiles.
 - `referenceTile`
 - `referenceOffset`
-- `tileSize`
-- `bezelSize`
+- `tileSize` (float array, 2 values) - the size of a display tile in meters, **including the bezels**. 
+- `bezelSize` (float array, 2 values) - the width and height of the display bezels, in meters.
 - `autoOffsetWindows`
 - `tileResolution`
 - `windowOffset`
