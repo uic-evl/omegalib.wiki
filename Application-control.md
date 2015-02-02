@@ -1,6 +1,6 @@
 > [[module omega | Python-Reference#module-omega]]
 
-> **Last revision:** ver. 5.3-alpha3 - 17 April 2014
+> **Last revision:** ver. 6.2 1 February 2015
 
 These functions control execution and can be used to start stop and clean scripts, and to execute deferred code.
 
@@ -25,7 +25,6 @@ Returns `True` if the script is executing on the **master node** of a cluster di
 Queues a script command for execution. The command will be executed during the next update cycle.
 
 ### `broadcastCommand(script)` ###
-
 **For cluster systems only**. When executed on the master node, it tells all the slaves (and itself) to execute the specified command. Useful to implement event handlers after some code executed only on the master node (i.e. caching of remote data).
 A `broadcastCommand` call executed on a slave node does nothing. A call on a non-cluster environment behaves like `queueCommand`.
 
@@ -80,6 +79,9 @@ Example:
 ### `setTilesEnabled(int x, int y, int w, int h, bool enabled)` ###
 Enables or disables rendering for the specified tile region. Tiles need to be part of a tile grid to be controllable with this function.
 
+### (v6.2) `setTileNamesEnabled(string )` ###
+Enables tiles based on their name. Accepts a string of space-separated tile 
+names. Any tile not passed in the string will be disabled.
 
 ### `bool isEventDispatchEnabled()`, `setEventDispatchEnabled(bool value)` ###
 **TODO**
