@@ -79,7 +79,7 @@ Example:
 ### `setTilesEnabled(int x, int y, int w, int h, bool enabled)` ###
 Enables or disables rendering for the specified tile region. Tiles need to be part of a tile grid to be controllable with this function.
 
-### (v6.2) `setTileNamesEnabled(string )` ###
+### (v6.2) `setTileNamesEnabled(string tileNames)` ###
 Enables tiles based on their name. Accepts a string of space-separated tile 
 names. Any tile not passed in the string will be disabled.
 
