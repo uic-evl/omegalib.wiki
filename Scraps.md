@@ -5,11 +5,85 @@ omegalib core library or any of the modules.
 ## Works In Progress ##
 
 --------------------------------------------------------------------------------
+### Python multithread notes ###
+You can execute custom code from other python threads but you should avoid calling 
+into omegalib functions as much as possible. Some things may work but there are no 
+guarantees. You should limit using multiple python threads to execute long 
+blocking operations (i.e. reading data from a file, web IO stuff).
+
+Also note that the python interpreter itself is not designed to support 
+multithread. In other words, only a single thread will execute bytecode at any 
+given time. Python functions going out of the interpreter (like the aforementioned 
+IO operations, hashing code, etc) will let the interpreter run other threads. 
+Also since omegalib now releases the python interpreter after the update and 
+event callbacks, if you have threads in your python script they will keep running 
+while the application does rendering or performs other operations. Since rendering 
+& other updates are usually the most expensive steps in an omegalib application, 
+letting other python threads run concurrently could give you a good performance 
+boost in some scenario. again avoid calling omegalib from those threads, since 
+there is no way to know what the omegalib runtime is doing at the time (rendering, 
+updating other stuff, baking bread, etc.)
+
+--------------------------------------------------------------------------------
+### OMEGA Modular system configuration MODIFIED #96 ###
+orun [config1] -c [config2]
+this is a "breaking" change but nothing should be affected by it.
+config2 is handled the same as current code.
+config1 (if exists) is appended to config2 overwriting existing setting.
+
+current normal use of orun is with either config1 or config2.
+New system:
+- if config2 specified, works as current
+- if config1 is specified, config2 loads default.cfg, then config1 overwrites it. 
+Should work in the same way.
+
+--------------------------------------------------------------------------------
+### OMEGA osgEarth broken on yosemite ###
+DYLD_LIBRARY_PATH set to omega bin dir
+osgEarth fails to create graphics window
+omega: glsl fail GL_ARB_GPU_shader5 
+(tested on remote desktop - test locally)
+-> GL Copatibility profile returns shader version 1.2
+- may be a problem with XQuartz/GL context?
+tried enabling EQUALIZER_PREFER_AGL but eq still wants to use X. See if this is easy to solve and
+if going to AGL takes care of other problems (additional good side-effect = no more need for xQuartZ)
+
+--------------------------------------------------------------------------------
+### OSX MAVERICKS WEIRDNESS ###
+- normals can't be inverted using gl_FrontFacing
+- add a new default_osx.frag shader and fix the point where it is loaded: the macro
+APPLE is incorrect.
+
+- shadow map / render buffer does not seem to clean between frames so th eshadow map
+end up being written over and over leading to weird shadows.
+
+--------------------------------------------------------------------------------
+### binary deployment ###
+**NOTE** binary deployment is for end users, not developers. This is used to distribute
+specific applications to users that might now want to go through the omegalib build process.
+Each application is distributed with its own runtime and has its own separate update
+source, for updating both the application and the runtime.
+
+#### prerequisites ####
+- component-based install - adjust install script to identify each module component
+
+
+--------------------------------------------------------------------------------
 ### oapp file format ###
 
 
 --------------------------------------------------------------------------------
 ### MVI ###
+Ignore applauncher - for now apps launch through web interface
+- app always starts in full screen. Implement per-tile disabling to increase performance
+- ipad interface has 'distribute' button that allocates same space to all apps
+(horizontally in CAVE2), by sending a message to appmgr.
+also add a button to close all apps
+- for user study have a custom section on ipad app to control applications that can
+be launched. Actual app may be a single one (i.e. any view can be turned into any
+other view) but the buttons on web interface allow to easy launch some view presets.
+
+#### Launching apps ####
 Three ways to launch an app
 - standard (no MVI)
 - direct (run app command plus some config option to set MVI mode)
@@ -52,14 +126,7 @@ file as normal apps:
 
 Applauncher uses oapp files to find applications. oapp are the same as app config files
 (like mvi.cfg) so they can't be used directly to launch an application in mvi mode.
-**UNLESS**
-
-##### `getPosition` `setPosition` #####
-
-
-
-
-Running apps in mvi mode:
+**UNLESS** Running apps in mvi mode:
 
 #### Through the applauncher ####
 - prepare an application file for you app (.oapp file):
