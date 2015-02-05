@@ -359,6 +359,7 @@ Example:
 	missionControl:
 	{
 		serverEnabled = true;
+		clientEnabled = false;
 	};
 ```
 
