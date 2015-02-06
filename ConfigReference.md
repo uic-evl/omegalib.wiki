@@ -1,4 +1,4 @@
-> **Last revision:** ver. 6.0-beta6 - 9 January 2015
+> **Last revision:** ver. 6.3 - 5 February 2015
 
 Omegalib applications use configuration files to learn about the the hardware they run on. Configuration files describe the capabilities and geometry of the display system, supported input devices, and network configurations for clustered systems. The omegalib distribution contains several configration files to test applications out of the box (i.e. to run them windowed on a standard PC). Programmers and system administrators can learn about configuration files to customize omegalib applications for other display and input systems.
 
