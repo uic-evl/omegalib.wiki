@@ -33,6 +33,7 @@ Required:
   // Note: make sure the path ends with a '/'
   var soundPath = "/Users/evldemo/sounds/"; 
   ```
+  - **NOTE** If you are running the sound server on your local machine, set the path to empty (`""`): since you won't be coping files over to a remote server, files will already have the right path when passed to the sound server.
 
 4. Create a batch script to run the server
    - Create a file called 'SoundServer.bat', open in a text editor, and type the following:
@@ -67,11 +68,11 @@ Required:
 2. Create a directory to be the sound server root (such as /Users/userName/SoundServer/) and place 'cave2_osc_desktop.scd' in that directory.
 3. Configure the sound server:
    - Line 18 of 'cave2_osc_desktop.scd' specifies the root directory sounds will be placed
-   - Below is the default for CAVE2. Change this to "/Users/userName/sounds/"
+   - Below is the default for CAVE2. Change this to **empty string** (`""`)
   ```
   // This specifies the base directory of all sounds
   // Note: make sure the path ends with a '/'
-  var soundPath = "/Users/evldemo/sounds/"; 
+  var soundPath = ""; 
   ```
 4. Add cave2_osc_desktop.scd to SuperCollider's startup file:
    - Go to "/Users/userName/Library/Application Support/SuperCollider/"
