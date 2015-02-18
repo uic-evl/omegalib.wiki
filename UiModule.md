@@ -7,13 +7,20 @@ Base class for graphical user interface support.
 <table>
 <tr><td>Method(s)</td> <td>Description</td></tr>
 
-<tr><td><code>UiModule instance()</code> <b>static</b></td> 
-<td>Returns an instance of the `UiModule` class</td>
-</tr>
-
-<tr><td>`UiModule createAndInitialize()` </td> 
-<td> Creates and initializes an instance of the `UiModule` class
+<tr><td><code>UiModule instance()</code> <b>static</b></td><td>
+Returns an instance of the `UiModule` class
 </td></tr>
+
+<tr><td><code>UiModule createAndInitialize()</code> </td><td>
+Creates and initializes an instance of the `UiModule` class
+</td></tr>
+
+<tr><td><code>WidgetFactory getWidgetFactory()</code> </td><td>
+Returns an instance of [[WidgetFactory]]. WidgetFactory can be used to create 
+widgets.
+</td></tr>
+
+
 </table>
 
 
