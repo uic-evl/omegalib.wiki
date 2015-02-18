@@ -6,10 +6,10 @@ Base class for graphical user interface support.
 ### Methods ###
 Method(s)| Description
 |---|---|
-|`UiModule instance()` **static**
-| Returns an instance of the `UiModule` class.
-|`UiModule createAndInitialize()` 
-| Creates and initializes an instance of the `UiModule` class.
+|`UiModule instance()` **static**| 
+Returns an instance of the `UiModule` class.
+|`UiModule createAndInitialize()`| 
+Creates and initializes an instance of the `UiModule` class.
 
 |`WidgetFactory getWidgetFactory()` | Returns an instance of [[WidgetFactory]]. 
 WidgetFactory can be used to create widgets.
