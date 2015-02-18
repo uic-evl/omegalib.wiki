@@ -5,37 +5,64 @@ omegalib core library or any of the modules.
 ## Works In Progress ##
 
 --------------------------------------------------------------------------------
-### Python multithread notes ###
-You can execute custom code from other python threads but you should avoid calling 
-into omegalib functions as much as possible. Some things may work but there are no 
-guarantees. You should limit using multiple python threads to execute long 
-blocking operations (i.e. reading data from a file, web IO stuff).
-
-Also note that the python interpreter itself is not designed to support 
-multithread. In other words, only a single thread will execute bytecode at any 
-given time. Python functions going out of the interpreter (like the aforementioned 
-IO operations, hashing code, etc) will let the interpreter run other threads. 
-Also since omegalib now releases the python interpreter after the update and 
-event callbacks, if you have threads in your python script they will keep running 
-while the application does rendering or performs other operations. Since rendering 
-& other updates are usually the most expensive steps in an omegalib application, 
-letting other python threads run concurrently could give you a good performance 
-boost in some scenario. again avoid calling omegalib from those threads, since 
-there is no way to know what the omegalib runtime is doing at the time (rendering, 
-updating other stuff, baking bread, etc.)
+### Porthole streamline ###
 
 --------------------------------------------------------------------------------
-### OMEGA Modular system configuration MODIFIED #96 ###
-orun [config1] -c [config2]
-this is a "breaking" change but nothing should be affected by it.
-config2 is handled the same as current code.
-config1 (if exists) is appended to config2 overwriting existing setting.
+### Threejs interaction demo ###
+First run in CAVE2 with wand interaction
+Porthole interaction: cubes canbe moved both from CAVE2 or from porthole web
+interface.
 
-current normal use of orun is with either config1 or config2.
-New system:
-- if config2 specified, works as current
-- if config1 is specified, config2 loads default.cfg, then config1 overwrites it. 
-Should work in the same way.
+#### How sync works ####
+
+--------------------------------------------------------------------------------
+### appmgr data saved ###
+- app creation / destruction
+- app canvas updates
+- user position
+- user / app association
+( icecloud can also have its own specific logs)
+
+
+--------------------------------------------------------------------------------
+### document mvi ###
+#### what is mvi ####
+Multi-View immersion (MVI) can be used to start multiple immersive applications
+on a single immersive installation. Applications can share the display space,
+be controller by multiple users, and be managed like windows.
+
+#### How to start an mvi application ####
+To run applications in MVI mode you need to run the MVI application manager
+(`appmgr`) which is part of the MVI distribution. You can then:
+
+- run applications from inside `appmgr`, using the `:run` quick command:
+```
+appmgr>:run path/to/my/script.py
+```
+
+- run external applications and connect them to the app manager. You can do so
+using the mvi configuration from the mvi module:
+```
+bin> ./orun -s path/to/my/script.py -c mvi/mvi.cfg
+```
+
+#### Controlling MVI applications ####
+
+#### Configuration ####
+    - appmgr
+    - mvi
+    - workspace script
+
+#### How does it work ####
+    - general code structure
+
+--------------------------------------------------------------------------------
+### appmgr todo ###
+Add commands to
+- stop all/specific app
+
+add support from launching an app outside of appmgr
+
 
 --------------------------------------------------------------------------------
 ### OMEGA osgEarth broken on yosemite ###
@@ -71,105 +98,6 @@ source, for updating both the application and the runtime.
 --------------------------------------------------------------------------------
 ### oapp file format ###
 
-
---------------------------------------------------------------------------------
-### MVI ###
-Ignore applauncher - for now apps launch through web interface
-- app always starts in full screen. Implement per-tile disabling to increase performance
-- ipad interface has 'distribute' button that allocates same space to all apps
-(horizontally in CAVE2), by sending a message to appmgr.
-also add a button to close all apps
-- for user study have a custom section on ipad app to control applications that can
-be launched. Actual app may be a single one (i.e. any view can be turned into any
-other view) but the buttons on web interface allow to easy launch some view presets.
-
-#### Launching apps ####
-Three ways to launch an app
-- standard (no MVI)
-- direct (run app command plus some config option to set MVI mode)
-- through an app launcher
-**NOTE** standard & direct are the most important, we can skip applauncher at least
-for 6.0 release (in CAVE2 apps are launched through web interface anyways)
-
-Ideally we want a single config file for all of them:
-```
-> orun -s program.py # start in non-MVI mode
-> orun mvi.cfg -s program.py # start in MVI mode
-```
-
-`mvi.cfg` can contain link to default system configuration, mvi configuration
-and also tell application to connect to local or remote app manager.
-
-running `mvi.cfg` alone opens an empty orun session in mvi mode. We can also put 
-mvi config straight into default.cfg if we want to run every application in 
-mvi mode.
-
-Configuration is split in two pieces
-- the config file itself, setting up things like appmgr connection, services (typically
-it disables all of them since input comes from the app manager)
-- a script containing the workspace description and other stuff we may want to
-run for every mvi app.
-
-`mvi.cfg` can be saved in root mvi dir so mvi apps can be launched similar to oculus
-apps that refer to a config fine in the oculus module root.
-
-#### Running through applauncher ####
-- Applauncher starts as an mvi app. There are a cople things that work differently
-(no overlay, absolute positioning mode), but they could be controlled directly from
-the applauncher script/cpp code. This way, applauncher can run using the same config
-file as normal apps:
-```
-> appmgr
-> applauncher mvi/mvi.cfg
-> orun mvi/mvi.cfg -s foo.py
-```
-
-Applauncher uses oapp files to find applications. oapp are the same as app config files
-(like mvi.cfg) so they can't be used directly to launch an application in mvi mode.
-**UNLESS** Running apps in mvi mode:
-
-#### Through the applauncher ####
-- prepare an application file for you app (.oapp file):
-```
-config:
-{
-	systemConfig = "DEFAULT";
-    initScript = "mvi/config/split2.py";
-    appController:
-    {
-        //modeSwitchButton = "Button5";
-        //moveButton = "Button3";
-        //resizeButton = "Button2";
-        showOverlay = true;
-    };
-    app:
-    {
-        label = "Spin Cube";
-        icon="./icon.png";
-        group="Examples";
-        args = "-s cyclops/examples/python/spincube.py";
-    };
-    services: {};
-};
-```
-systemConfig left to `DEFAULT` to use the default system configuration. Empty services
-section since all input will come from app manager. initScript is used to set what
-kind of workspace configuration we want to use. the `appController` section configures
-the application controller, which handles mvi input configuration and the mvi overlay.
-
-The app section is processed by the applauncher to populate a menu to launch 
-the application.
-
-#### Without an app launcher ####
-
-
-
-- start `appmgr`
-- run application passing an mvi configuration and the address of appmgr as a 
-mission control server:
-```
-> appname -c 
-```
 
 --------------------------------------------------------------------------------
 ### C++11 Transition ###
