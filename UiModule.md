@@ -7,7 +7,7 @@ Base class for graphical user interface support.
 <table>
 <tr><td>Method(s)</td> <td>Description</td></tr>
 
-<tr><td>[[UiModule]] instance() <b>static</b></td><td>
+<tr><td><code>UiModule instance()</code> <b>static</b></td><td>
 Returns an instance of the [[UiModule]] class
 </td></tr>
 
