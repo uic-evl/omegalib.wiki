@@ -11,16 +11,16 @@ Base class for graphical user interface support.
 Returns an instance of the [[UiModule]] class
 </td></tr>
 
-<tr><td><code>[[UiModule]] createAndInitialize()</code> </td><td>
+<tr><td><code>UiModule createAndInitialize()</code> </td><td>
 Creates and initializes an instance of the [[UiModule]] class
 </td></tr>
 
-<tr><td><code>[[WidgetFactory]] getWidgetFactory()</code> </td><td>
+<tr><td><code>WidgetFactory getWidgetFactory()</code> </td><td>
 Returns an instance of [[WidgetFactory]]. WidgetFactory can be used to create 
 widgets.
 </td></tr>
 
-<tr><td><code>[[Container]] getUi()</code> </td><td>
+<tr><td><code>Container getUi()</code> </td><td>
 Returns the root ui [[Container]] widget.
 </td></tr>
 
