@@ -8,32 +8,34 @@
 Controls the applications camera (accessed through `getDefaultCamera()` or additional cameras in the application.
 
 ### Methods ###
-Method(s)| Description
-|---|---|
-`setEnabled(bool enabled)` `bool isEnabled()` | When set to disabled, the camera will not draw new frames.
-`setPitchYawRoll(Vector3 value)`| Sets the camera orientation as yaw, pitch roll in radians. `value` is a [[Vector]]3. For example, to rotate 45 degrees around the global Y axis: ` camera.setPitchYawRoll(Vector3(0, radians(45), 0)) `
-`Vector3 getHeadOffset()`, `setHeadOffset(Vector3 value)`| Gets or sets the relative offset of the observer head, relative to the camera position. The head offset in conjunction with the head orientation and eye separation to compute the camera projection frustum. The head offset is a [[Vector]]3. 
-`setEyeSeparation(float value)`, `float getEyeSeparation()`| Gets or sets the eye separation for stereo rendering.
-`setHeadOrientation(Quaternion value)`, `Quaternion getHeadOrientation()`| Gets or sets the head orientation relative to the camera orientation. The orientation value is a [[Quaternion]].
-`focusOn(SceneNode node)`| Moves and orients the camera to center the specified [[SceneNode]] in the field of view.
-`int getCameraId()` | Gets the unique id of this camera. 
-`float getNearZ()` `float getFarZ()` `setNearFarZ(float near, float far)` | Gets or sets the near and far Z clipping planes for this camera.
-**Tracking and Navigation** |
-`bool isTrackingEnabled()`, `setTrackingEnabled(bool value)`| 
-`int getTrackerSourceId()`, `setTrackerSourceId(int value)`| 
-`setControllerEnabled(bool value)`, `bool isControllerEnabled()`| 
-`CameraController getController()` | Gets the [[CameraController]] used to handle this camera navigation.
-**View Management** |
-`DisplayTileConfig getCustomTileConfig()` | Gets the custom rendering configuration for this camera (see [[DisplayTileConfig]]). Cameras usually render using the tile configuration of the physical tile they are rendering to. Setting this display tile configuration to enabled will cause the camera to render using these custom settings instead.
-`Vector2 getViewPosition()` `setViewPosition(float x, float y)` | experimental
-`Vector2 getViewSize()` `setViewSize(float x, float y)` | experimental
+
+|=====================
+|Method(s)| Description
+|`setEnabled(bool enabled)` `bool isEnabled()` | When set to disabled, the camera will not draw new frames.
+|`setPitchYawRoll(Vector3 value)`| Sets the camera orientation as yaw, pitch roll in radians. `value` is a [[Vector]]3. For example, to rotate 45 degrees around the global Y axis: ` camera.setPitchYawRoll(Vector3(0, radians(45), 0)) `
+|`Vector3 getHeadOffset()`, `setHeadOffset(Vector3 value)`| Gets or sets the relative offset of the observer head, relative to the camera position. The head offset in conjunction with the head orientation and eye separation to compute the camera projection frustum. The head offset is a [[Vector]]3. 
+|`setEyeSeparation(float value)`, `float getEyeSeparation()`| Gets or sets the eye separation for stereo rendering.
+|`setHeadOrientation(Quaternion value)`, `Quaternion getHeadOrientation()`| Gets or sets the head orientation relative to the camera orientation. The orientation value is a [[Quaternion]].
+|`focusOn(SceneNode node)`| Moves and orients the camera to center the specified [[SceneNode]] in the field of view.
+|`int getCameraId()` | Gets the unique id of this camera. 
+|`float getNearZ()` `float getFarZ()` `setNearFarZ(float near, float far)` | Gets or sets the near and far Z clipping planes for this camera.
+|**Tracking and Navigation** |
+|`bool isTrackingEnabled()`, `setTrackingEnabled(bool value)`| 
+|`int getTrackerSourceId()`, `setTrackerSourceId(int value)`| 
+|`setControllerEnabled(bool value)`, `bool isControllerEnabled()`| 
+|`CameraController getController()` | Gets the [[CameraController]] used to handle this camera navigation.
+|**View Management** |
+|`DisplayTileConfig getCustomTileConfig()` | Gets the custom rendering configuration for this camera (see [[DisplayTileConfig]]). Cameras usually render using the tile configuration of the physical tile they are rendering to. Setting this display tile configuration to enabled will cause the camera to render using these custom settings instead.
+|`Vector2 getViewPosition()` `setViewPosition(float x, float y)` | experimental
+|`Vector2 getViewSize()` `setViewSize(float x, float y)` | experimental
 | `bool isSceneEnabled()` `setSceneEnabled(bool enabled)` | When set to true, will draw all 3D scene render passes for this camera. Set to true by default.
 | `bool isOverlayEnabled()` `setOverlayEnabled(bool enabled)` | When set to true, will draw all 2D overlay render passes for this camera. Set to true by default.
 | (**5.2**) `CameraOutput getOutput([int contextId])` | Returns the camera output (see [[CameraOutput]]), optionally specifying the output context when rendering on multiple contexts.
-**Clear Color / Depth (6.0)** |
-`setBackgroundColor(Color c)`, `Color getBackgroundColor()` | Gets or sets the background color used to clear the frame buffer (see [[Color]])
-`clearColor(bool enabled)`, `bool isClearColorEnabled()` | Enables or checks the state of color buffer clearing (using the color specified in `setBackgroundColor`)
-`clearDepth(bool enabled)`, `bool isClearDepthEnabled()` | Enables or checks the state of depth buffer clearing
+|**Clear Color / Depth (6.0)** |
+|`setBackgroundColor(Color c)`, `Color getBackgroundColor()` | Gets or sets the background color used to clear the frame buffer (see [[Color]])
+|`clearColor(bool enabled)`, `bool isClearColorEnabled()` | Enables or checks the state of color buffer clearing (using the color specified in |`setBackgroundColor`)
+|`clearDepth(bool enabled)`, `bool isClearDepthEnabled()` | Enables or checks the state of depth buffer clearing
+|=====================
 
 ### Global functions ###
 These global functions are used to manage cameras.
