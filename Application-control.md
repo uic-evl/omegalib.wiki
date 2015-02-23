@@ -17,8 +17,11 @@ Enables or disables depth buffer clearing at the beginning of each frame
 Exits the application
 
 ### `isMaster()` ###
-
 Returns `True` if the script is executing on the **master node** of a cluster display system.
+
+### (v6.4) `isHeadless()` ###
+Returns `True` if the application is running in headless mode, i.e. without a display
+system.
 
 ### `queueCommand(script)` ###
 
