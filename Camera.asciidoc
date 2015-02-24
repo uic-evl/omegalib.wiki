@@ -10,7 +10,7 @@ Controls the applications camera (accessed through `getDefaultCamera()` or addit
 ### Methods ###
 
 |=====================
-|Method(s)| Description
+|**Method(s)**| **Description**
 |`setEnabled(bool enabled)` `bool isEnabled()`|
 When set to disabled, the camera will not draw new frames.
 

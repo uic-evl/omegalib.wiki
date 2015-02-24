@@ -5,18 +5,91 @@ omegalib core library or any of the modules.
 ## Works In Progress ##
 
 --------------------------------------------------------------------------------
-### Porthole streamline ###
+### porthole vs node.js ###
+- porthole is designed for multi-user applications, not websites.
+
+- porthole supports either a small standalone server, or a 'rich' server driving
+a display, where the clients act as secondary interfaces to the server application
+
 
 --------------------------------------------------------------------------------
-### Threejs interaction demo ###
-First run in CAVE2 with wand interaction
-Porthole interaction: cubes canbe moved both from CAVE2 or from porthole web
-interface.
+### Browser vs CAVE2 picking ###
+Three.js:
+```
+// pos and dir are not needed.
+raycaster = new THREE.Raycaster(camera.pos, camera.dir); 
+mouse.x = '''
+mouse.y = ...
+raycaster.setFromCamera( mouse, camera )
+intersections = raycaster.intersectObjects( objects ); // objects = object list
+```
+CHange to work in CAVE2
+```
+// pos and dir are probably not needed.
+raycaster = new THREE.Raycaster(camera.pos, camera.dir); 
+raycaster.ray = (ray coming from omegalib event)
+intersections = raycaster.intersectObjects( objects ); // objects = object list
+```
 
-#### How sync works ####
+Simplify frame func support:
+```
+OMEGA.frameFunction = (pass the frame function)
+```
+in C++
+```
+invoke("OMEGA.frameFunction", context);
+```
+No need to keep vars around
+
+Passing ray to js page:
+```
+OMEGA.buttonFunction(user, source, button, state)
+OMEGA.trackerFunction(user, source, position, orientation, direction)
+direction = orientation * (0, 0, -1) // direction = orientation * forward vec
+both position and direction are relative to default camera for all mocap objects.
+```
+
+frameFunction, buttonFunction and trackerFunction might be set to a default empty
+function in porthole.js so user does not get errors....
+
+#### Master exec ####
+- porthole can keep a copy of omegalib context in porthole object
+
+- when porthole API functions are invoked, they check and execute only if they
+are on master.
+
+- frame function does not exist when running from a browser. ~better: it exists
+but it is invoked differently (window.animFrame instead of webView). can implementation
+of this just go inside porthole.js?
+
+- master node needs to run a copy of the browser but does not render.
+
+- server broadcasts message normally to all clients, server may work without
+any idea the separate clients are part of a single display or we need to tell
+something to server.
+
+
+**Possible issues**
+- clients may receive updates at different times and display would 'break down'
+somewhat unlikely. If it happens we need only master node to receive messages 
+and forward them to other nodes.
+
 
 --------------------------------------------------------------------------------
-### appmgr data saved ###
+### icecloud port to CAVE2 ###
+- install code
+- install data
+- test basic app 
+- UI scale issues
+- top down view test
+- window resize tests
+- multi-window tests
+- data save/reload tests
+- 2D interaction test
+- view launching & shutdown
+
+--------------------------------------------------------------------------------
+### appmgr user study tracker ###
 - app creation / destruction
 - app canvas updates
 - user position
@@ -57,23 +130,9 @@ bin> ./orun -s path/to/my/script.py -c mvi/mvi.cfg
     - general code structure
 
 --------------------------------------------------------------------------------
-### appmgr todo ###
-Add commands to
-- stop all/specific app
-
-add support from launching an app outside of appmgr
-
-
---------------------------------------------------------------------------------
-### OMEGA osgEarth broken on yosemite ###
-DYLD_LIBRARY_PATH set to omega bin dir
-osgEarth fails to create graphics window
-omega: glsl fail GL_ARB_GPU_shader5 
-(tested on remote desktop - test locally)
--> GL Copatibility profile returns shader version 1.2
-- may be a problem with XQuartz/GL context?
-tried enabling EQUALIZER_PREFER_AGL but eq still wants to use X. See if this is easy to solve and
-if going to AGL takes care of other problems (additional good side-effect = no more need for xQuartZ)
+### oapp file format ###
+oapp can contain either python code or a config file. osystem reads first line
+of file and checks if it starts with `config:` to decide how to parse it.
 
 --------------------------------------------------------------------------------
 ### OSX MAVERICKS WEIRDNESS ###
@@ -85,48 +144,6 @@ APPLE is incorrect.
 end up being written over and over leading to weird shadows.
 
 --------------------------------------------------------------------------------
-### binary deployment ###
-**NOTE** binary deployment is for end users, not developers. This is used to distribute
-specific applications to users that might now want to go through the omegalib build process.
-Each application is distributed with its own runtime and has its own separate update
-source, for updating both the application and the runtime.
-
-#### prerequisites ####
-- component-based install - adjust install script to identify each module component
-
-
---------------------------------------------------------------------------------
-### oapp file format ###
-
-
---------------------------------------------------------------------------------
-### C++11 Transition ###
-- [ ] Create a C++11 branch in omegalib&omicron
-
-#### omicron ####
-- [ ] update Asio
-- [ ] update Eigen
-
-#### Omegalib ####
-- [ ] add new '-std=c++11' flag to linux, OSX CMakelists
-**NOTE** it might be easier to disable c++11 on 3rd party libraries.. it can
-probably be done when adding external projects
-
-
---------------------------------------------------------------------------------
-### OSG static build ###
-
-#### bullet ####
-ok, already static
-
-#### osg ####
-#### osgWorks ####
-#### osgBullet ####
-#### omegaOsg ####
-
-
-
---------------------------------------------------------------------------------
 ### VTK distribution ###
 Automate following steps
 - copy vtkbuild/Wrapping/Python/Vtk to modules/vtk
@@ -134,22 +151,6 @@ Automate following steps
 - copy vtkbuild/bin/Release/*.dll to bin
 
 Side note: sceneTools export to sceneTool, should export to modules/sceneTools
-
---------------------------------------------------------------------------------
-### Cluster screenshot taker ###
-- C++ module
-- Can be enabled / disabled
-- When enabled, one button starts area selection, same button takes screenshot
-while another button cancels. Buttons are configurable.
-- max screenshot size configurable
-- when screenshot take is scheduled, each node captures brushed framebuffer area
-on next frame (to have time to disable stereo)
-
---------------------------------------------------------------------------------
-### mvi app launcher auto-size ###
-when opening app launcher, if user just clicks button on empty screen area without
-dragging, open app launcher maximized (i.e. take all available area given clicked
-point)
 
 --------------------------------------------------------------------------------
 ### secondary camera active viewport ###
@@ -173,19 +174,6 @@ add some syntactic sugar for this (make issue)
 ## Wishlist ##
 
 --------------------------------------------------------------------------------
-### struct - a scene editor for cyclops ###
-Load / save xml-based scenes
-Initially most interface is console based.
-Basic functionality:
-- Load/save xml scene
-- Add basic shapes to scene
-- Load & add models to scene
-- set effect (no material just effect string for now)
-- select objects and edit from console
-- select objects and edit through screen widgets (just translate/rotate for now)
-- create lights
-
---------------------------------------------------------------------------------
 ### PointCloud: LOD issues ###
 pointCloud vis seems to break for larger point clouds
 - use example dataset and identify break parameters (pc size, batch size, ...)
@@ -201,19 +189,27 @@ tiles of the pixel data to target nodes, to reuce overhead).
 #### Implementation ####
 Can we use Equalizer `co::Object` functions?
 
---------------------------------------------------------------------------------
-### Porthole-based screen sharing ###
-Add some module that add one-click button to turn on a porthole server configured
-to stream the same camera that is rendered in the app. This needs change to porthole
-to allow for frame data coming **directly** from main camera (instead of secondary
-camera following main). 
-#### TODO ####
-- add porthole option for streaming frame from main camera
-- output canvas may have some option to preserve aspect ratio of received frame
-- add a `screenshare` module in porthole (auto-loaded like browser in webView)
-put it inside screenshare dir so we keep it nice and separate with its own readme
-    - `screenshare` has one function to set up screensharing server plus a couple
-    of utility methods to add an overlay UI to turn on sharing or to add an option
-    to the system menu
 
-    
+--------------------------------------------------------------------------------
+### C++11 Transition ###
+- [ ] Create a C++11 branch in omegalib&omicron
+
+#### omicron ####
+- [ ] update Asio
+- [ ] update Eigen
+
+#### Omegalib ####
+- [ ] add new '-std=c++11' flag to linux, OSX CMakelists
+**NOTE** it might be easier to disable c++11 on 3rd party libraries.. it can
+probably be done when adding external projects
+        
+--------------------------------------------------------------------------------
+### OSG static build ###
+
+#### bullet ####
+ok, already static
+
+#### osg ####
+#### osgWorks ####
+#### osgBullet ####
+#### omegaOsg ####    
