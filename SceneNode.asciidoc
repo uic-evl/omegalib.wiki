@@ -17,20 +17,24 @@ Creates a scene node with the specified name.
 Gets or sets the node name.
 
 |**Transformation**| 
-|`setPosition(Vector3 pos)`, `setPosition(float x, float y, float z)`, `Vector3 getPosition()`| 
+|`setPosition(Vector3 pos)`, 
+ `setPosition(float x, float y, float z)`, `Vector3 getPosition()`| 
 Gets or sets the node position relative to its parent. The value can be specified 
 as 3 floats or as a [[Vector]]3 object.
 
-|`translate(Vector3 position, Space space)`, `translate(float x, float y, float z, Space space)` | 
+|`translate(Vector3 position, Space space)`, 
+ `translate(float x, float y, float z, Space space)` | 
 Moves the node by the specified amount, using the reference frame specified in 
 `Space` (see the `Space` subsection for details). The amount can be specified as 
 3 floats or as a [[Vector]]3 object.
 
-|`setScale(Vector3 pos)`, `setScale(float x, float y, float z)`, `Vector3 getScale()`| 
+|`setScale(Vector3 pos)`, 
+ `setScale(float x, float y, float z)`, `Vector3 getScale()`| 
 Gets and sets the node scale. The value can be specified as 3 floats or as a 
 [[Vector]]3 object.
 
-|`Quaternion getOrientation()`, `setOrientation(Quaternion orientation)`| 
+|`Quaternion getOrientation()`, 
+ `setOrientation(Quaternion orientation)`| 
 Gets and sets the node orientation (see [[Quaternion]]).
 
 |`rotate(Vector3 axis, float angle, Space space)` | 
