@@ -22,6 +22,18 @@ You should create a directory in `<omegaSource>/modules` with your module name. 
 
 Each module directory should contain at least a file: `CMakeLists.txt`. For very simple modules with no dependencies, this file can be empty. This file can also contain a list of **dependencies**, modules needed my this module to work. Dependencies are specified using the `request_dependency(<moduleName>)` command. Note thas this makes it possible to create **bundle modules**: empty modules that contain only a CMakeLists file enumerating other modules. When users install a bundle module, all modules listed as dependencies will be installed automatically. This makes it practical to create pre-packaged distributions. See the vr-bundle module for an example of this (https://github.com/omega-hub/vr-bundle)
 
+#### Adding the module locally
+Since your module is not yet registered with an online hub, you will have to force-load it. Do do so, set the following cmake variable:
+   - `MODULES_UPDATE_LIST = false`: this will disable updating the local module list form the web. You will want to set this to true again once you are done with local development
+   - `ENABLED_MODULES = [list of modules you want here]`: here specify manually the list of all the modules you want to enable (including your local one).
+
+For instance, using the omegalib maintenance scripts (**v6.3+**), if you have a local installation called master, your new module name is **X** and you want to also enable module **Y** you can type:
+```
+> omega set master MODULES_UPDATE_LIST false
+> omega set master ENABLED_MODULES X;Y
+> omega build master
+```
+
 ## Python Modules
 In addition to the CMakeLists file, python modules should contain at least an `__init__.py` file. This file will be executed when users import the module using an `import moduleName` pyton statement. For simple modules, all you code can be placed in __init__.py. For more complex modules with multiple classes or scripts, __init__.py should in turn import each one of those modules.
 
