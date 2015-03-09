@@ -1,4 +1,4 @@
-> **Last revision:** ver. 6.0 - 1 July 2014
+> **Last revision:** ver. 6.3 - 6 March 2015
 
 Starting form version 5.0, omegalib features a fully modular design. This new design allows users to start with a very lightweight version of omegalib, and customize it with the modules they need. Modules are kept in separate repositories so each revision history is separate, and development by different users is easier. When needed you can create your own modules in C++ or python, save them into a github repository and make them accessible to other omegalib users.
 
@@ -24,13 +24,11 @@ Each module directory should contain at least a file: `CMakeLists.txt`. For very
 
 #### Adding the module locally
 Since your module is not yet registered with an online hub, you will have to force-load it. Do do so, set the following cmake variable:
-   - `MODULES_UPDATE_LIST = false`: this will disable updating the local module list form the web. You will want to set this to true again once you are done with local development
-   - `ENABLED_MODULES = [list of modules you want here]`: here specify manually the list of all the modules you want to enable (including your local one).
+   - `MODULES_LOCAL = [list of modules you want here]`: here specify manually the list of all the local modules you want to enable.
 
-For instance, using the omegalib maintenance scripts (**v6.3+**), if you have a local installation called master, your new module name is **X** and you want to also enable module **Y** you can type:
+For instance, using the omegalib maintenance scripts (**v6.3+**), if you have a local installation called master, your new module name is **X** you can type:
 ```
-> omega set master MODULES_UPDATE_LIST false
-> omega set master ENABLED_MODULES "X;Y"
+> omega set master MODULES_LOCAL X
 > omega build master
 ```
 
