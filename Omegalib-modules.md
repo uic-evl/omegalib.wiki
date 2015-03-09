@@ -30,7 +30,7 @@ Since your module is not yet registered with an online hub, you will have to for
 For instance, using the omegalib maintenance scripts (**v6.3+**), if you have a local installation called master, your new module name is **X** and you want to also enable module **Y** you can type:
 ```
 > omega set master MODULES_UPDATE_LIST false
-> omega set master ENABLED_MODULES X;Y
+> omega set master ENABLED_MODULES "X;Y"
 > omega build master
 ```
 
