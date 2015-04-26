@@ -37,7 +37,3 @@ Modules are optional components that extend omegalib functionality. Enabled modu
 - [Input Event Reference](https://github.com/uic-evl/omicron/wiki/EventReference)
 - [[File management in omegalib|Filesystem]]
 - [[Application and Initialization Flow|AppFlow]]
-
-## Special Topics
-- [[How to run python scripts in CAVE2|CAVE2HowTo]]
-- [[How to run osgearth as an omegalib module|How-to-run-osgearth-as-an-omegalib-module]]
