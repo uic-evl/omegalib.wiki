@@ -28,6 +28,7 @@ Modules are optional components that extend omegalib functionality. Enabled modu
 - [[Mission Control: Connecting and Controlling Multiple Applications (3.7)|MissionControl]]
 - [[Wand Quick Start Guide]]
 - [[Sound: Adding sounds to your application and setting up a sound server for desktop development|Sound Guide]]
+- [[File management in omegalib|Filesystem]]
 
 ## Reference
 - **[[Omegalib Python Reference|Python-Reference]]**
@@ -35,5 +36,4 @@ Modules are optional components that extend omegalib functionality. Enabled modu
 - [[Configuration file reference|ConfigReference]]
 - [[Quick Commands Reference (3.0)|QuickCommands]]
 - [Input Event Reference](https://github.com/uic-evl/omicron/wiki/EventReference)
-- [[File management in omegalib|Filesystem]]
 - [[Application and Initialization Flow|AppFlow]]
