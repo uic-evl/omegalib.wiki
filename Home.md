@@ -2,7 +2,6 @@ This page offers extended information on how to develop applications for omegali
 - [[Downloads]]
 - [[Troubleshooting Builds and FAQ | HowTos]]
 - [Support Forum](https://groups.google.com/forum/#!forum/omegalib)
-- [[Release Notes | ReleaseNotes]]
 
 ## Getting Started
 - [[Building omegalib | Building]]
@@ -37,3 +36,4 @@ Modules are optional components that extend omegalib functionality. Enabled modu
 - [[Quick Commands Reference (3.0)|QuickCommands]]
 - [Input Event Reference](https://github.com/uic-evl/omicron/wiki/EventReference)
 - [[Application and Initialization Flow|AppFlow]]
+- [[Old Release Notes | ReleaseNotes]]
