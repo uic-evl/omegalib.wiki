@@ -5,12 +5,53 @@ omegalib core library or any of the modules.
 ## Works In Progress ##
 
 --------------------------------------------------------------------------------
-### porthole vs node.js ###
-- porthole is designed for multi-user applications, not websites.
+### CAVE2 omegalib demo update ###
+- build -> build.tmp
+- link & test current master version (do you get cur mvi?)
+- delete source & build.tmp
+- link & test current dev version
+- download & test railsim
 
-- porthole supports either a small standalone server, or a 'rich' server driving
-a display, where the clients act as secondary interfaces to the server application
 
+--------------------------------------------------------------------------------
+### icecloud port to CAVE2 ###
+- 3D menu mode enable/disable when entering / exiting pointer mode, or just
+- place 2D menu where 3D wand is. This is because panels need 2D menu.
+- Plot panel does not display anything.
+- arrows to resize workspace do not work?
+- need button to turn off sonde drops.
+- UI scale issues
+- top down view test
+- window resize tests
+- multi-window tests
+- data save/reload tests
+- 2D interaction test
+- view launching & shutdown
+
+--------------------------------------------------------------------------------
+### Porthole Application Server ###
+#### Porthole client grouping ####
+In porthole.js
+on connection, python call
+`porthole.getService().setClientGroup(%client_id%, group name, isMaster()`)
+**NOTE** do not use the phCall because that only sends from master node.
+group name = (OMEGA.getAppId() = appName + multi instance id)
+
+porthole::sendjs(cli):
+if cli has group name, send command to all clients in group, 
+otherwise send to client only.
+
+porthole::broadcastjs(cli)
+if cli = null send to all
+if cli != null
+    if cli has group do not send to any client in group
+    otherwise send to all clients except cli.
+
+porthole::setClientGroup
+    find portholeGUI with cli name
+    portholeGUI->groupId
+    portholeGUI->isMaster
+    (set both through a portholeGUI->setGroup method)
 
 --------------------------------------------------------------------------------
 ### Browser vs CAVE2 picking ###
@@ -52,42 +93,6 @@ both position and direction are relative to default camera for all mocap objects
 frameFunction, buttonFunction and trackerFunction might be set to a default empty
 function in porthole.js so user does not get errors....
 
-#### Master exec ####
-- porthole can keep a copy of omegalib context in porthole object
-
-- when porthole API functions are invoked, they check and execute only if they
-are on master.
-
-- frame function does not exist when running from a browser. ~better: it exists
-but it is invoked differently (window.animFrame instead of webView). can implementation
-of this just go inside porthole.js?
-
-- master node needs to run a copy of the browser but does not render.
-
-- server broadcasts message normally to all clients, server may work without
-any idea the separate clients are part of a single display or we need to tell
-something to server.
-
-
-**Possible issues**
-- clients may receive updates at different times and display would 'break down'
-somewhat unlikely. If it happens we need only master node to receive messages 
-and forward them to other nodes.
-
-
---------------------------------------------------------------------------------
-### icecloud port to CAVE2 ###
-- install code
-- install data
-- test basic app 
-- UI scale issues
-- top down view test
-- window resize tests
-- multi-window tests
-- data save/reload tests
-- 2D interaction test
-- view launching & shutdown
-
 --------------------------------------------------------------------------------
 ### appmgr user study tracker ###
 - app creation / destruction
@@ -95,6 +100,37 @@ and forward them to other nodes.
 - user position
 - user / app association
 ( icecloud can also have its own specific logs)
+
+#### Log format ####
+Canvases: do time snapshots, with window canvas positions each second (or 10 seconds?)
+Data:
+TIME, APPID, X, Y, W, H
+App creation / destruction - this can be inferred from canvas log but save separately
+TIME, APPID, Action (create / destroy)
+User log: snapshots every 1 or 10 seconds:
+TIME, USERID, POSITION, GAZE DIR, INPUT, APP ASSOCIATION (APPID), input mode rate
+input mode rate = how long input was in pointer vs wand mode over time slot. If time slot
+is just 1 second, we can just have a 2D or 3D value here
+Note - input is on/off if there has been input activity from user over last second
+(or 10 seconds)
+
+icecloud log (one log for all apps - apps may send data to appmagaer, appmanager
+appmanager takes care of updatig the log to avoid having multiple apps open file 
+for writing)
+snapshot
+TIME, APPID, MODE (3d, top/down, graph only, mixed), canvas (redundant), 2D/3D use
+2D/3D use = area of display dedicated to 3d view vs area dedicated to 2d views
+also maybe 2D/3D inpt rate.If time slot is just 1 second input rate can just be 
+2D or 3D binary value.
+
+#### Hypotheses: ####
+- display config changes depending on task - look at canvas snapshots
+- users work in parallel: look at user movement + app association
+- users alternate 2D/3D work: look at
+ - 2D/3D interaction rate in apps
+ - 2D/3D interaction rate over canvases.
+- window movement limited to task switching
+ - canvas rearrangment limited and only happens at specific times in tape.
 
 
 --------------------------------------------------------------------------------
@@ -213,3 +249,10 @@ ok, already static
 #### osgWorks ####
 #### osgBullet ####
 #### omegaOsg ####    
+
+--------------------------------------------------------------------------------
+### porthole vs node.js ###
+- porthole is designed for multi-user applications, not websites.
+
+- porthole supports either a small standalone server, or a 'rich' server driving
+a display, where the clients act as secondary interfaces to the server application
