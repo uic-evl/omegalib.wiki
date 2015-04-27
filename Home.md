@@ -1,15 +1,18 @@
-This page offers extended information on how to develop applications for omegalib.
+## Getting Started
 - [[Downloads]]
+- [[Building omegalib | Building]]
 - [[Troubleshooting Builds and FAQ | HowTos]]
 - [Support Forum](https://groups.google.com/forum/#!forum/omegalib)
-
-## Getting Started
-- [[Building omegalib | Building]]
 - [[Using the Command Line | CommandLine]]
+- [[Configuration file reference|ConfigReference]]
+ 
+## Developer Guides ##
+- **[[Omegalib Python Reference|Python-Reference]]**
+- [**Omegalib C++ Reference**](http://omegalib.googlecode.com/svn/refdocs/trunk/html/index.html)
 - [[Setting Up a Standalone Omegalib C++ Application|NewApplication]]
 - [[OpenGL C++ Programming in Omegalib|BasicOpenGL]]
 - [[Extending omegalib with C++, python and mixed modules | Omegalib-modules]]
- 
+
 ## Modules
 Modules are optional components that extend omegalib functionality. Enabled modules are automatically downloaded and compiled. A full list of modules can be found in the [**Omegalib hub**](https://github.com/omega-hub). The following are guides for some commonly used omegalib modules.
 #### [omegaOsg](https://github.com/omega-hub/omegaOsg): OpenSceneGraph support for omegalib
@@ -28,12 +31,9 @@ Modules are optional components that extend omegalib functionality. Enabled modu
 - [[Wand Quick Start Guide]]
 - [[Sound: Adding sounds to your application and setting up a sound server for desktop development|Sound Guide]]
 - [[File management in omegalib|Filesystem]]
+- [[Quick Commands Reference (3.0)|QuickCommands]]
 
 ## Reference
-- **[[Omegalib Python Reference|Python-Reference]]**
-- [**Omegalib C++ Reference**](http://omegalib.googlecode.com/svn/refdocs/trunk/html/index.html)
-- [[Configuration file reference|ConfigReference]]
-- [[Quick Commands Reference (3.0)|QuickCommands]]
 - [Input Event Reference](https://github.com/uic-evl/omicron/wiki/EventReference)
 - [[Application and Initialization Flow|AppFlow]]
 - [[Old Release Notes | ReleaseNotes]]
