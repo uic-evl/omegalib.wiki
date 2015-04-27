@@ -15,14 +15,14 @@
 
 ## Module Guides ##
 Modules are optional components that extend omegalib functionality. Enabled modules are automatically downloaded and compiled. A full list of modules can be found in the [**Omegalib hub**](https://github.com/omega-hub). The following are guides for some commonly used omegalib modules.
-#### [omegaOsg](https://github.com/omega-hub/omegaOsg): OpenSceneGraph support for omegalib
+##### [omegaOsg](https://github.com/omega-hub/omegaOsg): OpenSceneGraph support for omegalib
 - [[OpenSceneGraph programming in Omegalib|BasicOSG]]
 
-#### [Cyclops](https://github.com/omega-hub/cyclops): a simple OSG-based scene manager for omegalib
+##### [Cyclops](https://github.com/omega-hub/cyclops): a simple OSG-based scene manager for omegalib
 - [[Basic C++ and Python guide for cyclops|BasicCyclops]]
 - [[Cyclops Effects, Materials and Shaders|EffectReference]]
 
-#### [omegaVtk](https://github.com/omega-hub/omegaVtk): running vtk pipelines
+##### [omegaVtk](https://github.com/omega-hub/omegaVtk): running vtk pipelines
 - [Getting started and running vtk python scripts](https://github.com/omega-hub/omegaVtk/blob/master/README.md)
 - [[C++ vtk programming in Omegalib|BasicVtk]]
 
