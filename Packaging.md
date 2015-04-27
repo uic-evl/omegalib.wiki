@@ -83,10 +83,10 @@ The packager uses a set of cmake scripts, the Qt Installer Framework and the AWS
 The general mechanism is the following:
 - During a cmake configuration, each module that has a `pack.cmake` file is considered for packaging
   - The pack.cmake file is decorated with some information about the module (name, description, dependencies, version)
-  and added to a global pack.cmake in <omega root>/install. This file also contains the packaging instructions for
-  the omegalib core, as specified in <omega root>/src/pack.cmake
+  and added to a global pack.cmake in `<omega root>/install`. This file also contains the packaging instructions for
+  the omegalib core, as specified in `<omega root>/src/pack.cmake`
 - When running `pack.prepare` this global pack.cmake file is executed. it will copy all the package files from the
-build directory into the install directory (the staging area) and it will create a package manifest for each package.
+build directory into the `<omega root>/install/packages` directory (the staging area) and it will create a package manifest for each package.
 (the package manifest template is https://github.com/uic-evl/omegalib/blob/master/install/packages/core/meta/package.xml.in, the 
 code that sets it up is https://github.com/uic-evl/omegalib/blob/master/src/pack.cmake#L3)
 - When running `pack.build` the package manifests will be used by the Qt Installer Framework to get files from the staging
