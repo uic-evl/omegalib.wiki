@@ -53,3 +53,39 @@ To publish a package repository to a custom S3 bucket, do the following:
     </RemoteRepositories>
 ```
 - run `omega pack.prepare`, `omega pack.build` and `omega pack.publish.custom` on your omegalib root.
+
+### Setting up a Module for Packaging ###
+If you want to package your own module, you need to add a `pack.cmake` file to its root directory.
+See https://github.com/omega-hub/cyclops/blob/master/pack.cmake for an example.
+
+This file must contain CMake `file INSTALL` commands that will copy files for this package into the 
+appropriate package directory. 
+
+If you want to package all the files in the module (useful for script modules), just add
+```
+pack_module_dir()
+```
+As the only command in pack.cmake.
+
+In the installer, your package will have the description it uses in its hub module_def, and will have 
+the same dependencies as entered in its CMakeLists.txt file.
+
+##### Package Auto-Updating #####
+You can enable package auto-updating by adding a `module_version` command in the CMakeFiles.txt file
+for your module. (see https://github.com/omega-hub/cyclops/blob/master/CMakeLists.txt). When you 
+increase this number and republish your package, users with that package installed will be notified
+of the update when running their omegalib package manager, and will be able to download your updated
+module.
+
+### How does packaging work ###
+The packages uses a set of cmake scripts, the Qt Installer Framework and the AWS command line tools.
+The general mechanism is the following:
+- During a cmake configuration, each module that has a `pack.cmake` file is considered for packaging
+  - The pack.cmake file is decorated with some information about the module (name, description, dependencies, version)
+  and added to a global pack.cmake in <omega root>/install. This pack also contains the packaging instructions for
+  the omegalib core, as specified in <omega root>/src/pack.cmake
+- When running `pack.prepare` this global pack.cmake file is executed. it will copy all the package files from the
+build directory into the install directory (the staging area) and it will create a package manifest for each package.
+(the package manifest template is https://github.com/uic-evl/omegalib/blob/master/install/packages/core/meta/package.xml.in, the 
+code that sets it up is https://github.com/uic-evl/omegalib/blob/master/src/pack.cmake#L3)
+
