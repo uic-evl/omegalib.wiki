@@ -13,7 +13,7 @@
 - [[OpenGL C++ Programming in Omegalib|BasicOpenGL]]
 - [[Extending omegalib with C++, python and mixed modules | Omegalib-modules]]
 
-## Modules
+## Module Guides ##
 Modules are optional components that extend omegalib functionality. Enabled modules are automatically downloaded and compiled. A full list of modules can be found in the [**Omegalib hub**](https://github.com/omega-hub). The following are guides for some commonly used omegalib modules.
 #### [omegaOsg](https://github.com/omega-hub/omegaOsg): OpenSceneGraph support for omegalib
 - [[OpenSceneGraph programming in Omegalib|BasicOSG]]
