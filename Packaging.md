@@ -4,3 +4,5 @@
 
 The omegalib runtime and modules can be packaged into a binary installer to simplify deployment and automate updates. 
 Packaging is currently only supported on windows, with OSX/Linux support planned for version 7.0.
+
+Packaging uses the [[Omegalib Maintenance Utilities]][[MaintenanceUtils]]
