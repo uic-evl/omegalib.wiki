@@ -9,18 +9,20 @@ Packaging uses the [[Omegalib Maintenance Utilities|MaintenanceUtils]].
 
 For this guide we assume you are working on  local omegalib install called `master`.
 Before packaging a build of omegalib, make sre all your desired modules are installed, and you have built at least once in release
-mode. You can make sure you are up to date with your build doing
+mode. 
+
+- You can make sure you are up to date with your build doing
 ```
 >omega build master
 ```
 
-Next, prepare your build for packaging:
+- Next, prepare your build for packaging:
 ```
 > omega pack.prepare master
 ```
 This command will copy all the installation files in a staging area (the `install` directory inside your omegalib root dir).
 
-You can now generate the installer binaries and repository packages:
+- You can now generate the installer binaries and repository packages:
 ```
 > omega pack.build master
 ```
@@ -29,7 +31,7 @@ This is the executable you will distribute. Note that the size of this file does
 you are packaging: they will be downloaded by the user when they are selected during the installation
 process.
 
-Finally, you can publish your package repository:
+- Finally, you can publish your package repository:
 ```
 > omega pack.publish master
 ```
@@ -88,4 +90,7 @@ The general mechanism is the following:
 build directory into the install directory (the staging area) and it will create a package manifest for each package.
 (the package manifest template is https://github.com/uic-evl/omegalib/blob/master/install/packages/core/meta/package.xml.in, the 
 code that sets it up is https://github.com/uic-evl/omegalib/blob/master/src/pack.cmake#L3)
-
+- When running `pack.build` the package manifests will be used by the Qt Installer Framework to get files from the staging
+area and generate individual packages, plus the installer binary
+- When running `pack.publish` the AWS command line tools will be used to sync the local package repository (`<omega root>/install/repository`)
+with the online bucket.
