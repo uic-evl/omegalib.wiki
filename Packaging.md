@@ -80,7 +80,7 @@ of the update when running their omegalib package manager, and will be able to d
 module.
 
 ### How does packaging work ###
-The packages uses a set of cmake scripts, the Qt Installer Framework and the AWS command line tools.
+The packager uses a set of cmake scripts, the Qt Installer Framework and the AWS command line tools.
 The general mechanism is the following:
 - During a cmake configuration, each module that has a `pack.cmake` file is considered for packaging
   - The pack.cmake file is decorated with some information about the module (name, description, dependencies, version)
