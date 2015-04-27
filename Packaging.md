@@ -1,6 +1,6 @@
 > **Last revision:** v6.4 - 26 April 2015
 
-<p align="right"><img src="https://github.com/uic-evl/omegalib/wiki/Packaging/Installer.png"/></p><p align="middle">
+<p align="right"><img src="https://github.com/uic-evl/omegalib/wiki/Packaging/Installer.png"/ width="500"></p><p align="middle">
 ^The omegalib installer lets the user download and update binary modules from an online repository.^
 </p>
 
