@@ -5,7 +5,7 @@
 
 Base class for nodes in the scene graph
 
-### Methods ###
+=== Methods ===
 
 |=====================
 |**Method(s)**| **Description**
@@ -156,7 +156,8 @@ Unsets a custom flag bit on the node.
 |(**v5.1**) `bool isFlagSet(uint bit)` | 
 Checks if a custom flag is set on the node.
 
-### Global functions ###
+
+=== Global functions ===
 The following is a list of useful global functions related to scene node management
 #### `SceneNode getScene()` ####
 Returns the root [[SceneNode]] of the scene.
