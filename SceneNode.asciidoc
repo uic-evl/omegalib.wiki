@@ -155,6 +155,7 @@ Unsets a custom flag bit on the node.
 
 |(**v5.1**) `bool isFlagSet(uint bit)` | 
 Checks if a custom flag is set on the node.
+|=====================
 
 
 
