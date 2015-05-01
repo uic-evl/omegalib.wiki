@@ -8,7 +8,7 @@
  
 ## Developer Guides ##
 - **[[Omegalib Python Reference|Python-Reference]]**
-- [**Omegalib C++ Reference**](http://omegalib.googlecode.com/svn/refdocs/trunk/html/index.html)
+- [**Omegalib C++ Reference**](http://uic-evl.github.io/omegalib/reference/html/)
 - [[Setting Up a Standalone Omegalib C++ Application|NewApplication]]
 - [[OpenGL C++ Programming in Omegalib|BasicOpenGL]]
 - [[Extending omegalib with C++, python and mixed modules | Omegalib-modules]]
