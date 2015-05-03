@@ -5,24 +5,18 @@ can compile your own version of omegalib on linux or osx following the
 instructions in [[build from source | Building]]
 	
 ### Binary Releases ###
-Binary releases are ready-to-use snapshots of fairly stable versions of omegalib 
-that have been released in the past. They can be used to quickly evaluate omegalib 
-on a system, but they are released sparingly. If you want the full feature set 
-of omegalib in an up-to-date version, [[build from source | Building]].
+Binary releases are currently offered for Windows only, with Linux/OSX support planned
+for 7.0.
 
-The latest binary release is **version 6.1**
-- [Download Zip](https://github.com/febret/omegalib-windows/archive/v6.1.zip) 
+[Get the Omegalib Installer](http://omegalib.s3.amazonaws.com/repo/release/windows/OmegalibSetup.exe)
 
-Past releases
-- **v6.0** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v6.0.zip)
-- **v5.3** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v5.3.zip)
-- **v5.2** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v5.2.zip)
-- **v5.1.1** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v5.1.1.zip)
-- **v5.0** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v5.0.zip)
-- **v4.3.1** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v4.3.1.zip)
-- **v4.2.4** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v4.2.4.zip)
-- **v4.1.1** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v4.1.1.zip)
-- **v4.0.6** [Download Zip](https://github.com/uic-evl/omegalib-windows/archive/v4.0.6.zip)
+Binaries are generated from the release branch of omegalib, and include
+most of the omegalib modules you can find on the omegalib hub. Using the installer
+you will be able to download just the modules you need. You will also be able to update
+your install when module updates are released, using the included package manager.
+
+If you want the full feature set of omegalib in an up-to-date version, 
+[[build from source | Building]].
 
 ### Note on Windows 8 ###
 omegalib will work fine on Windows 8 systems without enabling compatibility mode. 
