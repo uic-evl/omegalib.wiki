@@ -5,6 +5,7 @@
 - [Support Forum](https://groups.google.com/forum/#!forum/omegalib)
 - [[Using the Command Line | CommandLine]]
 - [[Configuration file reference|ConfigReference]]
+- [[The Maintenance Tools|MaintenanceTools]]
  
 ## Developer Guides ##
 - **[[Omegalib Python Reference|Python-Reference]]**
