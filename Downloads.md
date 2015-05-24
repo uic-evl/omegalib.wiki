@@ -8,7 +8,9 @@ instructions in [[build from source | Building]]
 Binary releases are currently offered for Windows only, with Linux/OSX support planned
 for 7.0.
 
-[Get the Omegalib Installer](http://omegalib.s3.amazonaws.com/repo/release/windows/OmegalibSetup.exe)
+<img src="http://www.wellesley.edu/sites/default/files/assets/departments/libraryandtechnology/images/microsoft_windows_8_logo_by_n_studios_2-d5keldy.png" width="64"/> [Get the Omegalib Installer for Windows](http://omegalib.s3.amazonaws.com/repo/release/windows/OmegalibSetup.exe)
+
+<img src="http://creativebits.org/sites/default/files/mavericks-osx_icon_print.jpg" width="64"/> [Get the Omegalib Installer for OSX](http://omegalib.s3.amazonaws.com/repo/release/osx/OmegalibSetup)
 
 Binaries are generated from the release branch of omegalib, and include
 most of the omegalib modules you can find on the omegalib hub. Using the installer
