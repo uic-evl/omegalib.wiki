@@ -1,7 +1,4 @@
-> **Last revision:** ver. 5.1 - 10 December 2013
-
-> **<font color="red">NOTE:</font>** Methods marked as **v5.x** are available only to omegalib version 5.x and above.
-
+> **Last revision:** ver. 6.6 - 23 May 2015
 > [[module cyclops | Python-Reference#module-cyclops]]
 > extends [[Uniforms]]
 
@@ -20,7 +17,7 @@ Method(s)| Description
 `setShininess(float value)`, `float getShininess()`| 
 `setGloss(float value)`, `float getGloss()`| 
 **Flags**| 
-`setTransparent(bool value)` `bool isTransparent()`| Sets or gets the transparent flag for this entity. `setTransparent` overrides a transparency flag specified in the entity effect.
+`setTransparent(bool value, [bool forceTransparentBin = False])` `bool isTransparent()`| Sets or gets the transparent flag for this entity. `setTransparent` overrides a transparency flag specified in the entity effect. The optional `forceTransparentBin` option can be used to force rendering in the sorted bin even for objects that do not need it (like additive transparent objects). **NOTE** `forceTransparentBin` is supported in omegalib 6.6 and above.
 `setWireframe(bool value)`, `bool isWireframe()`| 
 `setDoubleFace(bool value)`, `bool isDoubleFace()`| 
 `setAdditive(bool value)`, `bool isAdditive()`| 
