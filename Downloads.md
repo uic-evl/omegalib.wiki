@@ -5,7 +5,7 @@ can compile your own version of omegalib on linux or osx following the
 instructions in [[build from source | Building]]
 	
 ### Binary Releases ###
-Binary releases are offered for Windows and OSX. The installer will let you choose which modules of omegalib to install and supports automatic updates.
+Binary releases are offered for Windows and OSX. The installer will let you customize your install and supports automatic updates.
 
 <img src="http://www.wellesley.edu/sites/default/files/assets/departments/libraryandtechnology/images/microsoft_windows_8_logo_by_n_studios_2-d5keldy.png" width="64"/> [Get the Omegalib Installer for Windows](http://omegalib.s3.amazonaws.com/repo/release/windows/OmegalibSetup.exe)
 
