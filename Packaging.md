@@ -5,7 +5,7 @@
 The omegalib runtime and modules can be packaged into a binary installer to simplify deployment and automate updates. 
 Packaging is currently only supported on windows, with OSX/Linux support planned for version 7.0.
 
-Packaging uses the [[Omegalib Maintenance Utilities|MaintenanceUtils]].
+Packaging uses the [[Omegalib Maintenance Utilities|MaintenanceTools]].
 
 For this guide we assume you are working on  local omegalib install called `master`.
 Before packaging a build of omegalib, make sre all your desired modules are installed, and you have built at least once in release
