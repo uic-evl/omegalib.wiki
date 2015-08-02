@@ -1,4 +1,4 @@
-> **Last revision:** ver. 6.0 - 21 August 2014
+> **Last revision:** cyclops ver. 1.7 - 1 August 2015
 
 > [module cyclops](Python-Reference#module-cyclops)
 > extends [[SceneNode]]
@@ -13,9 +13,10 @@ Method(s)| Description
 `bool isCullingActive()`, `setCullingActive(bool value)` | Enables or disables frustum culling for this entity. If culling is enabled (the default state), this entity will be culled when its bounding box does not intersect the camera frustum.
 `bool hasEffect()`| Returns true if an effect is set for the entity
 `Material getMaterial()`, `Material getMaterialByIndex(int index)`| Retrieves a [[Material]] layer for this entity. `getMaterial()` returns material layer 0 by default
-`int getMaterialCount()`| Returns the number of material layers for this entity.
-`clearMaterials()`| Removes all the material layers for this entity.
-`addMaterial(Material m)`| Adds a [[Material]] layer to this entity. The Entity visuals will be automatically updated.
+`int getMaterialCount()`| Returns the number of materials for this entity.
+`clearMaterials()`| Removes all the materials for this entity.
+`addMaterial(Material m)`| Adds a [[Material]] to this entity. The Entity visuals will be automatically updated.
+`removeMaterial(Material m)` | Removes a [[Material]] from this entity.
 `setEffect(string effectDefinition)`| Sets the rendering effect for the entity
 `setLayer(SceneLayer layer)`, `SceneLayer getLayer()` | Gets or sets thsi entity layer. See [[SceneLayer]].
 **Entity Pieces**| Entities can be made up by multiple components (pieces). For instance, complex loaded models may have multiple parts that we want to manipulate separately.
@@ -24,7 +25,7 @@ Method(s)| Description
 **Physics**| 
 `RigidBody getRigidBody()` | Returns the [[RigidBody]] object used to control the physical properties of this entity.
 **Intersection**|
-(**v6.0**) `setPointIntersectionEnabled(bool value)`, `bool isPointIntersectionEnabled()` | Enables or disables point-mode ray hit computation for this entity. When enabled, ray intersections with this entity will be computed based on its vertices, instead of its faces. See [hitNode](https://github.com/uic-evl/omegalib/wiki/SceneNode#hitnodescenenode-node-vector3-origin-vector3-direction).
+`setPointIntersectionEnabled(bool value)`, `bool isPointIntersectionEnabled()` | Enables or disables point-mode ray hit computation for this entity. When enabled, ray intersections with this entity will be computed based on its vertices, instead of its faces. See [hitNode](https://github.com/uic-evl/omegalib/wiki/SceneNode#hitnodescenenode-node-vector3-origin-vector3-direction).
 
 ### Examples
 
