@@ -91,6 +91,19 @@ in `setBackgroundColor`)
 
 |`clearDepth(bool enabled)`, `bool isClearDepthEnabled()` | 
 Enables or checks the state of depth buffer clearing
+
+|**On-demand drawing (v8.0.3)**|
+|`queueFrameDraw()`|
+Queues one frame for drawing. Use this to force a frame
+draw when MaxFps is set to 0.
+
+|`setMaxFps(float fps)`, `float getMaxFps()`|
+Set the maximum fps that this camera will render at. 
+Use 0 to stop camera drawing and use queueFrameDraw to
+draw frames on-demand.
+Use -1 to disable the fps cap and let this camera draw
+at the maximum renderer speed (typically 60fps).
+
 |=====================
 
 ### Global functions ###
