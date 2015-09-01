@@ -49,6 +49,8 @@ console is not enabled in the system configuration.
 - (**v8.0**) `--interactive-off`: runs the program in non interactive mode,
 overriding any configuration setting.
 
+-`-N <name>`: sets the application name (used as mission control identifier) 
+
 ### Manual Start of Slave Instances ###
 On cluster systems, omegalib tries to start slave instances using the `nodeLauncher`
  command template in the configuration file. Slave instances can also be started 
