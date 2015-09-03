@@ -5,12 +5,10 @@ All omegalib applications (yes, even the ones you create) support a few predefin
 ## Predefined command line arguments ##
 The predefined command line syntax of an omegalib application is:
 ```python
-omegaApp [auxConfig] [-c configFile] [-?] [-K] [-D path] [-L path] [-I <...>] [--mc <...>] [-r] [-i]
+omegaApp [file/config] [options] [additional arguments]
 ```
 
-- (**v6.4**) `auxConfig` - an auxiliary configuration file. If specified, settings 
-from the auxiliary configuration will be added to the config file specified with `-c`
-
+The following are the supported **options**
 - `-c configFile`: is the configuration file to use with this application 
 (default: same as the application name with a .cfg extention, or default.cfg if 
 the previous is not found). The `-c` option can also be used to manually start 
