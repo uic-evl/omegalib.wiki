@@ -28,7 +28,11 @@ data directory, even if the `OMEGA_HOME` environment variable is present. see
 [the filesystem page](Filesystem) for more information.
 
 - `-L path`: changes the path of the application log file (default: same as the 
-application name with a .log extention)
+application name with a .log extention). Instead of a file name you can enter
+the following values:
+  - 'v': turns on verbose logging
+  - 'd': turns on debug logging
+  - 'off' disables logging
 
 - `-I <tx>,<ty>,<tw>,<th>[,<id>]`: (version 3.7+) sets up multi-instance mode. 
 See [the Multi-Instance Guide](MultiInstance) for more information.
