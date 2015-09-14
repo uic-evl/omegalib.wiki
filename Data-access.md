@@ -14,10 +14,3 @@ Sets a path prefix for data loading operations. Currently used only for image lo
 
 Gets the path prefix used for data loading operations. Currently used only for image loading commands.
 
-### `loadImage(filename)`
-
-Loads an image given a file path. If loading is succesfull, returns an instance of `PixelData`. If loading fails, return `None`
-
-### `setImageLoaderThreads(int)`, `getImageLoaderThreads()`
-
-Gets or sets the number of threads used for asynchronous image loading. Async image loading is currently available only for native code modules.
