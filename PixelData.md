@@ -18,14 +18,14 @@ Method(s)| Description
 (**v6.0**) `resize(int width, int height)` | Resets this pixeldata object to a new width/height. Data currently contained in the pixel data object will be deleted
 
 ### Global Functions
-##### `loadImage(filename)`
+##### `PixelData loadImage(filename)`
 Loads an image given a file path. If loading is succesfull, returns an instance of `PixelData`. If loading fails, return `None`
 
-##### (**v7.2**) `saveImage(string file, ImageFormat fmt)` 
+##### (**v7.2**) `bool saveImage(PixelData image, string file, ImageFormat fmt)` 
 Saves the pixel data to an image file with the specified format. See the **ImageFormat** section for a list of supported formats.
 If saving succeeds, returns True.
 
-##### `setImageLoaderThreads(int)`, `getImageLoaderThreads()`
+##### `setImageLoaderThreads(int threads)`, `getImageLoaderThreads()`
 Gets or sets the number of threads used for asynchronous image loading. Async image loading is currently available only for native code modules.
 
 ### Supported Formats
