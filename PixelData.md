@@ -21,8 +21,8 @@ Method(s)| Description
 ##### `loadImage(filename)`
 Loads an image given a file path. If loading is succesfull, returns an instance of `PixelData`. If loading fails, return `None`
 
-##### `saveImage(string file, ImageFormat fmt)` 
-(**v7.2**) Saves the pixel data to an image file with the specified format. See the **ImageFormat** section for a list of supported formats.
+##### (**v7.2**) `saveImage(string file, ImageFormat fmt)` 
+Saves the pixel data to an image file with the specified format. See the **ImageFormat** section for a list of supported formats.
 If saving succeeds, returns True.
 
 ##### `setImageLoaderThreads(int)`, `getImageLoaderThreads()`
