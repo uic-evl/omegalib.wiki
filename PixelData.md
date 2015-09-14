@@ -1,4 +1,4 @@
-> **Last revision:** ver. 5.2-alpha1 - 10 December 2013
+> **Last revision:** ver. 7.2 - 13 September 2015
 
 > [[module omega | Python-Reference#module-omega]]
 > wraps [omega::PixelData](http://omegalib.googlecode.com/svn/refdocs/trunk/html/structomega_1_1_pixel_data.html)
