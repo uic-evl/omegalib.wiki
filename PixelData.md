@@ -18,7 +18,7 @@ Method(s)| Description
 (**v6.0**) `resize(int width, int height)` | Resets this pixeldata object to a new width/height. Data currently contained in the pixel data object will be deleted
 (**v7.2**) `save(string file, ImageFormat fmt)` | Saves the pixel data to an image file with the specified format. See the **ImageFormat** section for a list of supported formats.
 
-#### Global PixelData functions
+### Global Functions
 ##### `loadImage(filename)`
 Loads an image given a file path. If loading is succesfull, returns an instance of `PixelData`. If loading fails, return `None`
 
