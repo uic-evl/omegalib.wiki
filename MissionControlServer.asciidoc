@@ -10,11 +10,11 @@
 |`int getPort()`|
 Gets the tcp port used by the server to accept incoming connections.
 
-|`broadcastEvent({Event} evt, *{MissionControlClient}* sender)`|
+|`broadcastEvent({Event} evt, {MissionControlClient} sender)`|
 Broadcasts an event. If sender is not null, the event not be sent 
 to the specified client.
 
-|`sendEventTo({Event} evt, *{MissionControlClient}* target)`|
+|`sendEventTo({Event} evt, {MissionControlClient} target)`|
 Send an event to the specified client.
 |=====================
 
