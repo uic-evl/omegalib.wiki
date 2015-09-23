@@ -4,21 +4,13 @@
 :MissionControlClient: https://github.com/uic-evl/omegalib/wiki/MissionControlClient/[MissionControlClient]
 :MissionControlServer: https://github.com/uic-evl/omegalib/wiki/MissionControlServer/[MissionControlServer]
 
-> [[module omega | Python-Reference#module-omega]]
-
 > **Last revision:** ver. 8.0.5 - 19 Jul 2013
 
-electing menu:File[New].
-
 ### Methods ###
-
 |=====================
 |**Method(s)**| **Description**
-|int getPort()|
+|*int getPort()*|
 Gets the tcp port used by the server to accept incoming connections.
-adad[dasd]
-
-I can add more paras here
 
 |`broadcastEvent({Event} evt, *{MissionControlClient}* sender)`|
 Broadcasts an event. If sender is not null, the event not be sent 
