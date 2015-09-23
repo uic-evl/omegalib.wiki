@@ -1,5 +1,6 @@
 :toc:
 :experimental:
+:Event: https://github.com/uic-evl/omegalib/wiki/Event/[Event]
 :MissionControlClient: https://github.com/uic-evl/omegalib/wiki/MissionControlClient/[MissionControlClient]
 :MissionControlServer: https://github.com/uic-evl/omegalib/wiki/MissionControlServer/[MissionControlServer]
 
@@ -19,11 +20,11 @@ adad[dasd]
 
 I can add more paras here
 
-|`broadcastEvent([Event] evt, *{MissionControlClient}* sender)`|
+|`broadcastEvent({Event} evt, *{MissionControlClient}* sender)`|
 Broadcasts an event. If sender is not null, the event not be sent 
 to the specified client.
 
-|sendEventTo([Event] evt, *{MissionControlClient}* target)|
+|sendEventTo({Event} evt, *{MissionControlClient}* target)|
 Send an event to the specified client.
 |=====================
 
