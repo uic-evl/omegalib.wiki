@@ -1,6 +1,6 @@
 :toc:
 :experimental:
-:MissionControlClient: https://github.com/uic-evl/omegalib/wiki/MissionControlClient/[`MissionControlClient`]
+:MissionControlClient: https://github.com/uic-evl/omegalib/wiki/MissionControlClient/[MissionControlClient]
 :MissionControlServer: https://github.com/uic-evl/omegalib/wiki/MissionControlServer/[MissionControlServer]
 
 > [[module omega | Python-Reference#module-omega]]
@@ -19,7 +19,7 @@ adad[dasd]
 
 I can add more paras here
 
-|`broadcastEvent([Event] evt, {MissionControlClient} sender)`|
+|`broadcastEvent([Event] evt, *{MissionControlClient}* sender)`|
 Broadcasts an event. If sender is not null, the event not be sent 
 to the specified client.
 
