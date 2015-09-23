@@ -4,7 +4,7 @@ ifdef::env-github[:outfilesuffix: ]
 
 > **Last revision:** ver. 8.0.5 - 19 Jul 2013
 
-<<Camera#>>
+*<<Camera#>>*
 
 ### Methods ###
 
