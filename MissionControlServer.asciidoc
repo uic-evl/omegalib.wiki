@@ -1,6 +1,7 @@
 :toc:
 :experimental:
 :MissionControlClient: https://github.com/uic-evl/omegalib/wiki/MissionControlClient/[MissionControlClient]
+:MissionControlServer: https://github.com/uic-evl/omegalib/wiki/MissionControlServer/[MissionControlServer]
 
 > [[module omega | Python-Reference#module-omega]]
 
