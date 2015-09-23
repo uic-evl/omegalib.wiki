@@ -9,7 +9,7 @@
 ### Methods ###
 |=====================
 |**Method(s)**| **Description**
-|*int getPort()*|
+|`int getPort()`|
 Gets the tcp port used by the server to accept incoming connections.
 
 |`broadcastEvent({Event} evt, *{MissionControlClient}* sender)`|
