@@ -24,11 +24,4 @@ Send an event to the specified client.
 |`{MissionControlServer} getMissionControlServer()`|
 Gets the mission control sevrer for this application or `None` if no mission 
 control server is running.
-
-example:
-```python
-mc = getMissionControlServer()
-mc.sendEvent(getEvent(), None)
-```
-
 |=====================
