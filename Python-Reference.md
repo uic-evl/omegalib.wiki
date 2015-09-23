@@ -26,7 +26,7 @@ To stop an orun program, press esc, type `oexit()` or `:q` or press control-C (o
 **Core**			|					|
 [[Callbacks]]			|[[Application Control]]		|[[Data Access]]	
 |[[Event]]			|[[Color]]				|[[MissionControlClient]]
-|[[PixelData]]			|[[Sound Management]]			|	
+|[[PixelData]]			|[[Sound Management]]			|[[MissionControlServer]]	
 **Scene**			|					|
 [[SceneNode]]			|[[Camera]]				|[[Actor]]
 [[CameraController]]		|					|
