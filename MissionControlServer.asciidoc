@@ -23,7 +23,7 @@ I can add more paras here
 Broadcasts an event. If sender is not null, the event not be sent 
 to the specified client.
 
-|sendEventTo([Event] evt, `{MissionControlClient}` target)|
+|sendEventTo([Event] evt, *{MissionControlClient}* target)|
 Send an event to the specified client.
 |=====================
 
