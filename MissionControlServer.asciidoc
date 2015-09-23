@@ -1,4 +1,4 @@
-ifdef::env-github[:outfilesuffix: .adoc]
+ifdef::env-github[:outfilesuffix: ]
 
 > [[module omega | Python-Reference#module-omega]]
 
