@@ -30,7 +30,7 @@ Send an event to the specified client.
 ### Global Functions ###
 |=====================
 |**Function**| **Description**
-|{MissionControlServer} getMissionControlServer()|
+|`{MissionControlServer} getMissionControlServer()`|
 Gets the mission control sevrer for this application or `None` if no mission 
 control server is running.
 |=====================
