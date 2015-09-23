@@ -26,7 +26,6 @@ Gets the mission control sevrer for this application or `None` if no mission
 control server is running.
 
 example:
-[source,c]
 --
 printf("hello world");
 --
