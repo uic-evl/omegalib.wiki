@@ -2,7 +2,7 @@
 :MissionControlClient: https://github.com/uic-evl/omegalib/wiki/MissionControlClient/[MissionControlClient]
 :MissionControlServer: https://github.com/uic-evl/omegalib/wiki/MissionControlServer/[MissionControlServer]
 
-> **Last revision:** ver. 8.0.5 - 19 Jul 2013
+> **Last revision:** ver. 8.0.5 - 19 Jul 2015
 
 ### Methods ###
 |=====================
