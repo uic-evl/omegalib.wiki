@@ -1,5 +1,5 @@
 ifdef::env-github[:outfilesuffix: ]
-:MissionControlClient: https://github.com/uic-evl/omegalib/wiki/MissionControlClient/[MissionControlClient]
+:MissionControlClient: https://github.com/uic-evl/omegalib/wiki/MissionControlClient/[*MissionControlClient*]
 
 > [[module omega | Python-Reference#module-omega]]
 
