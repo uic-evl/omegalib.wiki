@@ -16,7 +16,7 @@ adad[dasd]
 
 I can add more paras here
 
-|`broadcastEvent([Event] evt, {MissionControlClient} sender)`|
+|`broadcastEvent([Event] evt, {Camera} sender)`|
 Broadcasts an event. If sender is not null, the event not be sent 
 to the specified client.
 
