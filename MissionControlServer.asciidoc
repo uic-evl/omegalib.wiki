@@ -1,7 +1,4 @@
-=MissionControl
-
 ifdef::env-github[:outfilesuffix: .asciidoc]
-link:_includes/ex-toc.adoc[]
 
 > [[module omega | Python-Reference#module-omega]]
 
