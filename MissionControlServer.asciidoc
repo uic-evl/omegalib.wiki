@@ -26,8 +26,9 @@ Gets the mission control sevrer for this application or `None` if no mission
 control server is running.
 
 example:
-```c
-printf("hello world");
+```python
+mc = getMissionControlServer()
+mc.sendEvent(getEvent(), None)
 ```
 
 |=====================
