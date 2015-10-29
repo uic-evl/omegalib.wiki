@@ -393,7 +393,7 @@ The application configuration file contains configuration sections associated to
 ### `orun` section ###
 This section contains options used by the standard `orun` application used to launch omegalib python scripts.
 - `initScript` (String): name or path to a script that will be launched at startup. Default is `orun_init.py`
-- `appStartFunction` (String): name of a function that will be launched every time orun resets the current application or loads a new one. This function is typically defined in the init script. Default is `_onAppStart()`
+- `appStart` (String): name of a function that will be launched every time orun resets the current application or loads a new one. This function is typically defined in the init script. Default is `_onAppStart()`
 
 Example:
 ```python
@@ -401,7 +401,7 @@ Example:
 	{
 		initScript = "customInitScript.py";
 		// We add a print statement before calling a custom application start function.
-		appStartFunction = "print('Application Restart!'); _myOwnStartFunction()";
+		appStart = "print('Application Restart!'); _myOwnStartFunction()";
 	};
 ```
 
