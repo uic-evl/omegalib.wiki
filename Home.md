@@ -29,7 +29,7 @@ Modules are optional components that extend omegalib functionality. Enabled modu
 - [[C++ vtk programming in Omegalib|BasicVtk]]
 
 ## Feature Guides and Reference ##
-- [[Mission Control: Connecting and Controlling Multiple Applications (3.7)|MissionControl]]
+- [[Mission Control: Connecting and Controlling Multiple Applications|MissionControl]]
 - [[Wand Quick Start Guide]]
 - [[Sound: Adding sounds to your application and setting up a sound server for desktop development|Sound Guide]]
 - [[File management in omegalib|Filesystem]]
