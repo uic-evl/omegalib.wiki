@@ -13,6 +13,7 @@ Represents the currently active display configuration. The configuration can be 
 (**v6.0**) `string canvasChangedCommand` | A command to be called when the canvas rect changes.
 | Method | Description |
 (**v6.0**) `setCanvasRect(Rect r)`, `Rect getCanvasRect()` | Sets or gets the current canvas rect (the global viewport) for this application.
+(**v9.0**) `bringToFront()` | Make sure the canvas for this display configuration is on top of any other application.
 
 ### StereoMode ###
 The StereoMode enumeration lists supported stereo modes. The supported values are
