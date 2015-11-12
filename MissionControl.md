@@ -19,7 +19,7 @@ The Python Mission Control API is implemented in two classes: `MissionControlCli
 ## Interactive Shell Interface
 Mission Control can be accessed easily from the python shell when running applications in interactive mode (i.e. using the `-i` command line option). When applications are in interactive mode and are connected to other applications, you can **send commands to other clients directly from the python shell** using the `@` special quick command:
 * `@?` will list all connected clients
-* `@[clientid]` will connect the shell to the specified client. All commands you type after this will be forwarded to `clientid`. Note that clientid can also be a prefix: all clients matching the prefix will receive the commands you type.
+* `@[clientid]` will connect the shell to the specified client. All commands you type after this will be forwarded to `clientid`. Note that clientid can also be a prefix: if you end it with a * character, all clients matching the prefix will receive the commands you type.
 * `@*` will forward your next commands to **all** connected clients
 * `@` alone will return the interactive shell to local execution mode.
 
@@ -31,7 +31,7 @@ Example:
  otherclient
 >@otherclient         <-- connect to otherclient
 >x = 100              <-- this command executed on otherclient
->@client              <-- connect to client1 and client2
+>@client*             <-- connect to client1 and client2
 >y = 16               <-- command executed on client1 and client2
 >@                    <-- go back to local command execution
 ``` 
