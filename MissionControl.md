@@ -11,11 +11,30 @@ Omegalib applications using Mission Control can start in either client or server
 
 To setup mission control for an application, you can either edit the [missionControl config section](https://github.com/uic-evl/omegalib/wiki/ConfigReference#missioncontrol-section) in the application or system configuration file. Or you can change settings using the [--mc command line option](https://github.com/uic-evl/omegalib/wiki/CommandLine#mission-control-mode).
 
-
 ## Python Mission Control Interface
-The Python Mission Control API is implemented in two classes:
+The Python Mission Control API is implemented in two classes: `MissionControlClient` and `MissionControlServer`. Refer to their documentation for more info on how to use them.
 * [[MissionControlClient]]
 * [[MissionControlServer]]
+
+## Interactive Shell Interface
+Mission Control can be accessed easily from the python shell when running applications in interactive mode (i.e. using the `-i` command line option). When applications are in interactive mode and are connected to other applications, you can **send commands to other clients directly from the python shell** using the `@` special quick command:
+* `@?` will list all connected clients
+* `@[clientid]` will connect the shell to the specified client. All commands you type after this will be forwarded to `clientid`. Note that clientid can also be a prefix: all clients matching the prefix will receive the commands you type.
+* `@*` will forward your next commands to **all** connected clients
+* `@` alone will return the interactive shell to local execution mode.
+
+Example:
+```
+>@?                   <-- list clients
+ client1
+ client2
+ otherclient
+>@otherclient         <-- connect to otherclient
+>x = 100              <-- this command executed on otherclient
+>@client              <-- connect to client1 and client2
+>y = 16               <-- command executed on client1 and client2
+>@                    <-- go back to local command execution
+``` 
 
 ## Using external applications to connect to omegalib
 The quick-and-dirty way is to use the `mcsend` executable that you can find in your copy of omegalib (in bin)
