@@ -1,4 +1,5 @@
 > **Last revision:** ver. 10.1 - 11 November 2015
+
 Mission Control is one of the core components of omegalib. You can use Mission Control to **connect multiple applications together** or let **external applications talk to omegalib applications**. Mission Control provides a simple messaging protocol and C++, python and command-line interfaces to the protocol.
 
 Although the Mission Control protocol can be used to transfer arbitrary data between applications, it is mostly used to exchange **script commands** that are executed by each application python interpreter. 
