@@ -12,7 +12,10 @@ Omegalib applications using Mission Control can start in either client or server
 To setup mission control for an application, you can either edit the [missionControl config section](https://github.com/uic-evl/omegalib/wiki/ConfigReference#missioncontrol-section) in the application or system configuration file. Or you can change settings using the [--mc command line option](https://github.com/uic-evl/omegalib/wiki/CommandLine#mission-control-mode).
 
 
-## Python Mission Control API 
+## Python Mission Control Interface
+The Python Mission Control API is implemented in two classes:
+* [[MissionControlClient]]
+* [[MissionControlServer]]
 
 ## Using external applications to connect to omegalib
 The quick-and-dirty way is to use the `mcsend` executable that you can find in your copy of omegalib (in bin)
