@@ -36,7 +36,7 @@ Example:
 >@                    <-- go back to local command execution
 ``` 
 
-## Using external applications to connect to omegalib
+## Command-line interface
 The quick-and-dirty way is to use the `mcsend` executable that you can find in your copy of omegalib (in bin)
 
 `mcsend` syntax is like this
