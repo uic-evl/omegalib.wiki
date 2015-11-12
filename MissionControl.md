@@ -68,13 +68,13 @@ For instance if you want to send a python command to an omegalib application, yo
 
 ## Mission Control: Example connection diagrams
 <p align="middle"><img src="http://omegalib.googlecode.com/svn/wiki/MissionControl/mccontrol.png" width="400"/></p><p align="middle">
-*^Mission Control Example 1: Controlling an instance through a web interface or the command-line `mcsend` tool.^*
+Mission Control Example 1: Controlling an instance through a web interface or the command-line `mcsend` tool.
 </p>
 
 <p align="middle"><img src="http://omegalib.googlecode.com/svn/wiki/MissionControl/mcp2p.png" width="400"/></p><p align="middle">
-*^Mission Control Example 2: Peer-to-peer communication between two omegalib instances.^*
+Mission Control Example 2: Peer-to-peer communication between two omegalib instances.
 </p>
 
 <p align="middle"><img src="http://omegalib.googlecode.com/svn/wiki/MissionControl/mcserver.png" width="400"/></p><p align="middle">
-*^Mission Control Example 3: Multi-application collaboration and control using a standalone mission control server.^*
+Mission Control Example 3: Multi-application collaboration and control using a standalone mission control server.
 </p>
