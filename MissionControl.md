@@ -1,4 +1,17 @@
-> **Last revision:** ver. 4.1 - 18 September 2013<font color=#ff0000> (This is a preliminary / work in progress document and may be incomplete)</font>
+> **Last revision:** ver. 10.1 - 11 November 2015
+Mission Control is one of the core components of omegalib. You can use Mission Control to **connect multiple applications together** or let **external applications talk to omegalib applications**. Mission Control provides a simple messaging protocol and C++, python and command-line interfaces to the protocol.
+
+Although the Mission Control protocol can be used to transfer arbitrary data between applications, it is mostly used to exchange **script commands** that are executed by each application python interpreter. 
+
+**NOTE:** Only the C++ API lets users define custom mission control messages. The python and command line interfaces only allow for the exchange of script commands.
+
+## Enabling Mission Control
+Omegalib applications using Mission Control can start in either client or server mode. Applications running in server mode also run a local client, so they can process messages locally in addition to acting as message routers for other clients. It is also possible to run a standalone server using the **mcserver** command in the omegalib distribution.
+
+To setup mission control for an application, you can either edit the [missionControl config section](https://github.com/uic-evl/omegalib/wiki/ConfigReference#missioncontrol-section) in the application or system configuration file. Or you can change settings using the [--mc command line option](https://github.com/uic-evl/omegalib/wiki/CommandLine#mission-control-mode).
+
+
+## Python Mission Control API 
 
 ## Using external applications to connect to omegalib
 The quick-and-dirty way is to use the `mcsend` executable that you can find in your copy of omegalib (in bin)
@@ -19,6 +32,7 @@ For basic message sending, if you can invoke mcsend from your application that's
 
 Another option is to connect directly to the omegalib application with a TCP socket, sending a message in the same format used by `mcsend`. This would allow you to keep a connection open and send multiple messages and or / get answers back.
 
+## Protocol Format
 The protocol is pretty basic and is as follows:
  - **4 bytes** - message header (interpreted as 4 ASCII characters)
  - **4 bytes** - data length (converted to 32bit integer)
@@ -29,7 +43,7 @@ For instance if you want to send a python command to an omegalib application, yo
  - **[bytes 4-7]** - command string length
  - **[bytes 8-n]** - command string as ASCII, not \0 terminated.
 
-## Mission Control: Application Control and Collaboration Support
+## Mission Control: Example connection diagrams
 <p align="middle"><img src="http://omegalib.googlecode.com/svn/wiki/MissionControl/mccontrol.png" width="400"/></p><p align="middle">
 *^Mission Control Example 1: Controlling an instance through a web interface or the command-line `mcsend` tool.^*
 </p>
