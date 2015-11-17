@@ -18,3 +18,4 @@ Method(s)| Description
 `Container getContainer()`| Returns a reference to a [[Container]] widget if this menu item is a container. Returns `None` otherwise
 `Button getButton()`| Returns a reference to a [[Button]] widget if this menu item is a button. Returns `None` otherwise
 `setImage(PixelData image)`| Sets the image for this menu item. Image and Button menu items support images. See [[PixelData]].
+(**v10.1**) `setVisible(bool visible)`, `bool isVisible()` | Gets or sets the visibility of this menu item. Invisible menu items are removed from the menu.
