@@ -7,6 +7,7 @@ Method(s)| Description
 |---|---|
 static `Image create(Container parent)` | Creates a new [[Image]] widget
 `PixelData getData()`, `setData(PixelData value)`| Gets or sets the image data visualized by this widget as a [[PixelData]] object
+(**10.1**) `TextureSource getTexture()`, `setTexture(TextureSource texture)` | Gets or sets this image contents from a texture source object
 (**v6.0**) `setSourceRect(int x, int y, int w, int h)` | Sets the pixel rect in the source pixeldata to use on the image. If rect is set to (0,0,0,0) the full image will be used.
 (**v6.0**) `setDestRect(int x, int y, int w, int h)` |  Sets the destination rect within the Image widget rect to use as the image output. If rect is set to (0,0,0,0) the full image area will be used.
 (**v6.0**) `tile(bool enabled)` | If set to true, the image will be tiled instead of stretched to fill the image widget area. Cannot be used with sourceRect and destRect.
