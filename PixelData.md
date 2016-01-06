@@ -16,6 +16,7 @@ Method(s)| Description
 `int getPixelA(int x, int y)` | Read the green component of the pixel at the specified position. Return 255 if the image has no alpha channel. Returns -1 if the pixel is out of bounds. The value is returned as a byte (0-255)
 `setPixel(int x, int y, int r, int g, int b, int a)` | Set a pixel at the specified position. Pixel components should be specified as byte values (0-255). Alpha is ignored for images without an alpha channel.
 (**v6.0**) `resize(int width, int height)` | Resets this pixeldata object to a new width/height. Data currently contained in the pixel data object will be deleted
+(**v10.2**) `bool isDirty()`, `setDirty(bool dirty)` | gets or sets the dirty flag on this pixel data object. A dirty flag set ensures any graphic object using this PixelData will refresh.
 
 ### Global Functions
 ##### `PixelData loadImage(filename)`
