@@ -14,6 +14,8 @@ Represents the currently active display configuration. The configuration can be 
 | Method | Description |
 (**v6.0**) `setCanvasRect(Rect r)`, `Rect getCanvasRect()` | Sets or gets the current canvas rect (the global viewport) for this application.
 (**v9.0**) `bringToFront()` | Make sure the canvas for this display configuration is on top of any other application.
+(**v10.3**) 'bool hasRayPointMapper()' | Returns true if this configuration has a ray-point mapper function for the display geometry. Ray-point mapper functions are used to speed-up ray to display surface intersections, by using an ideal representation of the display geometry.
+(**v10.3**) 'Vector3 rayToPoint(Ray r)' | Computes the intersection of a ray with the display geometry. returns a display surface point in normalized coordinates, or (-1, -1) if no intersection was found.
 
 ### StereoMode ###
 The StereoMode enumeration lists supported stereo modes. The supported values are
