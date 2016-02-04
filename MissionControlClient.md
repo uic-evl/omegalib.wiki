@@ -1,6 +1,6 @@
 > [[module omega | Python-Reference#module-omega]]
 
-> **Last revision:** ver. 4.1-alpha6 - 19 Jul 2013
+> **Last revision:** ver. 11.1 - 2 Feb 2016
 
 Implements a mission control client. Mission control is a protocol used to communicate to running omegalib * instances, or let different instances to connect with each other and exchange data or python commands. The default mission control client (if available) can be obtained with the global `getMissionControlClient()` function call.
 
