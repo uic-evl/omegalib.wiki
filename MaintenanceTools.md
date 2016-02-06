@@ -26,7 +26,6 @@ command.
 > omega get [local-dir:]<version> <modules> [vs12]
 
 Downloads and builds omegalib and optional modules
-
 - `local-dir` (optional): name of local installation directory. default value is 
 the version name.
 - `version`: name of the omegalib version to download. Use master to download 
@@ -37,40 +36,41 @@ of commonly used omegalib modules. Use 'plain' to skip module installation.
 - `vs12` (Windows only): force generating a Visual Studio 2012. solution. If not 
 present, build defaults to Visual Studio 2013.
 
-> *Example* 
+> **Example** 
 ```
 > omega get master common-modules
 ```
 
-
 ## build ##
-**SYNTAX:** `omega build <local-dir> [debug]`
-Builds a local omegalib copy
+> omega build <local-dir> [debug]
 
-**ARGUMENTS:**
+Builds a local omegalib copy
 - `local-dir`: name of local installation directory")
 - `debug` (optional): if specified, build in debug mode")
 
-**EXAMPLE:** `omega build master debug`
+> **Example** 
+```
+> omega build master debug
+```
 
 ## add ##
-**SYNTAX:** `omega add <local-dir> <modules>`
-Adds optional modules to a local omegalib copy.
+> omega add <local-dir> <modules>
 
-**ARGUMENTS:**
+Adds optional modules to a local omegalib copy.
 - `local-dir`: name of local installation directory.
 - `modules`: a list of optional modules to install with omegalib. modules are 
 separated by ; with no space between them. Use `common-modules` to install a set 
 of commonly used omegalib.
 
-**EXAMPLE:** `omega add master omegaVtk;omegaOsg`
-
+> **Example** 
+```
+> omega add master omegaVtk;omegaOsg
+```
 
 ## set ##
-**SYNTAX:** `omega set <local-dir> [variable] [value]`
-Sets configuration variables or gets information about them.
+> omega set <local-dir> [variable] [value]
 
-**ARGUMENTS:**
+Sets configuration variables or gets information about them.
 - `local-dir`: name of local installation directory.
 - `variable`: name or prefix of a configuration variable. If left unspecified 
 omega get will list all available configuration variables.
