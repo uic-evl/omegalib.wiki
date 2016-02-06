@@ -68,7 +68,7 @@ of commonly used omegalib.
 ```
 
 ## choose ##
-> `omega choose <local-dir>
+> omega choose <local-dir>
 
 (**windows only**) Selects a specific omegalib distribution, and generates a script file that can be invoked to select that distribution as the active one. This command needs to be invoked only once for each distribution you have installed. Afterwards you can use the generated chooser script (named choose_[distribution name].bat) to select that distribution.
  - `local-dir`: : name of local installation directory
