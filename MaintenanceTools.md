@@ -23,7 +23,7 @@ command.
 
 
 ## get ##
-> omega get [local-dir:]<version> <modules> [vs12]
+> omega get [local-dir:]{version} {modules} [vs12]
 
 Downloads and builds omegalib and optional modules
 - `local-dir` (optional): name of local installation directory. default value is 
