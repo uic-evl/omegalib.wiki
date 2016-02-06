@@ -23,10 +23,10 @@ command.
 
 
 ## get ##
-**SYNTAX:** `omega get [local-dir:]<version> <modules> [vs12]`
+> omega get [local-dir:]<version> <modules> [vs12]
+
 Downloads and builds omegalib and optional modules
 
-**ARGUMENTS:**
 - `local-dir` (optional): name of local installation directory. default value is 
 the version name.
 - `version`: name of the omegalib version to download. Use master to download 
@@ -37,7 +37,10 @@ of commonly used omegalib modules. Use 'plain' to skip module installation.
 - `vs12` (Windows only): force generating a Visual Studio 2012. solution. If not 
 present, build defaults to Visual Studio 2013.
 
-**EXAMPLE:** `omega get master common-modules`
+> *Example* 
+```
+> omega get master common-modules
+```
 
 
 ## build ##
