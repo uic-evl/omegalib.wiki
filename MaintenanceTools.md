@@ -67,6 +67,22 @@ of commonly used omegalib.
 > omega add master omegaVtk;omegaOsg
 ```
 
+## choose ##
+> `omega choose <local-dir>
+
+(**windows only**) Selects a specific omegalib distribution, and generates a script file that can be invoked to select that distribution as the active one. This command needs to be invoked only once for each distribution you have installed. Afterwards you can use the generated chooser script (named choose_[distribution name].bat) to select that distribution.
+ - `local-dir`: : name of local installation directory
+
+> **Example**
+```
+> omega choose master <- generates the selection script for the master distribution
+> omega choose release <- generates the selection script for the releasedistribution
+> choose_master
+> orun <- will onvoke orun from the master distribution
+> choose_release
+> orun <- will onvoke orun from the releasedistribution
+```
+
 ## set ##
 > omega set <local-dir> [variable] [value]
 
@@ -77,71 +93,82 @@ omega get will list all available configuration variables.
 - `value`: value to set for the variable. If unspecified, omega get will list 
 all variables without setting them.
 
-**EXAMPLE:** `omega set OMEGA_BUILD_EXAMPLES true`
-
+> **Example** 
+```
+> omega set OMEGA_BUILD_EXAMPLES true
+```
 
 ## update ##
-**SYNTAX:** `omega update <local-dir>`
-Updates a local omegalib install and all its modules.
+> omega update <local-dir>
 
-**ARGUMENTS:**
+Updates a local omegalib install and all its modules.
 - `local-dir`: name of local installation directory.
 
-**EXAMPLE:** `omega update master`
-
+> **Example**
+```
+> omega update master
+```
 
 ## pack ##
-**SYNTAX:** `omega pack.[prepare|build|publish]`
+> omega pack.[prepare|build|publish]
+
 Utilities for packaging omegalib and modules to installable binaries. If you run 
 pack without arguments, the command will execute `pack.prepare`, `pack.build` and 
 `pack.publish` on the selected omegalib version.
-
-**ARGUMENTS:**
 - `local-dir`: name of local installation directory.
 
-**EXAMPLES:**
+> **Example**
 ```
 > omega pack.prepare master
 > omega pack master
 ```
 
 #### pack.prepare ####
-**SYNTAX:** `omega pack.prepare <local-dir>`
+> omega pack.prepare <local-dir>
+
 Prepares files for packaging into installers. Run pack-build after this to 
 generate the installer binaries.
-
-**ARGUMENTS:**
 - `local-dir`: name of local installation directory.
 
-**EXAMPLE:** `omega pack master`
-
+> **Example** 
+```
+> omega pack master
+```
 
 #### pack.build ####
-**SYNTAX:** `omega pack.build <local-dir>`
-Generates binaries for online and offline installation.
+> omega pack.build <local-dir>
 
-**ARGUMENTS:**
+Generates binaries for online and offline installation.
 - `local-dir`: name of local installation directory.
 
-**EXAMPLE:** `omega pack-build master`
-
+> **Example** 
+```
+> omega pack-build master
+```
 
 #### pack.publish ####
-**SYNTAX:** `omega pack.publish <local-dir>`
-Publish the package binaries on S3.
+> omega pack.publish <local-dir>
 
-**ARGUMENTS:**
+Publish the package binaries on S3.
 - `local-dir`: name of local installation directory
 
-**EXAMPLE:** `omega pack.publish master`
- 
-    
-## tools ##
-**SYNTAX:** `omega tools.[update]`
-Manages the omega maintenance tools.
+> **Example** 
+```
+> omega pack.publish master
+```
 
-#### update ####
-Updates the utilities to the latest version.
+#### pack.app ####
+> omega pack.app <local-dir> <app-dir>
+
+(**experimental, windows only**) packages a single application. This command does not generate an installer, but places
+an application and all the required modules inside the 'pack' directory in the current working dir. 
+ - `local-dir`: : name of local installation directory
+- `app-dir`: path to the directory containing the application. The directory must contain a `CMakeLists.txt` file and a `pack.cmake` file with the same format and contents used by omegalib modules.
+
+> **Example**
+```
+> omega pack master apps/application
+```
 
 
 
