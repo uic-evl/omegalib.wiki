@@ -42,7 +42,7 @@ present, build defaults to Visual Studio 2013.
 ```
 
 ## build ##
-> omega build <local-dir> [debug]
+> omega build {local-dir} [debug]
 
 Builds a local omegalib copy
 - `local-dir`: name of local installation directory")
@@ -54,7 +54,7 @@ Builds a local omegalib copy
 ```
 
 ## add ##
-> omega add <local-dir> <modules>
+> omega add {local-dir} {modules}
 
 Adds optional modules to a local omegalib copy.
 - `local-dir`: name of local installation directory.
@@ -68,7 +68,7 @@ of commonly used omegalib.
 ```
 
 ## choose ##
-> omega choose <local-dir>
+> omega choose {local-dir}
 
 (**windows only**) Selects a specific omegalib distribution, and generates a script file that can be invoked to select that distribution as the active one. This command needs to be invoked only once for each distribution you have installed. Afterwards you can use the generated chooser script (named choose_[distribution name].bat) to select that distribution.
  - `local-dir`: : name of local installation directory
@@ -84,7 +84,7 @@ of commonly used omegalib.
 ```
 
 ## set ##
-> omega set <local-dir> [variable] [value]
+> omega set {local-dir} [variable] [value]
 
 Sets configuration variables or gets information about them.
 - `local-dir`: name of local installation directory.
@@ -99,7 +99,7 @@ all variables without setting them.
 ```
 
 ## update ##
-> omega update <local-dir>
+> omega update {local-dir}
 
 Updates a local omegalib install and all its modules.
 - `local-dir`: name of local installation directory.
@@ -124,7 +124,7 @@ pack without arguments, the command will execute `pack.prepare`, `pack.build` an
 ```
 
 #### pack.prepare ####
-> omega pack.prepare <local-dir>
+> omega pack.prepare {local-dir}
 
 Prepares files for packaging into installers. Run pack-build after this to 
 generate the installer binaries.
@@ -136,7 +136,7 @@ generate the installer binaries.
 ```
 
 #### pack.build ####
-> omega pack.build <local-dir>
+> omega pack.build {local-dir}
 
 Generates binaries for online and offline installation.
 - `local-dir`: name of local installation directory.
@@ -147,7 +147,7 @@ Generates binaries for online and offline installation.
 ```
 
 #### pack.publish ####
-> omega pack.publish <local-dir>
+> omega pack.publish {local-dir}
 
 Publish the package binaries on S3.
 - `local-dir`: name of local installation directory
@@ -158,7 +158,7 @@ Publish the package binaries on S3.
 ```
 
 #### pack.app ####
-> omega pack.app <local-dir> <app-dir>
+> omega pack.app {local-dir} {app-dir}
 
 (**experimental, windows only**) packages a single application. This command does not generate an installer, but places
 an application and all the required modules inside the 'pack' directory in the current working dir. 
