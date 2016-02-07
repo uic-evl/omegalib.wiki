@@ -1,6 +1,3 @@
-:Event: https://github.com/uic-evl/omegalib/wiki/Event/[Event]
-:MissionControlClient: https://github.com/uic-evl/omegalib/wiki/MissionControlClient/[MissionControlClient]
-:MissionControlServer: https://github.com/uic-evl/omegalib/wiki/MissionControlServer/[MissionControlServer]
 
 > **Last revision:** ver. 11.1.2 - 6 Feb 2016
 
