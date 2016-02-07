@@ -45,10 +45,8 @@ to the specified client.
 
 Send an event to the specified client.
 
-
-
 ### Global Functions ###
-#### {MissionControlServer} getMissionControlServer() ####
-
+#### getMissionControlServer ####
+> {MissionControlServer} getMissionControlServer()
 Gets the mission control sevrer for this application or `None` if no mission 
 control server is running.
