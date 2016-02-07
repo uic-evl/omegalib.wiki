@@ -45,7 +45,8 @@ to the specified client.
 
 Send an event to the specified client.
 
----------------------------------------------------------------------
+
+-----------------------------------------------------
 ### Global Functions ###
 #### getMissionControlServer ####
 > {MissionControlServer} getMissionControlServer()
