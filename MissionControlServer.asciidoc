@@ -1,3 +1,6 @@
+:Event: https://github.com/uic-evl/omegalib/wiki/Event/[Event]
+:MissionControlClient: https://github.com/uic-evl/omegalib/wiki/MissionControlClient/[MissionControlClient]
+:MissionControlServer: https://github.com/uic-evl/omegalib/wiki/MissionControlServer/[MissionControlServer]
 
 > **Last revision:** ver. 11.1.2 - 6 Feb 2016
 
@@ -35,6 +38,7 @@ Broadcasts an event. If sender is not `None`, the event not be sent
 to the specified client.
 - `evt`: the event object, typically obtained using `getEvent()` inside an event handler function.
 - `sender`: the sender mission control connection. You can get a connection object using `MissionControlServer.findConnection()`
+
 
 #### sendEventTo ####
 > sendEventTo({Event} evt, {MissionControlClient} target)
