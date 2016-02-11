@@ -103,7 +103,7 @@ to describe a system with three columns and two rows of tiles.
 - `referenceTile` (int array, 2 values) - the index of the tile whose center 
 will be considered the origin point of the display system reference frame.
 
-- `referenceOffset`
+- `referenceOffset` -  the position of the center of the reference tile, in the real world frame of reference.
 
 - `tileSize` (float array, 2 values) - the size of a display tile in meters, 
 **including the bezels**. 
