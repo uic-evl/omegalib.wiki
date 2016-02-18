@@ -120,8 +120,7 @@ bezels, in meters.
 - `latency`
 
 - `stereoMode` (string, default `Mono`) - Sets the default stereo mode for the 
-display system. Supported values are `Mono`, `SideBySide`, `Interleaved`. This 
-value can be overridden by each tile, if tiles need to use different stereo modes.
+display system. Supported values are `Mono`, `SideBySide`, `RowInterleaved`, `ColumnInterleaved`, `PixelInterleaved`, `AnaglyphRedCyan`, and `AnaglyphGreenMagenta`. This value can be overridden by each tile, if tiles need to use different stereo modes.
 
 - `invertStereo` (bool, default `false`) - when set to true and stereo is enabled, 
 invert left and right eyes. This setting overrides the equivalent per-tile setting.
@@ -191,7 +190,7 @@ Example:
 #### Tile Configuration ####
 - `stereoMode` (string, default `Mono`) - Sets the default stereo mode for the display system. Supported values are `Mono`, `SideBySide`, `Interleaved`. If left unspecified, the stereo mode specified in the `display` section mode will be used.
 - `invertStereo` (bool, default `false`) - when set to true and stereo is enabled, invert left and right eyes. 
-- `device`
+- `device` (int) - Sets DISPLAY device. Usually 0, but can be others values one Linux systems with multiple X servers.
 - `center`
 - `yaw`
 - `pitch`
