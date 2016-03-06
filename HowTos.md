@@ -4,6 +4,21 @@ This page contains suggestions, code snippets and tips that are not elaborate en
 
 ## FAQ ##
 
+## Fixing Install on El Capitan ##
+If the installer fails with a permission error on OSX El Capitan try the following:
+
+Open a Terminal
+type
+> ls /usr/local/bin
+
+1: If the directory exists, type:
+> sudo chown -R $(whoami):admin /usr/local
+
+2: If the directory does not exist type
+> sudo mkdir /usr/local && sudo chflags norestricted /usr/local && sudo chown -R $(whoami):admin /usr/local
+
+After doing either 1 or 2, your permissions should be fixed: try running the installer again.
+
 ### "When I try to use orun to launch a script, it fails and complains about missing libraries" ###
 > **Added:** 2 September 2013
 
