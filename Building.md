@@ -1,7 +1,9 @@
 # Building omegalib
-> **Last revision:** ver. 6.0-alpha2 - 27 June 2014
+> :heavy_check_mark: **Last revision:** ver. 6.0-alpha2 - 27 June 2014
 
-**NOTE:** This page explains how to build omegalib manually, using CMake and your native build system. This may be needed if you want to fine-tune a build, but in most cases you can just use the [[Maintenance Tools|MaintenanceTools]]
+> :space_invader: **DEPRECATED** the information in this page refers to an old version of Omegalib and needs to be updated. To build omegalib, simply use the Maintenance Tools (see next note)</font>
+
+> :pencil: **NOTE:** This page explains how to build omegalib manually, using CMake and your native build system. This may be needed if you want to fine-tune a build, but in most cases you can just use the [[Maintenance Tools|MaintenanceTools]]
 
 On most platforms, omegalib is distributed as a source-only project. Users are responsible for creating binaries for their operating system and architecture. The build process is kept as simple as possible and should require very little configuration effort by the user. Omegalib can build out-of-the-box and has no external dependencies, unless the user wants to activate advanced functionalities like vtk support and osgEarth.
 
@@ -44,7 +46,7 @@ This section explains how to build omegalib on Windows. The basic procedure and 
 - **Important!** hit **configure** again, **even if you didn't change anything**. You may have to repeat this process multiple times if you changed options and new options appear.
 - Once you are done configuring all build options, hit **Generate**. If the process ends without errors, you will have Visual Studio solution files under your build directory.
 
-**SUGGESTION:** Keep both directories under a single 'root' folder. For example you can have something like this
+:point_right: **SUGGESTION:** Keep both directories under a single 'root' folder. For example you can have something like this
 - `omegalib`: your root folder
 - `source`: the source code directory, cloned from https://github.com/febret/omegalib.git 
 - `build`: the build and binaries directory
@@ -65,12 +67,12 @@ As for windows, you will need git and cmake installed. Use the package manager t
 - OpenGL development libraries (`freeglut3`, `freeglut3-dev`)
 - Python development libraries (`python-dev`)
 - Flex and bison (`flex` and `bison`)
-- To install all of them on Ubunto do `sudo apt-get install freeglut3 freeglut3-dev python-dev flex bison`)
+- To install all of them on Ubunto do `sudo apt-get install freeglut3 freeglut3-dev python-dev xorg-dev`)
 
 Together with other basic libraries and tool like the openGL developement libs and the g++ compiler
 
 ### Fast install script ###
-> :point_right: **DEPRECATION NOTE:** The fast install script still exists but it is deprecated and has been substituted by cross-platform [quick build scripts](https://github.com/uic-evl/omegalib/blob/master/README.md#if-you-are-in-a-rush). Use them instead. This section will be removed when the fast install script is retired.
+> :space_invader: **DEPRECATED:** The fast install script still exists but it is deprecated and has been substituted by cross-platform [quick build scripts](https://github.com/uic-evl/omegalib/blob/master/README.md#if-you-are-in-a-rush). Use them instead. This section will be removed when the fast install script is retired.
 
 To perform a quick download and build of omegalib on Linux or OSX, you can use this script:
 http://uic-evl.github.io/omegalib/getomega
