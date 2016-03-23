@@ -2,7 +2,7 @@ The Maintenance tools are a set of CMake scripts used to download, configure
 and build omegalib and its modules. They are designed to simplify repetitive
 or error-prone operations.
 
-The source code of all the tools is in [tools/mtools](https://github.com/uic-evl/omegalib/tree/master/tools/mtools)
+The source code of all the tools is in [etc/mtools](https://github.com/uic-evl/omegalib/tree/master/etc/mtools)
 
 This document lists all currently available maintenance tools and information
 on their usage.
