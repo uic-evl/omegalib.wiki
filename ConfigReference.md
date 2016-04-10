@@ -96,14 +96,25 @@ output additional diagnostic messages during startup and shutdown.
 - `geometry` (String, required) - sets the geometry class of this display system 
 (Supported values in omegalib 3.0 and higher are `Planar`, `Cylindrical`, and `Custom`)
 
+> :memo: **Display Geometries**
+Display geometries are a way to describle a display system structure without having to enter 
+the coordinates of every single display tile manually. Display geometries are implemented by the [DisplayConfigBuilder](http://uic-evl.github.io/omegalib/reference/html/classomega_1_1_display_config_builder.html) and derived classes.
+The planar display geometry uses the tile indices (extracted by the tile name when tiles are named as tXxY with X, Y as the tile indices) to place tiles in a 2D grid. Each tile has a size specified in 'tileSize'. The 'referenceOffset' is the center of the reference tile wrt the world origin. The reference tile is specified in the `referenceTile` property. A cylindrical configuration works in a similar way, but tiles are arranged in a cylindrical configuration specified using 'radius', 'sideAngleStart' and 'sideAngleIncrement'. For an example of a cylindrical configuration see [the CAVE2 config](https://github.com/omega-hub/evl/blob/master/lyra-xinerama.cfg). For an example of a planar config see [the CAMI wall config.](https://github.com/omega-hub/cami/blob/master/wall.cfg)
+
+- 'radius' (float, used by Cylindrical configurations) - the radius of the display cylinder (center = world origin)
+
+- 'sideAngleStart' (float, used by Cylindrical configurations) - the yaw of tiles on the first column (tile grid x = 0)
+
+- 'sideAngleIncrement' (float, used by Cylindrical configurations) - the yaw increment for each display tile column, starting at `sideAngleStart`
+
 - `numTiles` (int array, 2 values) - two values specifying the number of tiles 
 in the system in the format [columns, rows]. I.e. `numTiles = [3, 2];` is used 
 to describe a system with three columns and two rows of tiles.
 
-- `referenceTile` (int array, 2 values) - the index of the tile whose center 
+- `referenceTile` (int array, 2 values, used by Cylindrical and Planar configurations) - the index of the tile whose center 
 will be considered the origin point of the display system reference frame.
 
-- `referenceOffset` -  the position of the center of the reference tile, in the real world frame of reference.
+- `referenceOffset` (float array, 3 values, , used by Cylindrical and Planar configurations) -  the position of the center of the reference tile, in the real world frame of reference.
 
 - `tileSize` (float array, 2 values) - the size of a display tile in meters, 
 **including the bezels**. 
@@ -153,6 +164,7 @@ configuration. See section below for more information.
 
 - (**v6.0**) `canvasSize` (int 2D array) - the pixel size of the startup viewport.
 
+**This figure shows how the reference tile, reference offset, camera position and head offset are related to each other**
 <img src="https://raw.githubusercontent.com/wiki/uic-evl/omegalib/DisplayDiagram.png" width=600></img>
 
 #### Node launcher and Node killer commands ####
@@ -219,6 +231,52 @@ Example:
 	};
 ```
 
+---------------------------------------------------------------------------------------------------
+### `camera` section ###
+
+The `camera` section configures the default camera.
+- `position` (Vector3): sets the initial navigational position of the camera.
+
+- `orientation` (array with pitch, yaw, roll in degrees): sets the initial 
+navigational orientation of the camera.
+
+- `controller` (String - one of `wand` `gamepad` `mouse` `mousekeyboard`)
+
+- `trackerSourceId` (int): the trackable ID of the object that tracks the head 
+of the user associated with this camera. Tracker data will be used to set the 
+camera head offset and orientation.
+
+- (**v6.3**) `trackingEnabled` (bool): When set to true, enable head tracking. If
+`trackerSourceId` is specified and is different from -1, tracking will always be
+enabled.
+
+- `headOffset` (Vector3): the initial position of the head (relative to the 
+camera position). **NOTE**: if tracking for this camera is enabled 
+(`trackerSourceId != -1`), this value will be overwritten as soon as a trackable 
+object starts sending events. Specifying `headOffset` is useful for systems 
+without tracking, or to set a good initial viewing point while tracking is acquired.
+
+- `navigationButton` (String - button name): sets the button used by the camera 
+controller for navigation. Supported by `wand` camera controller.
+
+- `overrideButton` (String - button name): when this button is pressed, the 
+controller will not process any input or change the camera. Useful to temporary 
+map the same input buttons and axes to some different functionality. Supported 
+by `wand` camera controller.
+
+- (**6.0-beta6**) `freeFly` (boolean): if a camera has a controller attached, 
+this flag enables/disables freefly mode. See [CameraController] for more 
+information. By default freefly is disabled.
+
+
+Example:
+```python
+	camera:
+	{
+		controller ="Wand";
+		trackerSourceId = 0;
+	};
+```
  
 ---------------------------------------------------------------------------------------------------
 ### `ui` section ###
@@ -277,55 +335,6 @@ Example:
 		};
 	};
 ```
-
-
----------------------------------------------------------------------------------------------------
-### `camera` section ###
-
-The `camera` section configures the default camera.
-- `position` (Vector3): sets the initial navigational position of the camera.
-
-- `orientation` (array with pitch, yaw, roll in degrees): sets the initial 
-navigational orientation of the camera.
-
-- `controller` (String - one of `wand` `gamepad` `mouse` `mousekeyboard`)
-
-- `trackerSourceId` (int): the trackable ID of the object that tracks the head 
-of the user associated with this camera. Tracker data will be used to set the 
-camera head offset and orientation.
-
-- (**v6.3**) `trackingEnabled` (bool): When set to true, enable head tracking. If
-`trackerSourceId` is specified and is different from -1, tracking will always be
-enabled.
-
-- `headOffset` (Vector3): the initial position of the head (relative to the 
-camera position). **NOTE**: if tracking for this camera is enabled 
-(`trackerSourceId != -1`), this value will be overwritten as soon as a trackable 
-object starts sending events. Specifying `headOffset` is useful for systems 
-without tracking, or to set a good initial viewing point while tracking is acquired.
-
-- `navigationButton` (String - button name): sets the button used by the camera 
-controller for navigation. Supported by `wand` camera controller.
-
-- `overrideButton` (String - button name): when this button is pressed, the 
-controller will not process any input or change the camera. Useful to temporary 
-map the same input buttons and axes to some different functionality. Supported 
-by `wand` camera controller.
-
-- (**6.0-beta6**) `freeFly` (boolean): if a camera has a controller attached, 
-this flag enables/disables freefly mode. See [CameraController] for more 
-information. By default freefly is disabled.
-
-
-Example:
-```python
-	camera:
-	{
-		controller ="Wand";
-		trackerSourceId = 0;
-	};
-```
-
 
 ---------------------------------------------------------------------------------------------------
 ### `interactor` section ###
