@@ -1,4 +1,4 @@
-> **Last revision:** ver. 6.3 - 5 February 2015
+> **Last revision:** ver. 14.0 - 9 April 2015
 
 Omegalib applications use configuration files to learn about the the hardware they run on. Configuration files describe the capabilities and geometry of the display system, supported input devices, and network configurations for clustered systems. The omegalib distribution contains several configration files to test applications out of the box (i.e. to run them windowed on a standard PC). Programmers and system administrators can learn about configuration files to customize omegalib applications for other display and input systems.
 
@@ -152,6 +152,8 @@ configuration. See section below for more information.
 - (**v6.0**) `canvasPosition` (int 2D array) - the pixel position of the startup viewport.
 
 - (**v6.0**) `canvasSize` (int 2D array) - the pixel size of the startup viewport.
+
+<img src="https://raw.githubusercontent.com/wiki/uic-evl/omegalib/DisplayDiagram.png" width=600></img>
 
 #### Node launcher and Node killer commands ####
 The `nodeLauncher` and `nodeKiller` commands are used to respectively start and stop slave instances of omegalib in a cluster configuration. For instance, for a linux cluster config (assuming you can password-less ssh into the remote nodes from the head node), you probably want to use these lines:
