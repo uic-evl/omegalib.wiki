@@ -1,4 +1,4 @@
-> **Last revision:** ver. 14.0 - 9 April 2015
+> :heavy_check_mark: **Last revision:** ver. 14.0 - 9 April 2015
 
 Omegalib applications use configuration files to learn about the the hardware they run on. Configuration files describe the capabilities and geometry of the display system, supported input devices, and network configurations for clustered systems. The omegalib distribution contains several configration files to test applications out of the box (i.e. to run them windowed on a standard PC). Programmers and system administrators can learn about configuration files to customize omegalib applications for other display and input systems.
 
@@ -56,7 +56,7 @@ commands specified with `initCommand` will be executed **after** this script is 
 - `deathSwitchTimeout` (int, default 60): the timeout in seconds before slave 
 instances automatically shutdown if no update is received.
 
-> **NOTE** the `pythonShellEnabled` setting can be specified in the application 
+> :pencil: **NOTE** the `pythonShellEnabled` setting can be specified in the application 
 config file as well. Setting in the application configuration **overrides** the 
 setting in system configuration.
 
@@ -96,7 +96,7 @@ output additional diagnostic messages during startup and shutdown.
 - `geometry` (String, required) - sets the geometry class of this display system 
 (Supported values in omegalib 3.0 and higher are `Planar`, `Cylindrical`, and `Custom`)
 
-> :memo: **Display Geometries**
+> :pencil: **Display Geometries**
 Display geometries are a way to describle a display system structure without having to enter 
 the coordinates of every single display tile manually. Display geometries are implemented by the [DisplayConfigBuilder](http://uic-evl.github.io/omegalib/reference/html/classomega_1_1_display_config_builder.html) and derived classes.
 The planar display geometry uses the tile indices (extracted by the tile name when tiles are named as tXxY with X, Y as the tile indices) to place tiles in a 2D grid. Each tile has a size specified in 'tileSize'. The 'referenceOffset' is the center of the reference tile wrt the world origin. The reference tile is specified in the `referenceTile` property. A cylindrical configuration works in a similar way, but tiles are arranged in a cylindrical configuration specified using 'radius', 'sideAngleStart' and 'sideAngleIncrement'. For an example of a cylindrical configuration see [the CAVE2 config](https://github.com/omega-hub/evl/blob/master/lyra-xinerama.cfg). For an example of a planar config see [the CAMI wall config.](https://github.com/omega-hub/cami/blob/master/wall.cfg)
@@ -251,7 +251,8 @@ camera head offset and orientation.
 enabled.
 
 - `headOffset` (Vector3): the initial position of the head (relative to the 
-camera position). **NOTE**: if tracking for this camera is enabled 
+camera position). 
+> :pencil: **NOTE**: if tracking for this camera is enabled 
 (`trackerSourceId != -1`), this value will be overwritten as soon as a trackable 
 object starts sending events. Specifying `headOffset` is useful for systems 
 without tracking, or to set a good initial viewing point while tracking is acquired.
