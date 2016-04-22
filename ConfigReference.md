@@ -118,11 +118,11 @@ the coordinates of every single display tile manually. Display geometries are im
 >
 >A cylindrical configuration works in a similar way, but tiles are arranged in a cylindrical configuration specified using 'radius', 'sideAngleStart' and 'sideAngleIncrement'. For an example of a cylindrical configuration see [the CAVE2 config](https://github.com/omega-hub/evl/blob/master/lyra-xinerama.cfg). For an example of a planar config see [the CAMI wall config.](https://github.com/omega-hub/cami/blob/master/wall.cfg)
 
-- 'radius' (float, used by Cylindrical configurations) - the radius of the display cylinder (center = world origin)
+- `radius` (float, used by Cylindrical configurations) - the radius of the display cylinder (center = world origin)
 
-- 'sideAngleStart' (float, used by Cylindrical configurations) - the yaw of tiles on the first column (tile grid x = 0)
+- `sideAngleStart` (float, used by Cylindrical configurations) - the yaw of tiles on the first column (tile grid x = 0)
 
-- 'sideAngleIncrement' (float, used by Cylindrical configurations) - the yaw increment for each display tile column, starting at `sideAngleStart`
+- `sideAngleIncrement` (float, used by Cylindrical configurations) - the yaw increment for each display tile column, starting at `sideAngleStart`
 
 - `numTiles` (int array, 2 values) - two values specifying the number of tiles 
 in the system in the format [columns, rows]. I.e. `numTiles = [3, 2];` is used 
