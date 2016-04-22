@@ -86,10 +86,24 @@ platform:
 The display configuration section describes the display system geometry, resources
  and rendering modes used by omegalib. The `display` section contains the following entries:
  
-- `type` (String, required): The type of the display system manager running the 
+- `type` (String, required) -  The type of the display system manager running the 
 display system. Can be one of the following values:
     - `"Equalizer"`: Uses Equalizer to manage the display system.
     
+- `openGLCoreProfile` (bool, optional) - If set to true, requests an openGL core profile, 
+with legacy OpenGL functions removed.
+> :memo: **NOTE** The openGLCoreProfile option is just a hint to the display system. It's up to the
+display system implementation to decide what to do with it. 
+
+The GLFW display system included in the
+omegalib core support the profile hint and initializes OpenGL in the following way depending on the OS:
+openGlCoreProfile|OSX|Windows, Linux
+---|---|---
+true|4.1 core|4.2 core
+false|2.1 compatibility|3.2 compatibility
+
+> :eyes: **ALSO SEE** [EngineModule::requestOpenGLProfile](http://uic-evl.github.io/omegalib/reference/html/classomega_1_1_engine_module.html#a30b94f677ef951a13a2a2868ac3f3f25)
+
 - `verbose` (bool, default `false`) - when set to true, the Display system will 
 output additional diagnostic messages during startup and shutdown.
 
