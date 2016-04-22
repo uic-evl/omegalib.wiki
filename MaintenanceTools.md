@@ -21,6 +21,47 @@ of a remote branch (depending on the command).
 You can type the name of a command without any arguments to get help about that 
 command.
 
+## add ##
+> omega add {local-dir} {modules}
+
+Adds optional modules to a local omegalib copy.
+- `local-dir`: name of local installation directory.
+- `modules`: a list of optional modules to install with omegalib. modules are 
+separated by ; with no space between them. Use `common-modules` to install a set 
+of commonly used omegalib.
+
+> **Example** 
+```
+> omega add master omegaVtk;omegaOsg
+```
+
+## build ##
+> omega build {local-dir} [debug]
+
+Builds a local omegalib copy
+- `local-dir`: name of local installation directory")
+- `debug` (optional): if specified, build in debug mode")
+
+> **Example** 
+```
+> omega build master debug
+```
+
+## choose ##
+> omega choose {local-dir}
+
+(**windows only**) Selects a specific omegalib distribution, and generates a script file that can be invoked to select that distribution as the active one. This command needs to be invoked only once for each distribution you have installed. Afterwards you can use the generated chooser script (named choose_[distribution name].bat) to select that distribution.
+ - `local-dir`: : name of local installation directory
+
+> **Example**
+```
+> omega choose master <- generates the selection script for the master distribution
+> omega choose release <- generates the selection script for the releasedistribution
+> choose_master
+> orun <- will onvoke orun from the master distribution
+> choose_release
+> orun <- will onvoke orun from the releasedistribution
+```
 
 ## get ##
 > omega get [local-dir:]{version} {modules} [vs12]
@@ -41,73 +82,10 @@ present, build defaults to Visual Studio 2013.
 > omega get master common-modules
 ```
 
-## build ##
-> omega build {local-dir} [debug]
+## module.stat ##
+> omega module.stat [local-dir]
 
-Builds a local omegalib copy
-- `local-dir`: name of local installation directory")
-- `debug` (optional): if specified, build in debug mode")
-
-> **Example** 
-```
-> omega build master debug
-```
-
-## add ##
-> omega add {local-dir} {modules}
-
-Adds optional modules to a local omegalib copy.
-- `local-dir`: name of local installation directory.
-- `modules`: a list of optional modules to install with omegalib. modules are 
-separated by ; with no space between them. Use `common-modules` to install a set 
-of commonly used omegalib.
-
-> **Example** 
-```
-> omega add master omegaVtk;omegaOsg
-```
-
-## choose ##
-> omega choose {local-dir}
-
-(**windows only**) Selects a specific omegalib distribution, and generates a script file that can be invoked to select that distribution as the active one. This command needs to be invoked only once for each distribution you have installed. Afterwards you can use the generated chooser script (named choose_[distribution name].bat) to select that distribution.
- - `local-dir`: : name of local installation directory
-
-> **Example**
-```
-> omega choose master <- generates the selection script for the master distribution
-> omega choose release <- generates the selection script for the releasedistribution
-> choose_master
-> orun <- will onvoke orun from the master distribution
-> choose_release
-> orun <- will onvoke orun from the releasedistribution
-```
-
-## set ##
-> omega set {local-dir} [variable] [value]
-
-Sets configuration variables or gets information about them.
-- `local-dir`: name of local installation directory.
-- `variable`: name or prefix of a configuration variable. If left unspecified 
-omega get will list all available configuration variables.
-- `value`: value to set for the variable. If unspecified, omega get will list 
-all variables without setting them.
-
-> **Example** 
-```
-> omega set OMEGA_BUILD_EXAMPLES true
-```
-
-## update ##
-> omega update {local-dir}
-
-Updates a local omegalib install and all its modules.
-- `local-dir`: name of local installation directory.
-
-> **Example**
-```
-> omega update master
-```
+Prints the list of local changes on all modules installed on one distribution
 
 ## pack ##
 > omega pack.[prepare|build|publish]
@@ -169,6 +147,34 @@ an application and all the required modules inside the 'pack' directory in the c
 ```
 > omega pack master apps/application
 ```
+
+## set ##
+> omega set {local-dir} [variable] [value]
+
+Sets configuration variables or gets information about them.
+- `local-dir`: name of local installation directory.
+- `variable`: name or prefix of a configuration variable. If left unspecified 
+omega get will list all available configuration variables.
+- `value`: value to set for the variable. If unspecified, omega get will list 
+all variables without setting them.
+
+> **Example** 
+```
+> omega set OMEGA_BUILD_EXAMPLES true
+```
+
+## update ##
+> omega update {local-dir}
+
+Updates a local omegalib install and all its modules.
+- `local-dir`: name of local installation directory.
+
+> **Example**
+```
+> omega update master
+```
+
+
 
 
 
