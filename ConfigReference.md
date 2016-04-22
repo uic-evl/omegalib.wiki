@@ -94,14 +94,15 @@ display system. Can be one of the following values:
 with legacy OpenGL functions removed.
 > :memo: **NOTE** The openGLCoreProfile option is just a hint to the display system. It's up to the
 display system implementation to decide what to do with it. 
-
-The GLFW display system included in the
+>
+> The GLFW display system included in the
 omegalib core support the profile hint and initializes OpenGL in the following way depending on the OS:
+> 
 openGlCoreProfile|OSX|Windows, Linux
 ---|---|---
 true|4.1 core|4.2 core
 false|2.1 compatibility|3.2 compatibility
-
+>
 > :eyes: **ALSO SEE** [EngineModule::requestOpenGLProfile](http://uic-evl.github.io/omegalib/reference/html/classomega_1_1_engine_module.html#a30b94f677ef951a13a2a2868ac3f3f25)
 
 - `verbose` (bool, default `false`) - when set to true, the Display system will 
@@ -113,7 +114,10 @@ output additional diagnostic messages during startup and shutdown.
 > :pencil: **Display Geometries**
 Display geometries are a way to describle a display system structure without having to enter 
 the coordinates of every single display tile manually. Display geometries are implemented by the [DisplayConfigBuilder](http://uic-evl.github.io/omegalib/reference/html/classomega_1_1_display_config_builder.html) and derived classes.
-The planar display geometry uses the tile indices (extracted by the tile name when tiles are named as tXxY with X, Y as the tile indices) to place tiles in a 2D grid. Each tile has a size specified in 'tileSize'. The 'referenceOffset' is the center of the reference tile wrt the world origin. The reference tile is specified in the `referenceTile` property. A cylindrical configuration works in a similar way, but tiles are arranged in a cylindrical configuration specified using 'radius', 'sideAngleStart' and 'sideAngleIncrement'. For an example of a cylindrical configuration see [the CAVE2 config](https://github.com/omega-hub/evl/blob/master/lyra-xinerama.cfg). For an example of a planar config see [the CAMI wall config.](https://github.com/omega-hub/cami/blob/master/wall.cfg)
+>
+>The planar display geometry uses the tile indices (extracted by the tile name when tiles are named as tXxY with X, Y as the tile indices) to place tiles in a 2D grid. Each tile has a size specified in 'tileSize'. The 'referenceOffset' is the center of the reference tile wrt the world origin. The reference tile is specified in the `referenceTile` property. 
+>
+>A cylindrical configuration works in a similar way, but tiles are arranged in a cylindrical configuration specified using 'radius', 'sideAngleStart' and 'sideAngleIncrement'. For an example of a cylindrical configuration see [the CAVE2 config](https://github.com/omega-hub/evl/blob/master/lyra-xinerama.cfg). For an example of a planar config see [the CAMI wall config.](https://github.com/omega-hub/cami/blob/master/wall.cfg)
 
 - 'radius' (float, used by Cylindrical configurations) - the radius of the display cylinder (center = world origin)
 
