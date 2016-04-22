@@ -109,8 +109,7 @@ false|2.1 compatibility|3.2 compatibility
 output additional diagnostic messages during startup and shutdown.
 
 - `geometry` (String, required) - sets the geometry class of this display system 
-(Supported values in omegalib 3.0 and higher are `Planar`, `Cylindrical`, and `Custom`)
-
+(Supported values in omegalib 3.0 and higher are `Planar`, `Cylindrical`, and `Custom`
 > :pencil: **Display Geometries**
 Display geometries are a way to describle a display system structure without having to enter 
 the coordinates of every single display tile manually. Display geometries are implemented by the [DisplayConfigBuilder](http://uic-evl.github.io/omegalib/reference/html/classomega_1_1_display_config_builder.html) and derived classes.
