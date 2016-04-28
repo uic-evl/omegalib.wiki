@@ -64,7 +64,7 @@ Builds a local omegalib copy
 ```
 
 ## get ##
-> omega get [local-dir:]{version} {modules} [vs12]
+> omega get [local-dir:]{version} {modules} [vs12|xcode]
 
 Downloads and builds omegalib and optional modules
 - `local-dir` (optional): name of local installation directory. default value is 
@@ -76,6 +76,7 @@ separated by ; with no space between them. Use 'common-modules' to install a set
 of commonly used omegalib modules. Use 'plain' to skip module installation.
 - `vs12` (Windows only): force generating a Visual Studio 2012. solution. If not 
 present, build defaults to Visual Studio 2013.
+- `xcode` (OSX only): force generating an XCode project instead of a makefile
 
 > **Example** 
 ```
