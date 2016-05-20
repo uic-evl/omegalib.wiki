@@ -24,6 +24,7 @@ The `PrimitiveType` enumeration supports the following values:
 - `Points`
 - `Triangles`
 - `TriangleStrip`
+- `LineStrip`
  
 Example:
 ```python
