@@ -33,7 +33,7 @@ Gets or sets the number of threads used for asynchronous image loading. Async im
 Pixel data formats are listed in the `PixelFormat` enumeration. Valid values are:
 - `FormatRgb`
 - `FormatRgba`
-- (**v14.3**) 'FormatGrba'
+- (**v14.3**) 'FormatBgra'
 - `FormatMonochrome`
 
 ### Image Formats
