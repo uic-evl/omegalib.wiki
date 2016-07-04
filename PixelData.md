@@ -1,4 +1,4 @@
-> **Last revision:** ver. 7.2 - 13 September 2015
+> **Last revision:** ver. 14.3 - 3 July 2016
 
 > [[module omega | Python-Reference#module-omega]]
 > wraps [omega::PixelData](http://omegalib.googlecode.com/svn/refdocs/trunk/html/structomega_1_1_pixel_data.html)
@@ -33,6 +33,7 @@ Gets or sets the number of threads used for asynchronous image loading. Async im
 Pixel data formats are listed in the `PixelFormat` enumeration. Valid values are:
 - `FormatRgb`
 - `FormatRgba`
+- (**v14.3**) 'FormatGrba'
 - `FormatMonochrome`
 
 ### Image Formats
