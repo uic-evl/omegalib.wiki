@@ -30,38 +30,59 @@ A system configuration file contains several sections. A few of them (like the `
 
 --------------------------------------------------------------------------------
 ### Global configuration options ###
+These options go directly into the `config` section of the configuration file.
+In this reference, the syntax after an option name indicated the datatype. If
+an option is followed by `= value`, that is the default value for the option.
 
-These options go directly into the `config` section of the configuration file:
+#### pythonShellEnabled ####
+> bool pythonShellEnabled 
 
-- `pythonShellEnabled` (bool): enables the interactive python console. After 
-version **6.0** the shell can also be enable dusing the `-i` command line option,
-so this setting is somewhat redundant unless you want to ensure the interactive shell
-is enabled for all applications.
-
-- `initCommand` (string): specifies a python command that will be executed at 
-initialization time by all applications. Only works if omegalib is built with 
-python support enabled. The init command is helpful to load or setup optional modules.
-**NOTE**: initCommand, like `initScript` runs **before** display system initialization. 
-It can be used to register new display systems but it cannot interact with the display 
-system itself since it has not been initialized yet.
-
-- (**v5.3**) `initScript` (string): specifies a python script that will be 
-executed at initialization time by all applications. Eventual initialization 
-commands specified with `initCommand` will be executed **after** this script is run.
-
-- `drawPointers` (bool, default `false`): draw 2D pointers on screen.
-
-- `pointerSize` (bool, default 32): the size in pixels of 2D pointers.
-
-- `deathSwitchTimeout` (int, default 60): the timeout in seconds before slave 
-instances automatically shutdown if no update is received.
+Enables the interactive python console. The shell can also be enabled using 
+the `-i` command line option, so this setting is somewhat redundant unless 
+you want to ensure the interactive shell is enabled for all applications.
 
 > :pencil: **NOTE** the `pythonShellEnabled` setting can be specified in the application 
 config file as well. Setting in the application configuration **overrides** the 
 setting in system configuration.
 
+#### initCommand ####
+> string initCommand 
+
+Specifies a python command that will be executed at 
+initialization time by all applications. Only works if omegalib is built with 
+python support enabled. The init command is helpful to load or setup optional modules.
+> 📝 **NOTE** initCommand, like `initScript` runs **before** display system initialization. 
+It can be used to register new display systems but it cannot interact with the display 
+system itself since it has not been initialized yet.
+
+#### initScript ####
+> string initScript
+
+Specifies a python script that will be 
+executed at initialization time by all applications. Eventual initialization 
+commands specified with `initCommand` will be executed **after** this script is run.
+
+#### drawPointers ####
+>  bool drawPointers = false
+
+> ⚠️ **DEPRECATED**
+
+Draw 2D pointers on screen.
+
+#### pointerSize ####
+> bool pointerSize =  32 
+
+> ⚠️ **DEPRECATED**
+
+The size in pixels of 2D pointers.
+
+#### deathSwitchTimeout ####
+> int deathSwitchTimeout = 60
+
+The timeout in seconds before slave instances automatically shutdown if no update is received.
+
 --------------------------------------------------------------------------------
-### (**v6.0**) `platform` section ###
+### platform section ###
 The platform section Contains generic information about the platform (software, 
 hardware and runtime), obtained by parsing the 'config/platform' section in the 
 system configuration file. Platform settings are globally accessible and are
@@ -69,28 +90,33 @@ hints that user code can use to customize its execution on different platforms.
 Values saved in this section can be accessed in C++ through the 
 [Platform](http://omegalib.googlecode.com/svn/refdocs/trunk/html/classomega_1_1_platform.html) class.
 
-**example**
+> 🎓 **EXAMPLE**
 ```
 platform:
 {
     // Flag: will be accessible through Platform::is("CAVE2")
     CAVE2 = true;
-    
-    // COmmon option: will be accessible through Platform::scale
+    // Common option: will be accessible through Platform::scale
     scale = 4.0;
 }
 ```
 
 --------------------------------------------------------------------------------
-### `display` section ###
+### display section ###
 The display configuration section describes the display system geometry, resources
  and rendering modes used by omegalib. The `display` section contains the following entries:
  
-- `type` (String, required) -  The type of the display system manager running the 
+#### type ####
+> string type (required) 
+
+The type of the display system manager running the 
 display system. Can be one of the following values:
     - `"Equalizer"`: Uses Equalizer to manage the display system.
     
-- `openGLCoreProfile` (bool, optional) - If set to true, requests an openGL core profile, 
+#### openGLCoreProfile ####
+> bool openGLCoreProfile = false
+
+If set to true, requests an openGL core profile, 
 with legacy OpenGL functions removed.
 > :memo: **NOTE** The openGLCoreProfile option is just a hint to the display system. It's up to the
 display system implementation to decide what to do with it. 
@@ -105,10 +131,16 @@ false|2.1 compatibility|3.2 compatibility
 >
 > :eyes: **ALSO SEE** [EngineModule::requestOpenGLProfile](http://uic-evl.github.io/omegalib/reference/html/classomega_1_1_engine_module.html#a30b94f677ef951a13a2a2868ac3f3f25)
 
-- `verbose` (bool, default `false`) - when set to true, the Display system will 
+#### verbose ####
+> bool verbose = false
+
+When set to true, the Display system will 
 output additional diagnostic messages during startup and shutdown.
 
-- `geometry` (String, required) - sets the geometry class of this display system 
+#### geometry ####
+> string geometry (required) 
+
+Sets the geometry class of this display system 
 (Supported values in omegalib 3.0 and higher are `Planar`, `Cylindrical`, and `Custom`
 > :pencil: **Display Geometries**
 Display geometries are a way to describle a display system structure without having to enter 
@@ -118,73 +150,88 @@ the coordinates of every single display tile manually. Display geometries are im
 >
 >A cylindrical configuration works in a similar way, but tiles are arranged in a cylindrical configuration specified using 'radius', 'sideAngleStart' and 'sideAngleIncrement'. For an example of a cylindrical configuration see [the CAVE2 config](https://github.com/omega-hub/evl/blob/master/lyra-xinerama.cfg). For an example of a planar config see [the CAMI wall config.](https://github.com/omega-hub/cami/blob/master/wall.cfg)
 
-- `radius` (float, used by Cylindrical configurations) - the radius of the display cylinder (center = world origin)
+#### radius #### 
+>  float radius (used by Cylindrical configurations) 
 
-- `sideAngleStart` (float, used by Cylindrical configurations) - the yaw of tiles on the first column (tile grid x = 0)
+The radius of the display cylinder (center = world origin)
 
-- `sideAngleIncrement` (float, used by Cylindrical configurations) - the yaw increment for each display tile column, starting at `sideAngleStart`
+#### sideAngleStart ####
+> float sideAngleStart (used by Cylindrical configurations) 
 
-- `numTiles` (int array, 2 values) - two values specifying the number of tiles 
+The yaw of tiles on the first column (tile grid x = 0)
+
+#### sideAngleIncrement ####
+> float sideAngleIncrement (used by Cylindrical configurations) 
+
+The yaw increment for each display tile column, starting at `sideAngleStart`
+
+#### numTiles ####
+> int numTiles[2] 
+
+Two values specifying the number of tiles 
 in the system in the format [columns, rows]. I.e. `numTiles = [3, 2];` is used 
 to describe a system with three columns and two rows of tiles.
 
-- `referenceTile` (int array, 2 values, used by Cylindrical and Planar configurations) - the index of the tile whose center 
+#### referenceTile #### 
+> int referenceTile[2] (used by Cylindrical and Planar configurations) 
+
+The index of the tile whose center 
 will be considered the origin point of the display system reference frame.
 
-- `referenceOffset` (float array, 3 values, , used by Cylindrical and Planar configurations) -  the position of the center of the reference tile, in the real world frame of reference.
+#### referenceOffset ####
+> float referenceOffset[3] (used by Cylindrical and Planar configurations) 
 
-- `tileSize` (float array, 2 values) - the size of a display tile in meters, 
-**including the bezels**. 
+The position of the center of the reference tile, in the real world frame of reference.
 
-- `bezelSize` (float array, 2 values) - the width and height of the display 
-bezels, in meters.
+#### tileSize ####
+> float tileSIze[2] 
 
-- `autoOffsetWindows`
+The size of a display tile in meters, **including the bezels**. 
 
-- `tileResolution`
+#### bezelSize ####
+>  float bezelSize[2]
 
-- `windowOffset`
+The width and height of the display bezels, in meters.
 
-- `latency`
+#### autoOffsetWindows ####
+> bool autoOffsetWindows
 
-- `stereoMode` (string, default `Mono`) - Sets the default stereo mode for the 
+#### tileResolution ####
+> int tileResolution[2]
+
+#### windowOffset ####
+> int windowOffset[2]
+
+#### stereoMode ####
+> string stereoMode = "Mono" 
+
+Sets the default stereo mode for the 
 display system. Supported values are `Mono`, `SideBySide`, `RowInterleaved`, `ColumnInterleaved`, `PixelInterleaved`, `AnaglyphRedCyan`, and `AnaglyphGreenMagenta`. This value can be overridden by each tile, if tiles need to use different stereo modes.
 
-- `invertStereo` (bool, default `false`) - when set to true and stereo is enabled, 
-invert left and right eyes. This setting overrides the equivalent per-tile setting.
+#### invertStereo ####
+> bool invertStereo = false 
 
-- `fullscreen` (bool) - enable fullscreen for all tiles. When set to true also 
-disables window borders.
+When set to true and stereo is enabled, invert left and right eyes. This setting overrides the equivalent per-tile setting.
 
-- `borderless` (bool) - Disable window borders for all tiles (unless specified 
-in tile configuration)
+#### fullscreen ####
+> bool fullscreen 
 
-- `disableConfigGenerator` (Boolean)  - when set to true, the Equalizer display 
-configuration file will not be regenerated. Useful when debugging configurations, 
-or to tweak Equalizer parameters in experimental configurations.
+Enable fullscreen for all tiles. When set to true also disables window borders.
 
-- `nodeLauncher` (string) - the comand used to launch slave instances in a 
-cluster configuration. See sectionbelow for more information.
+#### borderless #### 
+> bool borderless 
 
-- `nodeKiller` (string) the command used to kill slave instances in a cluster 
-configuration. See section below for more information.
+Disable window borders for all tiles (unless specified in tile configuration)
 
-- `basePort`
+#### nodeLauncher ####
+#### nodeKiller ####
+> string nodeLauncher 
 
-- `launcherInterval`
+ > string nodeKiller
 
-- `enableSwapSync` (bool) - when set to `true` all tiles in a cluster configuration will swap-sync
+The comand used to launch and kill slave instances in a 
+cluster configuration. 
 
-- `tiles` (section) - This configuration section contains one or more node configuration entries
-
-- (**v6.0**) `canvasPosition` (int 2D array) - the pixel position of the startup viewport.
-
-- (**v6.0**) `canvasSize` (int 2D array) - the pixel size of the startup viewport.
-
-**This figure shows how the reference tile, reference offset, camera position and head offset are related to each other**
-<img src="https://raw.githubusercontent.com/wiki/uic-evl/omegalib/DisplayDiagram.png" width=600></img>
-
-#### Node launcher and Node killer commands ####
 The `nodeLauncher` and `nodeKiller` commands are used to respectively start and stop slave instances of omegalib in a cluster configuration. For instance, for a linux cluster config (assuming you can password-less ssh into the remote nodes from the head node), you probably want to use these lines:
 ```
 nodeLauncher = "ssh -n %h cd %d; %c";
@@ -197,8 +244,33 @@ Note that the following substitutions are performed on those strings:
 - %c -> executable name
 
 
-#### Node Configuration ####
-The `display` `tiles` section contains the configuration of all the tiles in the display system. tiles are grouped by node. Each node represents a machine that is physically connected to a set of tiles in the display system.
+#### basePort ####
+> int basePort
+
+#### launcherInterval ####
+
+#### enableSwapSync ####
+> bool enableSwapSync 
+
+When set to `true` all tiles in a cluster configuration will swap-sync
+
+#### canvasPosition ####
+> int canvasPosition[2]
+
+The pixel position of the startup viewport.
+
+#### canvasSize ####
+> int canvasSize[2[] 
+
+The pixel size of the startup viewport.
+
+**This figure shows how the reference tile, reference offset, camera position and head offset are related to each other**
+<img src="https://raw.githubusercontent.com/wiki/uic-evl/omegalib/DisplayDiagram.png" width=600></img>
+
+#### tiles ####
+This configuration section contains one or more node configuration entries
+
+The `tiles` section contains the configuration of all the tiles in the display system. tiles are grouped by node. Each node represents a machine that is physically connected to a set of tiles in the display system.
 
 A node configuration has the following entries:
 - `hostname`
@@ -206,19 +278,17 @@ A node configuration has the following entries:
 - (**v6.0**) `enabled` (bool, default `true`) When set to false, this node will not be started.
 
 A node configuration also contains a set of sub-blocks: each one holds the configuration for a single physical tile.
-Example:
+> 🎓 **EXAMPLE**
 ```python
 	lyra-01:
 	{
 		hostname="lyra-01";
-		
 		// This is a tile configuration block
 		t0x1: { device = 0; }; 
 	};
 ```
 
-
-#### Tile Configuration ####
+##### tile configuration #####
 - `stereoMode` (string, default `Mono`) - Sets the default stereo mode for the display system. Supported values are `Mono`, `SideBySide`, `Interleaved`. If left unspecified, the stereo mode specified in the `display` section mode will be used.
 - `invertStereo` (bool, default `false`) - when set to true and stereo is enabled, invert left and right eyes. 
 - `device` (int) - Sets DISPLAY device. Usually 0, but can be others values one Linux systems with multiple X servers.
@@ -232,10 +302,10 @@ Example:
 - `cameraName`
 - `disableMouse` (Boolean) - When set to true, disables mouse event generation for this tile.
 - `borderless` (Boolean) - Disable window borders for this tile.
-- (**v6.0**) `isInGrid` (Boolean) - indicates wheter this tile is part of the tile grid. The tile grid is used to address tiles by a 2D index, for instance when specifying the application workspace bounds using the `-I` command line option or using the `isHostInTileSection` and `setTilesEnabled` functions. Configuration generators like `ConfigCylindrical` and `ConfigPlanar` take care of this setting automatically. You need to specify it manually, together with `gridX` and `gridY` only for custom configuration (`geometry = "ConfigCustom"`)
-- (**v6.0**) `gridX`, `gridY` (integer) the grid x, y indices for this tile. See `isInGrid` description.
+- `isInGrid` (Boolean) - indicates wheter this tile is part of the tile grid. The tile grid is used to address tiles by a 2D index, for instance when specifying the application workspace bounds using the `-I` command line option or using the `isHostInTileSection` and `setTilesEnabled` functions. Configuration generators like `ConfigCylindrical` and `ConfigPlanar` take care of this setting automatically. You need to specify it manually, together with `gridX` and `gridY` only for custom configuration (`geometry = "ConfigCustom"`)
+- `gridX`, `gridY` (integer) the grid x, y indices for this tile. See `isInGrid` description.
 
-Example:
+> 🎓 **EXAMPLE**
 ```python
 	headTile:
 	{
@@ -249,45 +319,11 @@ Example:
 ```
 
 ---------------------------------------------------------------------------------------------------
-### `camera` section ###
+### camera section ###
 
 The `camera` section configures the default camera.
-- `position` (Vector3): sets the initial navigational position of the camera.
 
-- `orientation` (array with pitch, yaw, roll in degrees): sets the initial 
-navigational orientation of the camera.
-
-- `controller` (String - one of `wand` `gamepad` `mouse` `mousekeyboard`)
-
-- `trackerSourceId` (int): the trackable ID of the object that tracks the head 
-of the user associated with this camera. Tracker data will be used to set the 
-camera head offset and orientation.
-
-- (**v6.3**) `trackingEnabled` (bool): When set to true, enable head tracking. If
-`trackerSourceId` is specified and is different from -1, tracking will always be
-enabled.
-
-- `headOffset` (Vector3): the initial position of the head (relative to the 
-camera position). 
-> :pencil: **NOTE**: if tracking for this camera is enabled 
-(`trackerSourceId != -1`), this value will be overwritten as soon as a trackable 
-object starts sending events. Specifying `headOffset` is useful for systems 
-without tracking, or to set a good initial viewing point while tracking is acquired.
-
-- `navigationButton` (String - button name): sets the button used by the camera 
-controller for navigation. Supported by `wand` camera controller.
-
-- `overrideButton` (String - button name): when this button is pressed, the 
-controller will not process any input or change the camera. Useful to temporary 
-map the same input buttons and axes to some different functionality. Supported 
-by `wand` camera controller.
-
-- (**6.0-beta6**) `freeFly` (boolean): if a camera has a controller attached, 
-this flag enables/disables freefly mode. See [CameraController] for more 
-information. By default freefly is disabled.
-
-
-Example:
+> 🎓 **EXAMPLE**
 ```python
 	camera:
 	{
@@ -295,7 +331,68 @@ Example:
 		trackerSourceId = 0;
 	};
 ```
- 
+#### position ####
+> float position[3] 
+
+Sets the initial navigational position of the camera.
+
+#### orientation ####
+> float orientation[3] 
+
+Sets the initial navigational orientation of the camera as a pitch, yaw, roll in degrees.
+
+#### controller ####
+> string controller 
+
+One of `wand` `gamepad` `mouse` `mousekeyboard`
+
+#### trackerSourceId ####
+> int trackerSourceId
+
+The trackable ID of the object that tracks the head 
+of the user associated with this camera. Tracker data will be used to set the 
+camera head offset and orientation.
+
+#### trackingEnabled ####
+>  bool trackingEnabled 
+
+When set to true, enable head tracking. If
+`trackerSourceId` is specified and is different from -1, tracking will always be
+enabled.
+
+#### headOffset ####
+> float headOffset[3] 
+
+The initial position of the head (relative to the 
+camera position). 
+
+> :pencil: **NOTE**: if tracking for this camera is enabled 
+(`trackerSourceId != -1`), this value will be overwritten as soon as a trackable 
+object starts sending events. Specifying `headOffset` is useful for systems 
+without tracking, or to set a good initial viewing point while tracking is acquired.
+
+#### navigationButton ####
+> string navigationButton
+
+Sets the button used by the camera 
+controller for navigation. Supported by `wand` camera controller.
+
+#### overrideButton ####
+> string overrideButton
+
+When this button is pressed, the 
+controller will not process any input or change the camera. Useful to temporary 
+map the same input buttons and axes to some different functionality. Supported 
+by `wand` camera controller.
+
+#### freeFly ####
+> bool freeFly 
+
+If a camera has a controller attached, 
+this flag enables/disables freefly mode. See [CameraController] for more 
+information. By default freefly is disabled.
+
+
 ---------------------------------------------------------------------------------------------------
 ### `ui` section ###
 
@@ -317,7 +414,7 @@ Example:
 - `soundServerPort`
 - `assetCacheEnabled` (bool) - when set to true enabled the asset cache manager. The application will try to copy sounds over to the sound server machine (assuming a cache server is running)
 - `assetCachePort` (int: default 22500) - the asset cache server port number
-Example:
+> 🎓 **EXAMPLE**
 ```python
 	sound:
 	{
@@ -327,7 +424,6 @@ Example:
 		hideMenuSound = "/Users/evldemo/sounds/menu_sounds/menu_closed.wav";
 		selectMenuSound = "/Users/evldemo/sounds/menu_sounds/menu_select.wav";
 		scrollMenuSound = "/Users/evldemo/sounds/menu_sounds/menu_scroll.wav";
-		
 		// Optional sound parameters
 		menuSoundVolume = 0.1;
 		menuSoundWidth = 1.0;
@@ -337,11 +433,11 @@ Example:
 ```
 
 ---------------------------------------------------------------------------------------------------
-### `services` section ###
+### services section ###
 
 The `services` section can be alternatively called `input` for compatibility reasons. This section lists all the event services that should run at startup, and their configuration.
 
-Example:
+> 🎓 **EXAMPLE**
 ```python
 	services:
 	{
@@ -355,13 +451,11 @@ Example:
 ```
 
 ---------------------------------------------------------------------------------------------------
-### `interactor` section ###
+### interactor section ###
 
 The `interactor` section configures the standard interactor mode for the application
-- `style` (String - one of `wand` `mouse`)
-- `moveButton` String - button name): sets the button used by to move objects. Supported by `wand` interactor.
-- `rotateButton` String - button name): sets the button used by to rotate objects. Supported by `wand` interactor.
-Example:
+
+> 🎓 **EXAMPLE**
 ```python
 	interactor:
 	{
@@ -370,14 +464,17 @@ Example:
 	};
 ```
 
+- `style` (String - one of `wand` `mouse`)
+- `moveButton` String - button name): sets the button used by to move objects. Supported by `wand` interactor.
+- `rotateButton` String - button name): sets the button used by to rotate objects. Supported by `wand` interactor.
+
 
 ---------------------------------------------------------------------------------------------------
-### `defaultFont` section ###
+### defaultFont section ###
 
 The `defaultFont` section configures the fond used by default by all ui elements.
-- `filename` (String): path to a font file
-- `size` (int): font size
-Example:
+
+> 🎓 **EXAMPLE**
 ```python
 	defaultFont:
 	{
@@ -386,13 +483,16 @@ Example:
 	};
 ```
 
----------------------------------------------------------------------------------------------------
-### `console` section ###
-The `console` section configures the on-screen console.
-- `font` (Subsection): configures the console font, following the same syntax used for the `defaultFont` section.
-- `lines` (int): sets the number of lines displayed by the console.
+- `filename` (String): path to a font file
+- `size` (int): font size
 
-Example:
+---------------------------------------------------------------------------------------------------
+### console section ###
+> :x: **DEPRECATED**
+
+The `console` section configures the on-screen console.
+
+> 🎓 **EXAMPLE**
 ```python
 	console:
 	{
@@ -404,9 +504,13 @@ Example:
 	};
 ```
 
+- `font` (Subsection): configures the console font, following the same syntax used for the `defaultFont` section.
+- `lines` (int): sets the number of lines displayed by the console.
+
+
 --------------------------------------------------------------------------------
-### `missionControl` section ###
-Example:
+### missionControl section ###
+> 🎓 **EXAMPLE**
 ```python
 	missionControl:
 	{
@@ -418,12 +522,11 @@ Example:
 ## Application configuration syntax ##
 The application configuration file contains configuration sections associated to each application. Altough applications can read and use custom configuration parameters, we list here a few common ones
 
-### `orun` section ###
+--------------------------------------------------------------------------------
+### orun section ###
 This section contains options used by the standard `orun` application used to launch omegalib python scripts.
-- `initScript` (String): name or path to a script that will be launched at startup. Default is `orun_init.py`
-- `appStart` (String): name of a function that will be launched every time orun resets the current application or loads a new one. This function is typically defined in the init script. Default is `_onAppStart()`
 
-Example:
+> 🎓 **EXAMPLE**
 ```python
 	orun:
 	{
@@ -433,6 +536,16 @@ Example:
 	};
 ```
 
+#### initScript ####
+> string initScript
+
+Name or path to a script that will be launched at startup. Default is `orun_init.py`
+
+#### appStart ####
+> string appStart
+
+Name of a function that will be launched every time orun resets the current application or loads a new one. This function is typically defined in the init script. Default is `_onAppStart()`
+
 --------------------------------------------------------------------------------
-### (v6.0) 'modules' section ###
+### modules section ###
 Used for config-initialized engine modules. See https://github.com/uic-evl/omegalib/issues/101
